@@ -554,7 +554,6 @@ export const NARRATION = {
   '2.5': 'narration/2.5_overfitting.md',
   '3.3': 'narration/3.3_precision_recall.md',
   '4.2': 'narration/4.2_kmeans.md',
-  '4.4': 'narration/4.4_banking_segments.md',
   '4.4': 'narration/4.4_banking_segments.md'
 };
 
