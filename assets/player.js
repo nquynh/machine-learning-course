@@ -1,4 +1,4 @@
-import { STR, UNITS, LESSONS } from './data.js';
+import { STR, UNITS, LESSONS, COLAB, colabUrl, NARRATION } from './data.js';
 import { getLang, header, footer, markDone } from './app.js';
 import * as kit from './kit.js';
 
@@ -22,6 +22,10 @@ main.innerHTML = `
           <div class="k" style="font-size:12px;font-weight:700;color:#5b6779">${L.id}</div>
           <h1>${L.title[lang]}</h1>
           <p class="goal">${L.goal[lang]}</p>
+          <div class="links">
+            <a class="linkbtn" target="_blank" rel="noopener" href="${colabUrl(COLAB[L.unit])}">▶ ${S.colab}</a>
+            ${NARRATION[L.id] ? `<a class="linkbtn" target="_blank" rel="noopener" href="https://github.com/nquynh/machine-learning-course/blob/main/${NARRATION[L.id]}">🎬 ${S.videoScript} · VI/EN</a>` : ''}
+          </div>
           <div class="prog"><i id="prog"></i></div>
         </div>
         <div class="step" id="step"></div>

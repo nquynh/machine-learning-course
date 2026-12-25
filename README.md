@@ -31,3 +31,19 @@ python3 -m http.server
 ## License
 
 Content: CC BY 4.0 · Code: MIT.
+
+## Nội dung mở rộng / Extended content
+
+### Chương 4: Gom nhóm & Rừng ngẫu nhiên với ví dụ ngân hàng Việt Nam
+6 bài học (4.1–4.6) với mô phỏng tương tác: chuẩn hóa dữ liệu, K-means, chọn k (elbow/silhouette), 4 chân dung khách hàng ngân hàng số VN, Random Forest/OOB, dự đoán rời bỏ (churn).
+
+### Google Colab notebooks
+- [Chương 1 – Nền tảng dữ liệu](notebooks/ch01_data_foundations.ipynb)
+- [Chương 2 – Hồi quy](notebooks/ch02_regression.ipynb)
+- [Chương 3 – Phân loại](notebooks/ch03_classification.ipynb)
+- [Chương 4 – Gom nhóm & Random Forest](notebooks/ch04_clustering_random_forest.ipynb)
+
+Mở trên Colab: `https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/notebooks/<file>.ipynb`. Mọi dữ liệu trong notebook là giả lập minh họa.
+
+### Kịch bản video thuyết minh song ngữ VI/EN
+Bài 1.1, 1.4, 2.3, 2.5, 3.3, 4.2, 4.4 – xem trong thư mục [narration](narration/), hoặc bấm nút "Kịch bản video / Narration" trên trang bài học.

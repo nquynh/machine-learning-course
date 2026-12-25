@@ -5,7 +5,9 @@ export const UNITS = [
   { id: 2, title: { vi: 'Hồi quy: dự đoán con số', en: 'Regression: predicting numbers' },
     sub: { vi: 'Từ đường thẳng đơn giản đến cách máy "tự tìm" lời giải', en: 'From a simple line to how machines find a solution by themselves' } },
   { id: 3, title: { vi: 'Phân loại: dự đoán nhãn', en: 'Classification: predicting categories' },
-    sub: { vi: 'Vay được duyệt hay không? Email này có phải lừa đảo không?', en: 'Will the loan be approved? Is this email a scam?' } }
+    sub: { vi: 'Vay được duyệt hay không? Email này có phải lừa đảo không?', en: 'Will the loan be approved? Is this email a scam?' } },
+  { id: 4, title: { vi: 'Gom nhóm và Rừng ngẫu nhiên', en: 'Clustering and Random Forests' },
+    sub: { vi: 'Khách hàng của bạn có bao nhiêu kiểu? Ai sắp rời bỏ?', en: 'How many kinds of customers do you have? Who is about to leave?' } }
 ];
 
 const T = (vi, en) => ({ vi, en });
@@ -404,8 +406,157 @@ export const LESSONS = [
       { q: T('Ở VN, dùng dữ liệu cá nhân để chấm điểm cần:', 'In Vietnam, using personal data for scoring requires:'),
         o: [T('Sự đồng ý của khách hàng', 'The customer\'s consent'), T('Không cần gì', 'Nothing'), T('Chỉ cần mô hình chính xác', 'Only an accurate model')], a: 0 }
     ]
+  },
+
+  // ───────────── UNIT 4 ─────────────
+  {
+    id: '4.1', unit: 4, minutes: 6,
+    title: T('Học không nhãn: tìm nhóm từ chính dữ liệu', 'Unsupervised learning: finding groups in the data'),
+    goal: T('Hiểu khi nào ta cần gom nhóm mà không có "đáp án".', 'Understand when we need to cluster data without "answers".'),
+    key: T('Học có nhãn trả lời "nhóm nào?"; học không nhãn trả lời "có những kiểu nhóm nào?" từ dữ liệu chưa ai dán nhãn.', 'Supervised learning answers "which group?"; unsupervised learning asks "what kinds of groups exist?" in data nobody has labelled.'),
+    steps: [
+      T('Bạn là trưởng phòng marketing số của một chuỗi cà phê tại TP.HCM (hơn 60 cửa hàng). CEO hỏi: "Khách hàng của chúng ta có bao nhiêu kiểu? Mỗi kiểu nên khuyến mãi thế nào?"\n\nKhông ai trong công ty có sẵn "nhãn khách hàng". Dữ liệu chỉ có: số ly/tháng, mức chi tiêu, khoảng cách tới cửa hàng.', 'You are the head of digital marketing for a coffee chain in Ho Chi Minh City (60+ stores). The CEO asks: "How many kinds of customers do we have? How should we promote to each?"\n\nNobody has "customer labels". The data only has: cups/month, spend, distance to the nearest store.'),
+      T('Đây là bài toán học không nhãn (unsupervised). Máy không biết ai "đúng" ai "sai", nó chỉ nhìn dữ liệu và tìm những khách hàng "giống nhau" nằm gần nhau trong không gian dữ liệu.', 'This is an unsupervised problem. The machine has no right or wrong answers; it only looks at the data and finds customers that are "similar", i.e. close together in data space.'),
+      T('Bấm "Tiết lộ nhóm thật" trong mô phỏng. Mỗi chấm là một khách hàng. Dù chưa biết nhãn, mắt bạn cũng thấy ngay 3 cụm rõ ràng. Máy tính làm việc tương tự, nhưng tỉ mỉ hơn bạn rất nhiều khi có 50 chiều dữ liệu.', 'Click "Reveal true groups". Each dot is a customer. Even without labels, your eye sees three clear clusters. The machine does the same, but far more carefully when there are 50 features.'),
+      T('Lưu ý quan trọng: kết quả gom nhóm không có "đáp án đúng" tuyệt đối. Máy tìm ra các nhóm, nhưng chính bạn phải đặt tên và kiểm tra xem chúng có ý nghĩa kinh doanh không. Một cụm "khách mua lúc 6h sáng mỗi ngày" có thể là người đi làm; máy không biết điều đó.', 'Important: clustering has no single "correct answer". The machine finds groups, but you must name them and check whether they make business sense. A cluster of "customers who buy at 6am daily" may be commuters; the machine cannot know that.'),
+      T('Ứng dụng thực tế tại Việt Nam: ngân hàng số gom khách hàng để thiết kế sản phẩm (ví trả sau cho Gen Z, vay mua nhà cho hộ gia đình trẻ); ví điện tử gom người dùng để phát hiện nhóm có nguy cơ gian lận; chuỗi bán lẻ gom khách để chọn vị trí mở cửa hàng mới.', 'Real uses in Vietnam: digital banks cluster customers to design products (buy-now-pay-later for Gen Z, home loans for young families); e-wallets cluster users to spot fraud-prone groups; retailers cluster customers to choose new store locations.')
+    ],
+    quiz: [
+      { q: T('Học không nhãn KHÔNG cần gì?', 'Unsupervised learning does NOT need:'),
+        o: [T('Dữ liệu', 'Data'), T('Câu trả lời đúng (nhãn)', 'Correct answers (labels)'), T('Máy tính', 'A computer')], a: 1 },
+      { q: T('Kết quả gom nhóm có "đáp án đúng tuyệt đối" không?', 'Does clustering have a single "correct answer"?'),
+        o: [T('Không, cần người đặt tên và kiểm tra ý nghĩa', 'No; people must name and validate the clusters'), T('Có, luôn duy nhất', 'Yes, always unique'), T('Có, nếu k = 3', 'Yes, if k = 3')], a: 0 },
+      { q: T('Ví dụ nào là học không nhãn?', 'Which example is unsupervised learning?'),
+        o: [T('Đoán khách có vỡ nợ hay không (có nhãn)', 'Predicting default (labels exist)'), T('Tự gom khách hàng thành các nhóm chi tiêu', 'Grouping customers by spending without labels'), T('Dự đoán giá vàng', 'Forecasting gold prices')], a: 1 }
+    ]
+  },
+  {
+    id: '4.2', unit: 4, minutes: 8,
+    title: T('K-means: gom nhóm từng bước', 'K-means: clustering step by step'),
+    goal: T('Chạy thuật toán k-means bằng tay qua hai bước lặp đi lặp lại.', 'Run k-means by hand through two repeating steps.'),
+    key: T('K-means lặp 2 bước: (1) mỗi điểm theo tâm gần nhất; (2) mỗi tâm dời về trung bình nhóm mình. Lặp tới khi tâm đứng yên.', 'K-means repeats 2 steps: (1) assign each point to the nearest centre; (2) move each centre to its group\'s mean. Repeat until the centres stop moving.'),
+    steps: [
+      T('Ví dụ: một ví điện tử Việt Nam có dữ liệu 1 tháng của 300 người dùng: trung bình chi tiêu mỗi lần (trục ngang, nghìn đồng) và số giao dịch mỗi tháng (trục dọc).', 'Example: a Vietnamese e-wallet has one month of data for 300 users: average spend per transaction (x-axis, thousand VND) and transactions per month (y-axis).'),
+      T('Chọn k = 3 (3 cụm). Bước 0: đặt ngẫu nhiên 3 "tâm" (chữ thập). Bấm "1 bước" để chạy bước 1: tô màu mỗi người dùng theo tâm gần nhất.', 'Pick k = 3. Step 0: place 3 random "centres" (crosses). Click "One step" to run step 1: colour each user by the nearest centre.'),
+      T('Bấm "1 bước" tiếp: bước 2 dời mỗi tâm về vị trí trung bình của nhóm. Điểm nào lỡ đổi nhóm sẽ được tô lại ở lần tô màu kế tiếp. Lặp vài vòng, các tâm đứng yên: thuật toán đã hội tụ.', 'Click "One step" again: step 2 moves each centre to the mean of its group. Points that switched groups are recoloured next round. After a few rounds the centres stop moving: the algorithm has converged.'),
+      T('Bấm "Tâm ngẫu nhiên khác": k-means phụ thuộc vào điểm xuất phát. Đôi khi nó "kẹt" ở một cách chia không tốt. Đây là lý do các thư viện như scikit-learn chạy k-means nhiều lần (n_init) và giữ kết quả tốt nhất. Đọc kết quả: cụm xanh đậm = chi tiêu cao, ít giao dịch; cụm xanh nhạt = giao dịch nhiều, số tiền nhỏ (tiền cà phê, vé xe).', 'Click "Different random centres": k-means depends on where it starts and sometimes gets stuck in a poor split. That is why libraries such as scikit-learn run k-means several times (n_init) and keep the best result. Reading the result: dark blue = high spend, few transactions; light blue = many small transactions (coffee, bus fares).'),
+      T('Quan trọng: khoảng cách bị chi phối bởi đơn vị. Nếu trục dọc tính "số giao dịch" (0–100) còn trục ngang tính "đồng" (hàng trăm nghìn), số giao dịch sẽ gần như "vô hình". Vì vậy luôn chuẩn hóa dữ liệu (z-score) trước khi k-means. Đây là lỗi phổ biến nhất khi phân khúc khách hàng.', 'Important: distances are dominated by units. If y is "transactions" (0–100) and x is "VND" (hundreds of thousands), transactions become almost invisible. So always standardize (z-score) before k-means. This is the most common mistake in customer segmentation.')
+    ],
+    quiz: [
+      { q: T('Bước 1 của k-means là gì?', 'What is step 1 of k-means?'),
+        o: [T('Gán mỗi điểm vào tâm gần nhất', 'Assign each point to the nearest centre'), T('Xóa dữ liệu xấu', 'Delete bad data'), T('Tính loss của hồi quy', 'Compute a regression loss')], a: 0 },
+      { q: T('Tâm mới của một cụm được tính bằng:', 'A cluster\'s new centre is:'),
+        o: [T('Trung bình của các điểm trong cụm', 'The mean of the points in the cluster'), T('Điểm xa nhất', 'The farthest point'), T('Điểm ngẫu nhiên', 'A random point')], a: 0 },
+      { q: T('Trước khi chạy k-means với các đơn vị khác nhau, nên:', 'Before k-means with different units, you should:'),
+        o: [T('Chuẩn hóa dữ liệu', 'Standardize the data'), T('Bỏ bớt khách hàng', 'Drop customers'), T('Lấy log của k', 'Take log of k')], a: 0 }
+    ]
+  },
+  {
+    id: '4.3', unit: 4, minutes: 7,
+    title: T('Chọn số cụm k: phương pháp khuỷu tay và silhouette', 'Choosing k: elbow method and silhouette'),
+    goal: T('Chọn số nhóm hợp lý thay vì đoán.', 'Choose a sensible number of groups instead of guessing.'),
+    key: T('Không có k "đúng" duy nhất. Dùng khuỷu tay (điểm gãy của đường sai số) và silhouette (điểm giống nhau trong cụm so với giữa các cụm), rồi kết hợp với hiểu biết kinh doanh.', 'There is no single "right" k. Use the elbow (where the error curve bends) and the silhouette (cohesion vs separation), then combine with business judgement.'),
+    steps: [
+      T('Bài toán tiếp: ví điện tử muốn chia khách thành "không quá nhiều, không quá ít" nhóm. 2 nhóm thì quá thô, 10 nhóm thì không ai quản lý được. Làm sao chọn?', 'Next question: the e-wallet wants "not too many, not too few" groups. 2 is too coarse, 10 nobody can manage. How to choose?'),
+      T('Phương pháp khuỷu tay: chạy k-means với k = 1, 2, 3, ... 8 và vẽ tổng bình phương khoảng cách tới tâm (SSE / inertia). SSE luôn giảm khi k tăng, nhưng thường có một điểm "gãy" giống khuỷu tay.', 'Elbow method: run k-means for k = 1..8 and plot the sum of squared distances to centres (SSE / inertia). SSE always falls as k rises, but usually there is a "bend" like an elbow.'),
+      T('Kéo thanh k trong mô phỏng. Chú ý điểm gãy của đường SSE và chấm điểm silhouette. Silhouette gần 1 = mỗi người gần nhóm mình và xa nhóm khác (tốt); quanh 0 = chồng lấn; âm = có thể bị gán sai nhóm.', 'Drag k in the simulation. Watch where the SSE curve bends and the silhouette score. A silhouette near 1 means everyone is close to their own group and far from others (good); around 0 means overlap; negative means likely mis-assigned.'),
+      T('Ở ví dụ này, SSE gãy rõ ở k = 3, silhouette cao nhất quanh k = 3–4. Nhưng quyết định cuối cùng thuộc về kinh doanh: k = 4 có thể tạo thêm nhóm "khách chi tiêu cao nhưng ít giao dịch", nhóm này phù hợp cho sản phẩm thẻ tín dụng VIP.', 'Here SSE bends clearly at k = 3 and the silhouette peaks around k = 3–4. But the final call is a business one: k = 4 may isolate "high-spend, low-frequency" users, a natural target for premium credit cards.'),
+      T('Các hạn chế của k-means: nhóm phải "tròn" và cùng cỡ; nó gặp khó với nhóm hình vòng hay nhóm dẹt. Với những trường hợp đó, có thể dùng DBSCAN (nhóm mật độ cao) hoặc Gaussian Mixture Model. K-means vẫn là "dao đa năng" vì nhanh và dễ giải thích.', 'Limits of k-means: clusters must be "round" and similar in size; it struggles with ring-shaped or elongated groups. For those, use DBSCAN (dense regions) or a Gaussian Mixture Model. K-means is still the "Swiss army knife" because it is fast and easy to explain.')
+    ],
+    quiz: [
+      { q: T('SSE (inertia) khi k tăng sẽ:', 'As k increases, SSE (inertia):'),
+        o: [T('Luôn giảm (hoặc giữ nguyên)', 'Always falls (or stays the same)'), T('Luôn tăng', 'Always rises'), T('Không đổi', 'Never changes')], a: 0, e: T('Vì thế cần nhìn "khuỷu tay" chứ không chọn k lớn nhất.', 'That is why we look at the "elbow", not pick the largest k.') },
+      { q: T('Silhouette gần 1 nghĩa là:', 'A silhouette near 1 means:'),
+        o: [T('Các cụm tách nhau rõ', 'Clusters are well separated'), T('Các cụm chồng lấn', 'Clusters overlap'), T('k quá lớn', 'k is too large')], a: 0 },
+      { q: T('Vì sao không chọn k rất lớn?', 'Why not choose a very large k?'),
+        o: [T('Khó quản lý, khó hành động, dễ overfit', 'Hard to manage and act on, prone to overfit'), T('Máy tính không chạy được', 'Computers cannot run it'), T('SSE sẽ tăng', 'SSE would rise')], a: 0 }
+    ]
+  },
+  {
+    id: '4.4', unit: 4, minutes: 8,
+    title: T('Thực tế: phân khúc khách hàng ngân hàng VN', 'Case study: banking customer segments in Vietnam'),
+    goal: T('Biến kết quả gom nhóm thành "chân dung khách hàng" và hành động.', 'Turn clustering results into customer personas and actions.'),
+    key: T('Cụm số không phải khách hàng. Phải đặt tên, viết chân dung, chọn sản phẩm và kênh phù hợp, và kiểm tra công bằng và quyền riêng tư.', 'Clusters are not customers. Name them, write personas, choose suitable products and channels, and check fairness and privacy.'),
+    steps: [
+      T('Ví dụ: một ngân hàng số tại TP.HCM gom 20.000 khách hàng mới trong 6 tháng bằng k-means (k = 4) trên các biến: thu nhập ước tính (log), số sản phẩm đang dùng, tần suất giao dịch app, tỷ lệ dùng ví trả sau.', 'Example: a digital bank in Ho Chi Minh City clusters 20,000 new customers over 6 months with k-means (k = 4) on: estimated income (log), number of products held, app transaction frequency, BNPL usage rate.'),
+      T('Bấm vào từng cụm trong mô phỏng để xem chân dung. Cụm 1: sinh viên Gen Z (thu nhập thấp, giao dịch app rất nhiều, dùng ví trả sau cao). Cụm 2: nhân viên văn phòng (thu nhập ổn định 15–25 triệu, có thẻ tín dụng).', 'Click each cluster to see its persona. Cluster 1: Gen Z students (low income, very frequent app use, heavy BNPL). Cluster 2: office workers (stable income 15–25 million VND, hold a credit card).'),
+      T('Cụm 3: chủ doanh nghiệp nhỏ/hộ kinh doanh (thu nhập cao nhưng biến động theo mùa, cần vay vốn ngắn hạn). Cụm 4: khách cao cấp HNWI (thu nhập rất cao, ít giao dịch app, nhiều tiền gửi tiết kiệm và đầu tư).', 'Cluster 3: small-business owners (high but seasonal income, need short-term working capital). Cluster 4: HNWI premium clients (very high income, few app transactions, large deposits and investments).'),
+      T('Mỗi cụm → một chiến lược: Gen Z → gamification, hoàn tiền khi chuyển khoản, học tài chính qua app. Văn phòng → thẻ tín dụng hoàn tiền, vay tiêu dùng, bảo hiểm nhân thọ. Hộ kinh doanh → vay vốn lưu động, mã QR thu tiền, dựa trên dòng tiền thực tế thay vì bảng lương. HNWI → chuyên viên tư vấn riêng, sản phẩm đầu tư, chi nhánh riêng.', 'Each cluster → one strategy: Gen Z → gamification, transfer cashback, in-app financial education. Office workers → cashback credit card, consumer loans, life insurance. Small businesses → working capital loans, QR collection, cash-flow-based lending instead of payroll. HNWI → private banking advisors, investment products, dedicated branches.'),
+      T('Bài học lớn: cụm chỉ là điểm khởi đầu. Phải hỏi thêm 3 câu: (1) Nhóm này có đủ lớn để sinh lời không? (2) Chính sách có vi phạm công bằng không (không kỳ thị theo tuổi, giới, quê quán)? (3) Có tuân thủ quyền riêng tư không (Nghị định 13/2023/NĐ-CP: cần sự đồng ý khi xử lý dữ liệu cá nhân cho mục đích marketing)?', 'Big lesson: clusters are just a starting point. Ask three more questions: (1) Is this segment large and profitable enough? (2) Does the policy violate fairness (no age, gender or hometown discrimination)? (3) Is it privacy-compliant (Decree 13/2023/ND-CP requires consent for processing personal data for marketing)?')
+    ],
+    quiz: [
+      { q: T('Sau khi có kết quả gom nhóm, việc quan trọng nhất là:', 'After clustering, the most important step is:'),
+        o: [T('Đặt tên, viết chân dung và kiểm tra ý nghĩa kinh doanh', 'Name them, write personas, check business meaning'), T('Tăng k lên 20', 'Raise k to 20'), T('Xóa dữ liệu', 'Delete the data')], a: 0 },
+      { q: T('Chiến lược phù hợp nhất cho hộ kinh doanh nhỏ:', 'Best strategy for small-business owners:'),
+        o: [T('Vay vốn lưu động dựa trên dòng tiền thực tế', 'Working capital loans based on real cash flow'), T('Gamification hoàn tiền nhỏ lẻ', 'Small cashback gamification'), T('Không có chiến lược', 'No strategy')], a: 0 },
+      { q: T('Ở VN, dùng dữ liệu cá nhân để phân khúc cho marketing cần:', 'In Vietnam, using personal data for marketing segmentation requires:'),
+        o: [T('Sự đồng ý của khách hàng', 'Customer consent'), T('Không cần gì', 'Nothing'), T('Chỉ cần k = 4', 'Just k = 4')], a: 0 }
+    ]
+  },
+  {
+    id: '4.5', unit: 4, minutes: 8,
+    title: T('Random Forest: cả khu rừng cùng bình chọn', 'Random Forest: a forest voting together'),
+    goal: T('Hiểu vì sao "ghép nhiều cây" mạnh hơn một cây.', 'Understand why "many trees together" beat one tree.'),
+    key: T('Random Forest tạo hàng trăm cây khác nhau (mỗi cây học từ một mẫu ngẫu nhiên của dữ liệu và một phần biến ngẫu nhiên), rồi lấy đa số phiếu. Sai sót ngẫu nhiên triệt tiêu lẫn nhau.', 'A Random Forest grows hundreds of different trees (each from a random sample of data and features) and takes the majority vote. Random mistakes cancel out.'),
+    steps: [
+      T('Nhắc lại bài 3.5: một cây quyết định rất nhạy với dữ liệu. Chỉ cần vài khách hàng khác thường là cả cây thay đổi hình dạng. Giống như một ban giám khảo chỉ có một người: ý kiến chủ quan, dễ sai.', 'Recall lesson 3.5: a single decision tree is very sensitive to data. A few unusual customers reshape the whole tree. Like a jury of one: subjective and easy to fool.'),
+      T('Ý tưởng của Random Forest (Leo Breiman, 2001): lấy mẫu ngẫu nhiên nhiều lần (bootstrap: rút có hoàn lại), mỗi lần trồng một cây, và ở mỗi câu hỏi chỉ cho cây "nhìn thấy" một phần ngẫu nhiên các biến. Kết quả là hàng trăm cây khác nhau, mỗi cây sai ở một chỗ khác nhau.', 'Random Forest idea (Leo Breiman, 2001): resample many times (bootstrap: draw with replacement), grow one tree per sample, and at each split let the tree see only a random subset of features. The result is hundreds of different trees, each making different mistakes.'),
+      T('Trong mô phỏng, kéo "Số cây" từ 1 lên 50. Xem độ chính xác trên dữ liệu test: một cây (khi bị overfit) thường chỉ đạt khoảng 68–72% trên dữ liệu test, khu rừng 30–50 cây đạt khoảng 75–78%. Thêm cây thì bình chọn ổn định dần, nhưng lợi ích tăng chậm sau khoảng 50–100 cây.', 'In the simulation, drag "Number of trees" from 1 to 50. Watch test accuracy: a single (overfitted) tree usually reaches only about 68–72% on test data, while a forest of 30–50 trees reaches about 75–78%. More trees stabilise the vote, but gains slow down after about 50–100 trees.'),
+      T('Bấm vào một điểm test trên biểu đồ: xem tỷ lệ phiếu của khu rừng (ví dụ 72% dự đoán "sẽ vỡ nợ"). Tỷ lệ phiếu còn cho ta một dạng "xác suất" đáng tin để xếp hạng rủi ro. Mỗi cây chỉ thấy khoảng 63% dữ liệu (mẫu bootstrap), 37% còn lại là "ngoài túi" (out-of-bag): có thể dùng chúng để tự kiểm định mà không cần tách tập test riêng.', 'Click a test point on the chart to see the forest\'s vote share (e.g. 72% predict "will default"). The vote share also gives a trustworthy "probability" for risk ranking. Each tree sees only about 63% of the data (bootstrap), so the other 37% is "out-of-bag": usable for validation without a separate test set.'),
+      T('Ứng dụng tại VN: các ngân hàng và công ty tài chính tiêu dùng dùng Random Forest (hoặc XGBoost, cùng họ) để chấm điểm tín dụng vì độ chính xác cao, chống overfit tốt, và vẫn đo được "biến nào quan trọng nhất". Đánh đổi: mất khả năng "đọc" như một cây, nên cần thêm công cụ giải thích (SHAP).', 'Uses in Vietnam: banks and consumer-finance companies use Random Forest (or XGBoost, the same family) for credit scoring thanks to high accuracy, good overfit resistance, and measurable feature importance. Trade-off: losing the readability of a single tree, so explanation tools (SHAP) are needed.')
+    ],
+    quiz: [
+      { q: T('Bootstrap trong Random Forest là:', 'Bootstrap in a Random Forest is:'),
+        o: [T('Rút mẫu ngẫu nhiên có hoàn lại', 'Random sampling with replacement'), T('Bỏ dữ liệu trùng', 'Dropping duplicates'), T('Thêm nhiễu vào nhãn', 'Adding noise to labels')], a: 0 },
+      { q: T('Vì sao nhiều cây tốt hơn một cây?', 'Why are many trees better than one?'),
+        o: [T('Sai sót ngẫu nhiên triệt tiêu nhau', 'Random mistakes cancel out'), T('Mỗi cây học nhanh hơn', 'Each tree learns faster'), T('Dữ liệu nhỏ đi', 'Data gets smaller')], a: 0 },
+      { q: T('Dữ liệu "ngoài túi" (OOB) dùng để làm gì?', 'What is out-of-bag (OOB) data used for?'),
+        o: [T('Tự kiểm định mô hình', 'Validating the model'), T('Tăng số biến', 'Adding features'), T('Trang trí', 'Decoration')], a: 0 }
+    ]
+  },
+  {
+    id: '4.6', unit: 4, minutes: 8,
+    title: T('Thực tế: dự đoán khách rời bỏ ví điện tử', 'Case study: predicting e-wallet churn'),
+    goal: T('Dùng Random Forest để dự báo rời bỏ và biết "vì sao".', 'Use a Random Forest to forecast churn and know "why".'),
+    key: T('Mô hình tốt không chỉ đoán đúng, mà còn chỉ ra nguyên nhân chính (biến quan trọng nhất) để đội kinh doanh hành động. Và luôn so với mốc cơ bản.', 'A good model not only predicts, it also shows the main drivers (most important features) for the business team to act on. And always compare with a baseline.'),
+    steps: [
+      T('Ví dụ: một ví điện tử có 5 triệu người dùng. Mỗi tháng khoảng 6% người dùng không còn giao dịch (rời bỏ). Mỗi khách rời bỏ làm mất doanh thu phí giao dịch, hoa hồng liên kết. Nhiệm vụ: dự báo ai sắp rời bỏ để chăm sóc trước.', 'Example: an e-wallet has 5 million users. Each month about 6% stop transacting (churn). Each lost user means lost transaction fees and affiliate commissions. Task: predict who will churn so they can be retained first.'),
+      T('Biến đầu vào: số ngày không giao dịch, số giao dịch 30 ngày qua, đã liên kết thẻ ngân hàng chưa, số tiền hoàn tiền nhận được, số ứng dụng ví khác trên điện thoại (ước tính), số lần liên hệ chăm sóc khách hàng.', 'Features: days since last transaction, transactions in the last 30 days, whether a bank card is linked, cashback received, estimated number of rival wallet apps on the phone, number of support contacts.'),
+      T('Mô phỏng: kéo ngưỡng cảnh báo và xem precision/recall. Với churn 6%, một mô hình "không ai rời bỏ" đạt accuracy 94% nhưng vô dụng. Ta quan tâm: trong số khách bị cảnh báo, bao nhiêu thật sự rời bỏ (precision) và mình bắt được bao nhiêu % ca rời bỏ (recall).', 'Simulation: drag the alert threshold and watch precision/recall. With 6% churn, a "nobody churns" model scores 94% accuracy yet is useless. What matters: of those flagged, how many really churn (precision), and what share of all churners we catch (recall).'),
+      T('Bấm "Biến quan trọng": mô hình chỉ ra "số ngày không giao dịch" và "số giao dịch 30 ngày qua" là quan trọng nhất. Đội kinh doanh hiểu ngay: khách im lặng 2 tuần là dấu hiệu xấu. Hành động: gửi hoàn tiền 10.000đ, nhắc thanh toán hóa đơn điện/nước, đổi quà bằng điểm tích lũy ngay khi phát hiện "im lặng".', 'Click "Feature importance": the model shows "days since last transaction" and "transactions in 30 days" matter most. The business team instantly understands: two weeks of silence is a bad sign. Action: send a 10,000 VND cashback, remind them to pay electricity/water bills, or offer a points reward as soon as silence is detected.'),
+      T('Lưu ý: dữ liệu churn rất lệch (6% vs 94%), cần dùng F1/AUC thay vì accuracy, và cân nhắc chi phí: mỗi voucher chăm sóc tốn tiền, nên chỉ gửi cho khách có nguy cơ cao thật sự. Ở VN, các ứng dụng như ví điện tử và mạng di động cũng phải tuân thủ Nghị định 13/2023 về dữ liệu cá nhân khi thu thập và dùng dữ liệu hành vi.', 'Note: churn data is very imbalanced (6% vs 94%), so use F1/AUC instead of accuracy and weigh costs: each retention voucher costs money, so only send it to truly high-risk users. In Vietnam, e-wallets and telcos must comply with Decree 13/2023 on personal data when collecting and using behavioural data.')
+    ],
+    quiz: [
+      { q: T('Với churn 6%, chỉ số accuracy:', 'With 6% churn, accuracy:'),
+        o: [T('Gây hiểu nhầm, cần F1/AUC/recall', 'Is misleading; use F1/AUC/recall'), T('Là chỉ số tốt nhất', 'Is the best metric'), T('Luôn bằng 6%', 'Always equals 6%')], a: 0 },
+      { q: T('Biến quan trọng của mô hình giúp:', 'Feature importance helps to:'),
+        o: [T('Hiểu nguyên nhân và hành động', 'Understand causes and act'), T('Giảm dung lượng file', 'Shrink file size'), T('Trang trí báo cáo', 'Decorate reports')], a: 0 },
+      { q: T('Vì sao chỉ gửi voucher cho khách nguy cơ cao?', 'Why only send vouchers to high-risk users?'),
+        o: [T('Vì mỗi voucher tốn chi phí', 'Because each voucher costs money'), T('Vì luật cấm gửi nhiều', 'The law forbids mass sending'), T('Vì không cần thiết', 'It is unnecessary')], a: 0 }
+    ]
   }
 ];
+
+// Google Colab notebooks per unit
+export const COLAB = {
+  1: 'notebooks/ch01_data_foundations.ipynb',
+  2: 'notebooks/ch02_regression.ipynb',
+  3: 'notebooks/ch03_classification.ipynb',
+  4: 'notebooks/ch04_clustering_random_forest.ipynb'
+};
+export const colabUrl = p => 'https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/' + p;
+
+// Bilingual narration scripts (key lessons)
+export const NARRATION = {
+  '1.1': 'narration/1.1_what_is_ml.md',
+  '1.4': 'narration/1.4_spread_std.md',
+  '2.3': 'narration/2.3_least_squares.md',
+  '2.5': 'narration/2.5_overfitting.md',
+  '3.3': 'narration/3.3_precision_recall.md',
+  '4.2': 'narration/4.2_kmeans.md',
+  '4.4': 'narration/4.4_banking_segments.md',
+  '4.4': 'narration/4.4_banking_segments.md'
+};
 
 // UI dictionary
 export const STR = {
@@ -414,12 +565,12 @@ export const STR = {
     heroTag: 'Khóa học miễn phí · Song ngữ Việt – Anh',
     heroTitle: 'Machine Learning từ số 0',
     heroLead: 'Học ML từ những ý tưởng đơn giản nhất: không cần nền toán nặng, không cần biết lập trình. Mỗi bài có mô phỏng tương tác để tự kéo, tự thử và tự hiểu.',
-    tryit: 'Thử ngay', mean: 'Trung bình', median: 'Trung vị', reset: 'Đặt lại', newData: 'Dữ liệu mới', showLine: 'Hiện đường hồi quy',
+    tryit: 'Thử ngay', colab: 'Mở notebook Colab', videoScript: 'Kịch bản video', mean: 'Trung bình', median: 'Trung vị', reset: 'Đặt lại', newData: 'Dữ liệu mới', showLine: 'Hiện đường hồi quy',
     start: 'Bắt đầu học', lessons: 'bài học', units: 'chương', quizCount: 'câu quiz',
     openLesson: 'Mở bài', done: '✓ Đã xong', minutes: 'phút', back: '← Tất cả bài',
     stepOf: 'BƯỚC', of: '/', prev: '← Trước', next: 'Tiếp →', toQuiz: 'Làm quiz →', keyIdea: 'Ý chính',
     quizTitle: 'Tự kiểm tra', quizSub: 'Chọn đáp án. Bạn sẽ thấy giải thích ngay sau mỗi câu.', submit: 'Kiểm tra', yourScore: 'Điểm',
-    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành bản MVP!',
+    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành 4 chương đầu!',
     endText: 'Tiếp theo khóa học sẽ được mở rộng: clustering, random forest nâng cao, mạng nơ-ron, ML nhân quả (causal ML) và dữ liệu thị trường VN.',
     footer: 'Khóa học mở, nội dung có thể chỉnh sửa trên GitHub. Số liệu trong các ví dụ tài chính là minh họa.',
     showGaps: 'Hiện độ lệch', showResiduals: 'Hiện phần dư', showAll: 'Xem toàn bộ dữ liệu', hint: 'Mẹo:',
@@ -436,12 +587,12 @@ export const STR = {
     heroTag: 'Free course · Bilingual English – Vietnamese',
     heroTitle: 'Machine Learning from Zero',
     heroLead: 'Learn ML from the simplest ideas: no heavy maths, no programming required. Every lesson has an interactive simulation so you can drag, try and understand by yourself.',
-    tryit: 'Try it', mean: 'Mean', median: 'Median', reset: 'Reset', newData: 'New data', showLine: 'Show regression line',
+    tryit: 'Try it', colab: 'Open Colab notebook', videoScript: 'Video script', mean: 'Mean', median: 'Median', reset: 'Reset', newData: 'New data', showLine: 'Show regression line',
     start: 'Start learning', lessons: 'lessons', units: 'units', quizCount: 'quiz questions',
     openLesson: 'Open lesson', done: '✓ Done', minutes: 'min', back: '← All lessons',
     stepOf: 'STEP', of: '/', prev: '← Back', next: 'Next →', toQuiz: 'Take the quiz →', keyIdea: 'Key idea',
     quizTitle: 'Self-check', quizSub: 'Pick an answer. You will see an explanation right after each question.', submit: 'Check', yourScore: 'Score',
-    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the MVP!',
+    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the first 4 units!',
     endText: 'Next, the course will expand: clustering, advanced random forests, neural networks, causal ML and Vietnamese market data.',
     footer: 'Open course; content can be edited on GitHub. Numbers in finance examples are illustrative.',
     showGaps: 'Show gaps', showResiduals: 'Show residuals', showAll: 'Show all data', hint: 'Tip:',

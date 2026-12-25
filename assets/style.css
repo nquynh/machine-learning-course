@@ -100,3 +100,9 @@ table.t td.hl,table.t th.hl{background:#fff7ed;outline:2px solid var(--o)}
   .side{position:static}
   .hero h1{font-size:32px}
 }
+
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:6px 10px;border-radius:9px;border:1px solid #dbe3f0;background:#f8faff;color:var(--a2)}
+.linkbtn:hover{background:#eef2ff;text-decoration:none}
+.unit-h .nb{margin-left:auto;font-size:13px;font-weight:600;color:var(--a2);background:#eef2ff;padding:5px 10px;border-radius:9px;white-space:nowrap}
+@media (max-width:700px){.unit-h{flex-wrap:wrap}.unit-h .nb{margin-left:0}}

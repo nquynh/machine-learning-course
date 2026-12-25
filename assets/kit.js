@@ -74,7 +74,7 @@ export function frame(svg, m, { xlabel = '', ylabel = '', ticksX = 5, ticksY = 5
     g.append(s('line', { x1: x, y1: box.y, x2: x, y2: box.y + box.h, stroke: C.grid }));
     g.append(s('text', { x, y: box.y + box.h + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.mut }, tfmt(v)));
   }
-  for (let i = 0; i <= ticksY; i++) {
+  for (let i = 0; i <= (ticksY > 0 ? ticksY : -1); i++) {
     const v = dy[0] + (dy[1] - dy[0]) * i / ticksY, y = m.Y(v);
     g.append(s('line', { x1: box.x, y1: y, x2: box.x + box.w, y2: y, stroke: C.grid }));
     g.append(s('text', { x: box.x - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: C.mut }, fy(v)));

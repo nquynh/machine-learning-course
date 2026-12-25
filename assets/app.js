@@ -1,4 +1,4 @@
-import { STR, UNITS, LESSONS } from './data.js';
+import { STR, UNITS, LESSONS, COLAB, colabUrl, NARRATION } from './data.js';
 
 export const getLang = () => localStorage.getItem('ml-lang') || 'vi';
 export function setLang(l) { localStorage.setItem('ml-lang', l); location.reload(); }
@@ -48,11 +48,12 @@ function renderIndex() {
     </section>
     ${UNITS.map(u => `
       <section class="unit wrap">
-        <div class="unit-h"><span class="n">${u.id}</span><h2>${u.title[lang]}</h2><span class="sub">${u.sub[lang]}</span></div>
+        <div class="unit-h"><span class="n">${u.id}</span><h2>${u.title[lang]}</h2><span class="sub">${u.sub[lang]}</span>
+          <a class="nb" target="_blank" rel="noopener" href="${colabUrl(COLAB[u.id])}">▶ Colab: ch0${u.id}</a></div>
         <div class="grid">
           ${LESSONS.filter(l => l.unit === u.id).map(l => `
             <a class="lesson" href="lesson.html?id=${l.id}">
-              <div class="k">${l.id} · ${l.minutes} ${S.minutes}${done.has(l.id) ? ` · <span class="done">${S.done}</span>` : ''}</div>
+              <div class="k">${l.id} · ${l.minutes} ${S.minutes}${done.has(l.id) ? ` · <span class="done">${S.done}</span>` : ''}${NARRATION[l.id] ? ' · 🎬' : ''}</div>
               <h3>${l.title[lang]}</h3>
               <p>${l.goal[lang]}</p>
               <div class="m">${S.openLesson} →</div>
