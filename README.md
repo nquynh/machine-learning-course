@@ -42,8 +42,12 @@ Content: CC BY 4.0 · Code: MIT.
 - [Chương 2 – Hồi quy](notebooks/ch02_regression.ipynb)
 - [Chương 3 – Phân loại](notebooks/ch03_classification.ipynb)
 - [Chương 4 – Gom nhóm & Random Forest](notebooks/ch04_clustering_random_forest.ipynb)
+- [Chương 5 – Dự báo chuỗi thời gian tài chính](notebooks/ch05_time_series.ipynb)
 
 Mở trên Colab: `https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/notebooks/<file>.ipynb`. Mọi dữ liệu trong notebook là giả lập minh họa.
 
 ### Kịch bản video thuyết minh song ngữ VI/EN
-Bài 1.1, 1.4, 2.3, 2.5, 3.3, 4.2, 4.4 – xem trong thư mục [narration](narration/), hoặc bấm nút "Kịch bản video / Narration" trên trang bài học.
+Bài 1.1, 1.4, 2.3, 2.5, 3.3, 4.2, 4.4, 5.2, 5.5, 5.6 – xem trong thư mục [narration](narration/), hoặc bấm nút "Kịch bản video / Narration" trên trang bài học.
+
+### Chương 5: Dự báo chuỗi thời gian tài chính
+6 bài học (5.1–5.6) với mô phỏng tương tác: giá vàng SJC và độ nhớ (random walk), rò rỉ tương lai khi chia dữ liệu (xáo trộn vs theo thời gian), SMA/EMA/AR(1) trên tỷ giá USD/VND (cú sốc tháng 10/2022), Gradient Boosting dự báo CPI với mùa vụ Tết, backtest chiến lược với phí giao dịch VN và Sharpe, cạm bẫy đa kiểm định với 200 chiến lược ngẫu nhiên. Dữ liệu trong mô phỏng và notebook là giả lập minh họa.
