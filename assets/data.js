@@ -7,7 +7,9 @@ export const UNITS = [
   { id: 3, title: { vi: 'Phân loại: dự đoán nhãn', en: 'Classification: predicting categories' },
     sub: { vi: 'Vay được duyệt hay không? Email này có phải lừa đảo không?', en: 'Will the loan be approved? Is this email a scam?' } },
   { id: 4, title: { vi: 'Gom nhóm và Rừng ngẫu nhiên', en: 'Clustering and Random Forests' },
-    sub: { vi: 'Khách hàng của bạn có bao nhiêu kiểu? Ai sắp rời bỏ?', en: 'How many kinds of customers do you have? Who is about to leave?' } }
+    sub: { vi: 'Khách hàng của bạn có bao nhiêu kiểu? Ai sắp rời bỏ?', en: 'How many kinds of customers do you have? Who is about to leave?' } },
+  { id: 5, title: { vi: 'Dự báo chuỗi thời gian tài chính', en: 'Financial time-series forecasting' },
+    sub: { vi: 'Vàng, tỷ giá, CPI, VN-Index: dự báo được gì, và trung thực đến đâu?', en: 'Gold, FX, CPI, VN-Index: what can we forecast — and how honest are we?' } }
 ];
 
 const T = (vi, en) => ({ vi, en });
@@ -533,6 +535,132 @@ export const LESSONS = [
         o: [T('Hiểu nguyên nhân và hành động', 'Understand causes and act'), T('Giảm dung lượng file', 'Shrink file size'), T('Trang trí báo cáo', 'Decorate reports')], a: 0 },
       { q: T('Vì sao chỉ gửi voucher cho khách nguy cơ cao?', 'Why only send vouchers to high-risk users?'),
         o: [T('Vì mỗi voucher tốn chi phí', 'Because each voucher costs money'), T('Vì luật cấm gửi nhiều', 'The law forbids mass sending'), T('Vì không cần thiết', 'It is unnecessary')], a: 0 }
+    ]  },
+  // ───────────── UNIT 5 ─────────────
+  {
+    id: '5.1', unit: 5, minutes: 8,
+    title: T('Chuỗi thời gian tài chính: giá vàng, tỷ giá, chỉ số', 'Financial time series: gold, FX, stock indices'),
+    goal: T('Hiểu vì sao dự báo giá tài sản khó hơn dự báo tiền lương hay giá nhà.', 'Understand why forecasting asset prices is harder than forecasting salaries or house prices.'),
+    key: T('Giá tài sản biến động giống một "bước đi ngẫu nhiên": mỗi ngày mới khá giống ngày hôm qua cộng thêm một cú sốc khó đoán. Chuỗi như vậy gọi là không dừng (non-stationary) và có độ nhớ (autocorrelation). Mọi thứ ta dự báo được chỉ nằm trong phần "có nhớ" đó.', 'Asset prices move like a "random walk": each new day looks much like yesterday plus an unpredictable shock. Such a series is called non-stationary and has memory (autocorrelation). Whatever we can forecast lives only in that "memory" part.'),
+    steps: [
+      T('Khác biệt cơ bản: dự báo tiền lương của sinh viên mới ra trường theo kinh nghiệm và bằng cấp rất dễ, vì mức lương "nhớ" những yếu tố ổn định. Dự báo giá vàng SJC ngày mai thì khó hơn nhiều: 10:00 sáng mai, ngân hàng Nhà nước có thể điều chỉnh giá bán can thiệp, tin tức Fed, giá dầu thế giới đều có thể đổi giá trong một đêm.', 'The basic difference: forecasting a new graduate\'s salary from experience and degrees is easy, because salary "remembers" stable factors. Forecasting tomorrow\'s SJC gold price is far harder: by 10 am tomorrow, the State Bank may set an intervention selling price, and Fed news or world oil prices can move gold overnight.'),
+      T('Ba khái niệm cần biết. (1) Không dừng: giá vàng năm 2015 quanh 33–34 triệu/lượng, năm 2024–2025 quanh 80–90 triệu. Mức trung bình đổi theo thời gian nên không dùng được mô hình giả định "trung bình cố định". (2) Độ nhớ tự tương quan: giá hôm nay liên quan mạnh đến giá hôm qua (correlation > 0,95) nhưng lợi suất (phần trăm thay đổi) thì gần như không liên quan. (3) Lợi suất mới là thứ nên phân tích, không phải giá.', 'Three ideas. (1) Non-stationary: SJC gold hovered around 33–34 million VND per tael in 2015 and 80–90 million in 2024–2025. The level changes over time, so models that assume a fixed mean fail. (2) Memory (autocorrelation): today\'s price is strongly related to yesterday\'s (correlation > 0.95), but returns (percentage changes) are almost unrelated. (3) Analyse returns, not prices.'),
+      T('Mô phỏng: mô hình hóa giá vàng bằng bước đi ngẫu nhiên có trôi dần (drift) và một phần "nhớ" (rho). Kéo rho từ 0 đến 0,95: khi rho = 0, đường giá đi hoàn toàn ngẫu nhiên, không ai đoán được; khi rho cao, có xu hướng rõ (đi lên thì hay đi tiếp). Vàng Việt Nam ngoài giá thế giới còn có premium theo đợt can thiệp của NHNN — một "cú sốc" riêng khó mô hình hóa.', 'Simulation: model the gold price as a random walk with drift and a memory part (rho). Drag rho from 0 to 0.95: at rho = 0 the path is pure noise and nobody can predict it; at high rho there is clear momentum (up tends to continue). Vietnamese gold adds a premium driven by State Bank interventions — a special shock that is hard to model.'),
+      T('Vì sao giảng viên, nhà đầu tư hay nhầm? Vì giá có xu hướng tăng dài hạn trông "dễ dự báo". Nhưng mốc cơ bản (naive forecast) là "ngày mai bằng hôm nay" đã đạt đúng cho phần lớn biến động. Muốn "thắng" mốc này, mô hình phải khai thác phần nhớ thật sự — và phần đó ở thị trường hiệu quả thường rất nhỏ (a few percent).', 'Why do lecturers and investors get confused? Because long-run price trends look "easy to predict". But the baseline (naive forecast) — "tomorrow equals today" — already captures most of the movement. To beat it, a model must exploit real memory — and in efficient markets that part is usually tiny (a few percent).'),
+      T('Ứng dụng thực tế ở VN: quản trị rủi ro tỷ giá của doanh nghiệp xuất khẩu (USD/VND), dự báo lạm phát CPI cho ngân sách gia đình, dự trù chi phí vàng trang sức cho mùa cưới. Mục tiêu không phải "đoán trúng giá" mà là đo được bất định để ra quyết định phòng hộ đúng lúc.', 'Real use in Vietnam: FX risk management for exporters (USD/VND), CPI inflation forecasting for household budgeting, budgeting gold jewellery costs for wedding season. The goal is not "hitting the price" but measuring uncertainty to time hedging decisions.')
+    ],
+    quiz: [
+      { q: T('Giá tài sản thường được mô hình như:', 'Asset prices are usually modelled as:'),
+        o: [T('Bước đi ngẫu nhiên có độ nhớ', 'A random walk with memory'), T('Một hàm tất định theo thời gian', 'A deterministic function of time'), T('Một chuỗi dừng hoàn hảo', 'A perfectly stationary series')], a: 0 },
+      { q: T('Nên phân tích giá hay lợi suất?', 'Should we analyse prices or returns?'),
+        o: [T('Lợi suất, vì giá không dừng', 'Returns, because prices are non-stationary'), T('Giá, vì đơn giản', 'Prices, because it is simpler'), T('Không cần cả hai', 'Neither')], a: 0 },
+      { q: T('Mốc cơ bản khi dự báo giá ngày mai là:', 'The baseline for forecasting tomorrow is:'),
+        o: [T('Ngày mai bằng hôm nay (naive)', 'Tomorrow equals today (naive)'), T('Luôn tăng 1%', 'Always +1%'), T('Trung bình của cả chuỗi', 'Mean of the whole series')], a: 0 }
+    ]
+  },
+  {
+    id: '5.2', unit: 5, minutes: 8,
+    title: T('Chia dữ liệu theo thời gian và rò rỉ tương lai', 'Time-based splits and look-ahead leakage'),
+    goal: T('Chia train/test đúng cách cho chuỗi thời gian và nhận ra điểm số "ảo".', 'Split train/test correctly for time series and spot fake scores.'),
+    key: T('Trong chuỗi thời gian không được xáo trộn ngẫu nhiên. Chỉ huấn luyện trên quá khứ và kiểm tra trên tương lai. Xáo trộn khiến mô hình "học lén" từ tương lai (rò rỉ), điểm số đẹp nhưng vô dụng khi giao dịch thật.', 'Never shuffle time series at random. Train only on the past and test on the future. Shuffling lets the model peek at the future (leakage): great scores, useless in real trading.'),
+    steps: [
+      T('Ở Chương 2, ta chia ngẫu nhiên 80/20. Với giá cổ phiếu hay vàng, cách này sai nghiêm trọng. Ví dụ: dữ liệu VN-Index 2019–2025, xáo trộn thì mô hình học cả ngày giá 1.200 điểm (2021) lẫn 700 điểm (2019). Khi dự báo một điểm ngẫu nhiên trong 2021, các điểm "bạn" của nó ngay trước/sau đều nằm trong tập train — mô hình chỉ cần "nhớ" ngày đó.', 'In Chapter 2 we split randomly 80/20. For stock or gold prices that is badly wrong. Example: VN-Index 2019–2025, shuffled, so the model sees both the 1,200-point days (2021) and the 700-point days (2019). When predicting a random 2021 point, its neighbours before and after are in the training set — the model just "memorises" that day.'),
+      T('Cách đúng: chia theo thời gian (chronological split). Train trên 2019–2023, test trên 2024–2025. Nâng cao hơn là walk-forward: train 2019–2020, dự báo 2021; rồi train 2019–2021, dự báo 2022... Mỗi lần mô hình chỉ thấy quá khứ, giống hệt tình huống nhà đầu tư thật đối mặt.', 'The right way: a chronological split. Train on 2019–2023, test on 2024–2025. More advanced is walk-forward: train 2019–2020, forecast 2021; then train 2019–2021, forecast 2022... Each time the model sees only the past, exactly like a real investor.'),
+      T('Mô phỏng: chọn "Xáo trộn" hay "Theo thời gian". Xáo trộn cho R² test rất cao (đường mô hình bám sát giá) nhưng đó là ảo. Theo thời gian cho R² gần 0 hoặc âm — đúng với thực tế rằng giá khó đoán. So sánh hai điểm số và ghi nhớ chúng.', 'Simulation: choose "Shuffle" or "Time split". Shuffle gives a very high test R² (the model line hugs the price), but it is fake. The time split gives R² near 0 or negative — honest about the fact that prices are hard to predict. Compare the two scores and remember them.'),
+      T('Rò rỉ (leakage) không chỉ là xáo trộn. Ví dụ: dùng "giá đóng cửa hôm nay" để dự báo "lợi nhuận hôm nay" (đã biết rồi); dùng đường trung bình trượt tính trên cả tương lai (rolling mean của cả chuỗi); hoặc chuẩn hóa dữ liệu trước khi chia (dùng trung bình/bất định của tập test). Quy tắc vàng: tại thời điểm t, chỉ được dùng thông tin đến t.', 'Leakage is not only shuffling. Examples: using "today\'s close" to predict "today\'s return" (already known); using a rolling mean computed over the full series including the future; or standardising before splitting (using test statistics). Golden rule: at time t, use only information up to t.'),
+      T('Kinh nghiệm VN: nhiều báo cáo phân tích dùng dữ liệu tần suất năm với chỉ khoảng 20–25 quan sát — quá ít để chia tập test đủ lớn. Giải pháp: walk-forward với cửa sổ mở rộng (expanding window) và báo cáo kết quả từng năm thay vì một con số trung bình.', 'Vietnam lesson: many analyst reports use annual data with only 20–25 observations — too few for a decent test set. Solution: walk-forward with an expanding window and report results per year instead of a single average.')
+    ],
+    quiz: [
+      { q: T('Chia train/test cho chuỗi thời gian đúng nhất là:', 'The correct train/test split for time series is:'),
+        o: [T('Quá khứ để train, tương lai để test', 'Past for train, future for test'), T('Xáo trộn ngẫu nhiên', 'Random shuffle'), T('Chọn ngày có giá cao để test', 'Pick high-price days for test')], a: 0 },
+      { q: T('R² rất cao khi xáo trộn dữ liệu giá là dấu hiệu của:', 'A very high R² after shuffling price data signals:'),
+        o: [T('Rò rỉ thông tin tương lai', 'Look-ahead leakage'), T('Mô hình xuất sắc', 'An excellent model'), T('Thị trường hiệu quả', 'Market efficiency')], a: 0 },
+      { q: T('Tại thời điểm t, được dùng thông tin:', 'At time t, you may use information:'),
+        o: [T('Đến thời điểm t', 'Up to time t'), T('Toàn bộ chuỗi', 'The whole series'), T('Chỉ tương lai', 'Only the future')], a: 0 }
+    ]
+  },
+  {
+    id: '5.3', unit: 5, minutes: 9,
+    title: T('Trung bình trượt và ARIMA: tỷ giá USD/VND', 'Moving averages and ARIMA: USD/VND exchange rate'),
+    goal: T('Làm quen với hai công cụ cổ điển nhưng vẫn hiệu quả: trung bình trượt và mô hình AR.', 'Get to know two classic but still useful tools: moving averages and AR models.'),
+    key: T('Trung bình trượt (SMA/EMA) làm mượt nhiễu để thấy xu hướng. ARIMA = phần "AR" (giá trị phụ thuộc vào các giá trị trước) + phần "MA" (phụ thuộc vào các cú sốc trước) + phần "I" (lấy sai phân để thành chuỗi dừng). Ký hiệu (p, d, q).', 'Moving averages (SMA/EMA) smooth noise to reveal trends. ARIMA = "AR" (depends on past values) + "MA" (depends on past shocks) + "I" (differencing to make the series stationary). Notation (p, d, q).'),
+    steps: [
+      T('Tỷ giá USD/VND là một biến rất "gần gũi" với doanh nghiệp VN: một nhà xuất khẩu gạo Cần Thơ xuất khẩu 1 triệu USD có thể lãi hoặc lỗ vài tỷ đồng chỉ vì tỷ giá đổi 1%. Tháng 10/2022, Ngân hàng Nhà nước nới biên độ lên ±5% sau khi tỷ giá chạm "trần" — một cú sốc có thể nhận ra trên biểu đồ.', 'USD/VND is a very "local" variable: a rice exporter in Can Tho shipping 1 million USD can gain or lose billions of dong from a 1% FX move. In October 2022 the State Bank widened the band to ±5% after the rate hit the ceiling — a shock visible on the chart.'),
+      T('Trung bình trượt đơn giản SMA(n): giá trị trung bình n kỳ gần nhất. Ví dụ SMA(5) của tỷ giá 25.000, 25.010, 24.990, 25.005, 25.020 = 25.005. EMA(n) cho trọng số cao hơn cho kỳ gần nhất, nên phản ứng nhanh hơn. Mô phỏng: kéo độ dài cửa sổ — cửa sổ ngắn bám sát (nhiều nhiễu), cửa sổ dài mượt (phản ứng chậm).', 'Simple moving average SMA(n): the average of the last n periods. Example, SMA(5) of 25,000, 25,010, 24,990, 25,005, 25,020 = 25,005. EMA(n) gives more weight to the latest value, so it reacts faster. Simulation: drag the window length — short windows hug the data (noisy), long windows are smooth (slow).'),
+      T('Đường cắt vàng (golden cross): SMA ngắn cắt lên SMA dài thường báo xu hướng tăng. Nhiều hệ thống giao dịch tỷ giá tại ngân hàng thương mại VN dùng tín hiệu như vậy cho phòng hộ. Nhưng nhớ: tín hiệu trễ — khi thấy cắt, giá đã chạy một đoạn.', 'Golden cross: the short SMA crossing above the long SMA often signals an uptrend. Many FX desks at Vietnamese commercial banks use such signals for hedging. But remember: the signal lags — by the time you see the cross, the price has already moved.'),
+      T('AR(p) đơn giản nhất AR(1): hôm nay = hằng số + φ × hôm qua + sốc. Nếu φ = 0,9, mức độ "nhớ" rất cao. Mô phỏng chế độ "AR(1)": xem đường dự báo (xanh) bám sát giá thật một bước tới khi φ lớn; khi φ nhỏ, dự báo gần như phẳng ở mức trung bình.', 'The simplest AR(p), AR(1): today = constant + φ × yesterday + shock. If φ = 0.9, memory is very strong. In the "AR(1)" mode of the simulation, the forecast (blue) tracks the real price one step ahead when φ is large; with small φ it is almost flat at the mean.'),
+      T('Chọn tham số: ACF/PACF là hai biểu đồ "cái lược" giúp chọn p và q, ADF test kiểm tra chuỗi dừng, AIC/BIC so sánh mô hình. Ví dụ thực hành: chuỗi CPI VN theo tháng thường có (p,d,q) quanh (1,1,1). Gói statsmodels của Python làm tất cả các bước này trong 5 dòng code — xem notebook Colab Chương 5.', 'Choosing parameters: ACF/PACF are "comb" charts that help pick p and q, the ADF test checks stationarity, AIC/BIC compare models. Hands-on: Vietnam\'s monthly CPI is often around (1,1,1). Python\'s statsmodels package does all of this in 5 lines — see the Chapter 5 Colab notebook.')
+    ],
+    quiz: [
+      { q: T('Cửa sổ trung bình trượt càng dài thì:', 'A longer moving-average window makes the line:'),
+        o: [T('Mượt hơn nhưng chậm hơn', 'Smoother but slower'), T('Bám sát hơn', 'Tighter'), T('Không đổi', 'Unchanged')], a: 0 },
+      { q: T('Trong ARIMA(p,d,q), "d" là:', 'In ARIMA(p,d,q), "d" is:'),
+        o: [T('Số lần sai phân', 'Number of differences'), T('Độ dài chuỗi', 'Series length'), T('Số cú sốc', 'Number of shocks')], a: 0 },
+      { q: T('Đường cắt vàng (golden cross) thường báo:', 'A golden cross usually signals:'),
+        o: [T('Xu hướng tăng, nhưng có độ trễ', 'An uptrend, but with a lag'), T('Giá sụp ngay lập tức', 'An immediate crash'), T('Không có ý nghĩa gì', 'Nothing at all')], a: 0 }
+    ]
+  },
+  {
+    id: '5.4', unit: 5, minutes: 9,
+    title: T('ML cho chuỗi thời gian: đặc trưng trễ và Gradient Boosting', 'ML for time series: lag features and Gradient Boosting'),
+    goal: T('Biến bài toán chuỗi thời gian thành bài toán hồi quy của Chương 2, và đánh giá bằng mốc cơ bản.', 'Turn a time-series problem into the Chapter 2 regression problem, and score it against a baseline.'),
+    key: T('Cách phổ biến nhất để dùng ML cho chuỗi thời gian là tạo "đặc trưng trễ" (lags): dùng giá trị của 1, 2, 3, 12 tháng trước làm biến đầu vào. Gradient Boosting (XGBoost/LightGBM) học được quan hệ phi tuyến mà ARIMA không bắt được. Nhưng luôn so MAE với naive (tháng trước) và seasonal naive (cùng tháng năm ngoái).', 'The most common way to use ML for time series is lag features: use values from 1, 2, 3, 12 months ago as inputs. Gradient Boosting (XGBoost/LightGBM) learns non-linear relations that ARIMA misses. But always compare MAE with naive (last month) and seasonal naive (same month last year).'),
+    steps: [
+      T('Ví dụ: dự báo CPI tháng tới (tăng bao nhiêu % so với năm trước) để doanh nghiệp bán thực phẩm dự trù giá nguyên liệu. Dữ liệu CPI VN có mùa vụ rõ: Tết tháng 1–2, mùa tựu trường, cuối năm tăng chi tiêu. ARIMA tuyến tính khó bắt mùa vụ, còn cây quyết định thì bắt dễ hơn.', 'Example: forecast next month\'s CPI (year-on-year % change) so a food company can budget ingredient prices. Vietnam\'s CPI is seasonal: Tet in January–February, back-to-school season, year-end spending. A linear ARIMA struggles with seasonality; trees catch it easily.'),
+      T('Tạo đặc trưng: y_t = CPI tháng t. Đầu vào: CPI tháng t−1, t−2, t−3 (gần đây), t−12 (cùng tháng năm ngoái, bắt mùa vụ), trung bình trượt 3 tháng, giá xăng dầu thế giới (biến ngoại sinh), độ lệch CPI tháng này so với cùng kỳ (YoY). Mô hình: Gradient Boosting — 200 cây nông (depth 3) để tránh overfit với chỉ vài trăm tháng dữ liệu.', 'Features: y_t = CPI of month t. Inputs: CPI of t−1, t−2, t−3 (recent), t−12 (same month last year, captures seasonality), 3-month moving average, world oil price (exogenous variable), year-on-year change. Model: Gradient Boosting — 200 shallow trees (depth 3) to avoid overfitting with only a few hundred months.'),
+      T('Mô phỏng: chọn mô hình "Naive" (bằng tháng trước), "Theo mùa" (bằng cùng tháng năm ngoái) hoặc "Gradient Boosting" (ML). So sánh MAE và MAPE trên tập test theo thời gian. Khi dữ liệu có mùa vụ mạnh, ML vượt naive; khi chỉ là nhiễu, ML không vượt được.', 'Simulation: choose "Naive" (last month), "Seasonal" (same month last year) or "Gradient Boosting" (ML). Compare MAE and MAPE on a time-based test set. When seasonality is strong, ML beats naive; when it is just noise, ML cannot.'),
+      T('Kết quả thực tế đáng học: cuộc thi M5 (Walmart, 2020) — LightGBM + đặc trưng mùa vụ đánh bại nhiều mô hình mạng nơ-ron phức tạp. Ý chính: kỹ thuật tạo đặc trưng quan trọng hơn chọn thuật toán. Ở VN, cùng cách làm dùng được cho doanh thu bán lẻ theo tháng của chuỗi siêu thị, sản lượng điện tiêu thụ (EVN), hay lưu lượng khách du lịch (Tết, hè).', 'Real lesson: the M5 competition (Walmart, 2020) — LightGBM + seasonal features beat many complex neural networks. The point: feature engineering matters more than the algorithm. In Vietnam the same approach works for monthly retail revenue of supermarket chains, electricity consumption (EVN), or tourist arrivals (Tet, summer).'),
+      T('Cảnh báo: khi dự báo nhiều bước tới (ví dụ 12 tháng), lỗi tích lũy nhanh. Giải pháp: dự báo đệ quy (dùng dự báo của mình làm đầu vào cho bước sau), dự báo trực tiếp (một mô hình cho mỗi bước), hoặc dự báo bằng tỷ lệ tăng so với tháng trước. Luôn kiểm tra: nếu mô hình không đánh bại naive, hãy dùng naive — nó rẻ hơn và dễ giải thích hơn.', 'Warning: multi-step forecasts (e.g. 12 months) accumulate error quickly. Solutions: recursive forecasting (feed your own forecasts back), direct forecasting (one model per step), or forecasting growth rates. Always check: if the model does not beat naive, use naive — it is cheaper and easier to explain.')
+    ],
+    quiz: [
+      { q: T('Đặc trưng trễ (lag) là:', 'Lag features are:'),
+        o: [T('Giá trị quá khứ làm biến đầu vào', 'Past values used as inputs'), T('Giá trị tương lai', 'Future values'), T('Một loại sai số', 'A type of error')], a: 0 },
+      { q: T('Mốc cơ bản quan trọng nhất cho CPI tháng là:', 'The key baseline for monthly CPI is:'),
+        o: [T('Naive và seasonal naive', 'Naive and seasonal naive'), T('Mạng nơ-ron sâu', 'A deep neural network'), T('Giá vàng', 'The gold price')], a: 0 },
+      { q: T('Mô hình ML không vượt naive thì nên:', 'If ML does not beat naive, you should:'),
+        o: [T('Dùng naive', 'Use naive'), T('Tăng số lớp mạng', 'Add more layers'), T('Bỏ dữ liệu test', 'Drop the test data')], a: 0 }
+    ]
+  },
+  {
+    id: '5.5', unit: 5, minutes: 10,
+    title: T('Backtest chiến lược giao dịch: phí, trượt giá, Sharpe', 'Backtesting a trading strategy: fees, slippage, Sharpe'),
+    goal: T('Biết biến một dự báo thành chiến lược, và biết vì sao backtest đẹp thường là lừa đảo.', 'Turn a forecast into a strategy — and know why a pretty backtest is often a scam.'),
+    key: T('Backtest = chạy thử chiến lược trên dữ liệu quá khứ. Ba thứ hay bị bỏ quên: phí giao dịch (ở VN khoảng 0,15–0,35% mỗi lần mua/bán, cộng thuế bán 0,1%), trượt giá (slippage, đặc biệt khi thanh khoản thấp hoặc biên độ), và chu kỳ thanh toán T+2. Sharpe = lợi nhuận thặng dư so với lãi suất phi rủi ro, chia cho độ biến động.', 'Backtest = running a strategy on past data. Three things often forgotten: transaction fees (in Vietnam roughly 0.15–0.35% per buy/sell plus 0.1% selling tax), slippage (especially with low liquidity or price bands), and the T+2 settlement cycle. Sharpe = excess return over the risk-free rate divided by volatility.'),
+    steps: [
+      T('Chiến lược đơn giản: "Nếu mô hình báo VN-Index ngày mai tăng, mua; báo giảm, bán (nắm tiền mặt)." Ngưỡng: chỉ giao dịch khi xác suất > 55%. So sánh với chiến lược "mua và giữ" (buy-and-hold) cả năm.', 'Simple strategy: "If the model says VN-Index rises tomorrow, buy; if it says fall, go to cash." Threshold: trade only when probability > 55%. Compare with buy-and-hold for the year.'),
+      T('Chi phí thật: ở VN, mỗi vòng mua-bán tốn khoảng 0,3–0,5% (phí môi giới hai chiều + thuế bán 0,1%). Nếu chiến lược giao dịch 100 lần mỗi năm, chi phí có thể ăn hết 30–50% lợi nhuận. Trượt giá khi bán nhiều cổ phiếu thanh khoản thấp còn tệ hơn. Mô phỏng: kéo thanh trượt chi phí từ 0% đến 0,6% mỗi lần giao dịch.', 'Real costs: in Vietnam a buy-sell round trip costs roughly 0.3–0.5% (two-way brokerage plus 0.1% selling tax). Trading 100 times a year, costs can eat 30–50% of profits. Slippage when selling many illiquid shares is even worse. Simulation: drag the cost slider from 0% to 0.6% per trade.'),
+      T('Mô phỏng: đường đỏ = chiến lược theo mô hình, đường xanh = mua và giữ. Khi chi phí = 0, chiến lược trông giỏi. Kéo chi phí lên 0,3%: lợi nhuận bốc hơi, thậm chí lỗ. Đó là lý do "tín hiệu" trên mạng thường không kiếm được tiền thật.', 'Simulation: red line = model-based strategy, blue line = buy-and-hold. With zero costs the strategy looks great. Raise costs to 0.3%: profits evaporate, maybe a loss. That is why online "signals" rarely make real money.'),
+      T('Sharpe ratio = (lợi nhuận bình quân − lãi suất phi rủi ro) / độ lệch chuẩn × √252 (số ngày giao dịch). Ví dụ: chiến lược lời 18%/năm, biến động 12%/năm, lãi suất 5% → Sharpe = (0,18−0,05)/0,12 = 1,08. Trên 1 là tốt; trên 2 là rất hiếm. Bấm "Xem Sharpe": so sánh Sharpe của chiến lược và mua-giữ.', 'Sharpe ratio = (mean return − risk-free rate) / standard deviation × √252 (trading days). Example: a strategy returns 18%/year with 12% volatility, risk-free 5% → Sharpe = (0.18 − 0.05) / 0.12 = 1.08. Above 1 is good; above 2 is very rare. Click "Show Sharpe" to compare strategy vs buy-and-hold.'),
+      T('Những thứ khác cần kiểm tra: drawdown (mức sụt lớn nhất — nhà đầu tư chịu được bao nhiêu %?), thời gian giữ cổ phiếu trung bình, tỷ lệ thắng, kết quả từng năm (đừng chỉ nhìn cả giai đoạn), và kiểm tra với nhiều mã/thị trường khác nhau. Tháng 4/2020, VN-Index giảm gần 30% trong vài tuần — chiến lược nào không sống sót được cú giảm đó thì không nên dùng.', 'Other checks: drawdown (biggest fall — how much pain can an investor take?), average holding period, win rate, results by year (do not just look at the total), and testing on many tickers/markets. In April 2020 the VN-Index fell nearly 30% in a few weeks — a strategy that cannot survive that fall should not be used.')
+    ],
+    quiz: [
+      { q: T('Phí giao dịch làm backtest:', 'Transaction fees make a backtest:'),
+        o: [T('Kém đi, có khi từ lời thành lỗ', 'Worse — sometimes turning profit into loss'), T('Không ảnh hưởng', 'No difference'), T('Tốt hơn', 'Better')], a: 0 },
+      { q: T('Sharpe = 1,5 nghĩa là:', 'Sharpe = 1.5 means:'),
+        o: [T('Lợi nhuận thặng dư bằng 1,5 lần biến động', 'Excess return is 1.5 times volatility'), T('Lãi 150%', '150% profit'), T('Rủi ro bằng 0', 'Zero risk')], a: 0 },
+      { q: T('Nên kiểm tra chiến lược qua:', 'A strategy should be checked across:'),
+        o: [T('Nhiều năm, nhiều mã, mức drawdown', 'Many years, many tickers, drawdown'), T('Chỉ một năm tốt nhất', 'Only the best year'), T('Chỉ phí = 0', 'Only zero fees')], a: 0 }
+    ]
+  },
+  {
+    id: '5.6', unit: 5, minutes: 9,
+    title: T('Thực tế: "100 chiến lược" và bài học khiêm tốn', 'Case study: "100 strategies" and the humility lesson'),
+    goal: T('Tự thấy vì sao thử nhiều mô hình đến khi có một cái "đẹp" là cạm bẫy đa kiểm định.', 'See for yourself why trying many models until one looks good is a multiple-testing trap.'),
+    key: T('Nếu thử 100 chiến lược ngẫu nhiên trên dữ liệu, trung bình 5 chiến lược sẽ có p-value < 0,05 dù chẳng có tín hiệu nào. Mỗi lần "chỉnh thử" là thêm một lần kiểm định. Bắt buộc: giữ dữ liệu test riêng, chỉ nhìn một lần; ưu tiên hiểu vì sao mô hình thắng; nghi ngờ mọi kết quả Sharpe > 3 trên dữ liệu ngày.', 'If you try 100 random strategies on data, on average 5 will have p-value < 0.05 even with no signal at all. Every "tweak and retry" is another test. Mandatory: keep a separate test set, look at it once; understand why a model wins; be suspicious of any Sharpe > 3 on daily data.'),
+    steps: [
+      T('Câu chuyện hay gặp ở VN: một nhóm sinh viên thử 100 tổ hợp tín hiệu kỹ thuật (SMA 5/20, RSI, MACD, Bollinger...) trên VN-Index. Có vài tổ hợp lời 40%/năm trên 2019–2022, Sharpe 2,5. Họ báo cáo luận văn là "tìm ra chiến lược". Trên 2023–2025 thì lỗ nặng.', 'A common story in Vietnam: students try 100 combinations of technical signals (SMA 5/20, RSI, MACD, Bollinger...) on the VN-Index. A few return 40%/year over 2019–2022, Sharpe 2.5. Their thesis says "we found a strategy". On 2023–2025 it loses badly.'),
+      T('Mô phỏng: 200 chiến lược hoàn toàn ngẫu nhiên (không tín hiệu). Chọn "chọn tốt nhất trên train". Kết quả: trên train, chiến lược "vô địch" tăng vượt trội. Bấm "Kiểm tra trên test": trên test, nó thường thua cả mua-giữ. Lặp lại nhiều lần — đó chính là p-hacking.', 'Simulation: 200 purely random strategies (no signal). Click "pick best on train". Result: on train, the "champion" strategy soars. Click "Test on holdout": on test it usually loses to buy-and-hold. Repeat — that is p-hacking.'),
+      T('Đây là "cái rổ lớn" của Bailey, Borwein, López de Prado và Zhu (2014, Notices of the AMS): với 7 năm dữ liệu ngày, thử đủ nhiều chiến lược thì Sharpe 1,0 "đẹp" có thể chỉ là kết quả ngẫu nhiên. Khắc phục: tính Sharpe có hiệu chỉnh số lần thử (deflated Sharpe ratio), chia dữ liệu train/test rõ ràng, hoặc chạy kiểm định đa lần bù (Bonferroni/FDR).', 'This is the "backtest overfitting" problem described by Bailey, Borwein, López de Prado and Zhu (2014, Notices of the AMS): with 7 years of daily data, trying enough strategies makes a "great" Sharpe of 1.0 possibly just luck. Fixes: a deflated Sharpe ratio that corrects for the number of trials, a clear train/test split, or multiple-testing corrections (Bonferroni/FDR).'),
+      T('Kỷ luật nghiên cứu tối thiểu cho đồ án sinh viên và đề tài giảng viên: (1) Viết giả thuyết TRƯỚC khi xem dữ liệu test. (2) Ghi lại mọi mô hình đã thử (cả mô hình thất bại). (3) Báo cáo kết quả mua-giữ và naive bên cạnh. (4) Nếu kết quả đẹp bất thường, hỏi "có thể có rò rỉ gì?" (5) Thử trên thị trường thứ hai (ví dụ HNX, vàng, tỷ giá).', 'Minimum research discipline for student theses and lecturer projects: (1) write the hypothesis BEFORE seeing the test data; (2) log every model tried (including failures); (3) report buy-and-hold and naive next to the strategy; (4) if results look too good, ask "where could leakage be?"; (5) test on a second market (e.g. HNX, gold, FX).'),
+      T('Bài học lớn: thị trường hiệu quả một cách tương đối — không phải "không thể thắng" mà là "thắng khó và nhỏ". Giá trị lớn nhất của ML trong tài chính thường nằm ở quản trị rủi ro, phát hiện gian lận, phân khúc khách hàng, tối ưu vận hành — như Chương 3, 4 — hơn là dự báo giá. Hãy trung thực: một mô hình khiêm tốn có kỷ luật tốt hơn một mô hình hào nhoáng.', 'The big lesson: markets are relatively efficient — not "unbeatable" but "hard to beat, and only slightly". ML\'s biggest value in finance is usually in risk management, fraud detection, customer segmentation and operations optimisation — as in Chapters 3 and 4 — more than in price forecasting. Be honest: a humble model with discipline beats a flashy one.')
+    ],
+    quiz: [
+      { q: T('Thử 100 chiến lược ngẫu nhiên, trung bình khoảng:', 'Trying 100 random strategies gives on average:'),
+        o: [T('5 chiến lược "có ý nghĩa" dù không có tín hiệu', '5 "significant" strategies with no signal'), T('0 chiến lược đẹp', '0 good strategies'), T('100 chiến lược đều thắng', '100 winners')], a: 0 },
+      { q: T('Sharpe > 3 trên dữ liệu ngày nên:', 'Sharpe > 3 on daily data should:'),
+        o: [T('Bị nghi ngờ rò rỉ/overfit', 'Raise suspicion of leakage/overfitting'), T('Được tung hô', 'Be celebrated'), T('Bỏ qua', 'Be ignored')], a: 0 },
+      { q: T('Kỷ luật tốt nhất là:', 'The best discipline is:'),
+        o: [T('Chỉ nhìn test một lần, báo cáo cả mô hình thất bại', 'Look at test once, report failures too'), T('Chỉnh mô hình đến khi đẹp', 'Tweak until it looks good'), T('Chỉ báo cáo chiến lược tốt nhất', 'Report only the best strategy')], a: 0 }
     ]
   }
 ];
@@ -542,7 +670,8 @@ export const COLAB = {
   1: 'notebooks/ch01_data_foundations.ipynb',
   2: 'notebooks/ch02_regression.ipynb',
   3: 'notebooks/ch03_classification.ipynb',
-  4: 'notebooks/ch04_clustering_random_forest.ipynb'
+  4: 'notebooks/ch04_clustering_random_forest.ipynb',
+  5: 'notebooks/ch05_time_series.ipynb'
 };
 export const colabUrl = p => 'https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/' + p;
 
@@ -554,7 +683,10 @@ export const NARRATION = {
   '2.5': 'narration/2.5_overfitting.md',
   '3.3': 'narration/3.3_precision_recall.md',
   '4.2': 'narration/4.2_kmeans.md',
-  '4.4': 'narration/4.4_banking_segments.md'
+  '4.4': 'narration/4.4_banking_segments.md',
+  '5.2': 'narration/5.2_time_split_leakage.md',
+  '5.5': 'narration/5.5_backtest.md',
+  '5.6': 'narration/5.6_backtest_overfitting.md'
 };
 
 // UI dictionary
@@ -569,8 +701,8 @@ export const STR = {
     openLesson: 'Mở bài', done: '✓ Đã xong', minutes: 'phút', back: '← Tất cả bài',
     stepOf: 'BƯỚC', of: '/', prev: '← Trước', next: 'Tiếp →', toQuiz: 'Làm quiz →', keyIdea: 'Ý chính',
     quizTitle: 'Tự kiểm tra', quizSub: 'Chọn đáp án. Bạn sẽ thấy giải thích ngay sau mỗi câu.', submit: 'Kiểm tra', yourScore: 'Điểm',
-    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành 4 chương đầu!',
-    endText: 'Tiếp theo khóa học sẽ được mở rộng: clustering, random forest nâng cao, mạng nơ-ron, ML nhân quả (causal ML) và dữ liệu thị trường VN.',
+    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành Chương 5!',
+    endText: 'Tiếp theo khóa học có thể mở rộng sang mạng nơ-ron, ML nhân quả (causal ML) và dữ liệu thị trường VN.',
     footer: 'Khóa học mở, nội dung có thể chỉnh sửa trên GitHub. Số liệu trong các ví dụ tài chính là minh họa.',
     showGaps: 'Hiện độ lệch', showResiduals: 'Hiện phần dư', showAll: 'Xem toàn bộ dữ liệu', hint: 'Mẹo:',
     level: 'San bằng', outlierOn: 'Bỏ giá trị bất thường', outlierOff: 'Thêm giá trị bất thường', atmLarge: 'Thêm giao dịch lớn',
@@ -591,8 +723,8 @@ export const STR = {
     openLesson: 'Open lesson', done: '✓ Done', minutes: 'min', back: '← All lessons',
     stepOf: 'STEP', of: '/', prev: '← Back', next: 'Next →', toQuiz: 'Take the quiz →', keyIdea: 'Key idea',
     quizTitle: 'Self-check', quizSub: 'Pick an answer. You will see an explanation right after each question.', submit: 'Check', yourScore: 'Score',
-    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the first 4 units!',
-    endText: 'Next, the course will expand: clustering, advanced random forests, neural networks, causal ML and Vietnamese market data.',
+    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished Unit 5!',
+    endText: 'Next, the course can expand into neural networks, causal ML and Vietnamese market data.',
     footer: 'Open course; content can be edited on GitHub. Numbers in finance examples are illustrative.',
     showGaps: 'Show gaps', showResiduals: 'Show residuals', showAll: 'Show all data', hint: 'Tip:',
     level: 'Level the bars', outlierOn: 'Remove outlier', outlierOff: 'Add an outlier', atmLarge: 'Add a large withdrawal',
