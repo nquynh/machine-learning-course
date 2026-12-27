@@ -69,7 +69,7 @@ export function frame(svg, m, { xlabel = '', ylabel = '', ticksX = 5, ticksY = 5
   const fy = tfmtY || tfmt;
   const { box, dx, dy } = m;
   const g = s('g');
-  for (let i = 0; i <= ticksX; i++) {
+  for (let i = 0; i <= (ticksX > 0 ? ticksX : -1); i++) {
     const v = dx[0] + (dx[1] - dx[0]) * i / ticksX, x = m.X(v);
     g.append(s('line', { x1: x, y1: box.y, x2: x, y2: box.y + box.h, stroke: C.grid }));
     g.append(s('text', { x, y: box.y + box.h + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.mut }, tfmt(v)));

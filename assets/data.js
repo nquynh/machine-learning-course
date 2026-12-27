@@ -9,7 +9,9 @@ export const UNITS = [
   { id: 4, title: { vi: 'Gom nhóm và Rừng ngẫu nhiên', en: 'Clustering and Random Forests' },
     sub: { vi: 'Khách hàng của bạn có bao nhiêu kiểu? Ai sắp rời bỏ?', en: 'How many kinds of customers do you have? Who is about to leave?' } },
   { id: 5, title: { vi: 'Dự báo chuỗi thời gian tài chính', en: 'Financial time-series forecasting' },
-    sub: { vi: 'Vàng, tỷ giá, CPI, VN-Index: dự báo được gì, và trung thực đến đâu?', en: 'Gold, FX, CPI, VN-Index: what can we forecast — and how honest are we?' } }
+    sub: { vi: 'Vàng, tỷ giá, CPI, VN-Index: dự báo được gì, và trung thực đến đâu?', en: 'Gold, FX, CPI, VN-Index: what can we forecast — and how honest are we?' } },
+  { id: 6, title: { vi: 'Machine Learning nhân quả', en: 'Causal Machine Learning' },
+    sub: { vi: 'Tương quan không phải nhân quả: thử nghiệm, khớp, Double ML, Causal Forest, uplift', en: 'Correlation is not causation: trials, matching, Double ML, Causal Forest, uplift' } }
 ];
 
 const T = (vi, en) => ({ vi, en });
@@ -662,6 +664,132 @@ export const LESSONS = [
       { q: T('Kỷ luật tốt nhất là:', 'The best discipline is:'),
         o: [T('Chỉ nhìn test một lần, báo cáo cả mô hình thất bại', 'Look at test once, report failures too'), T('Chỉnh mô hình đến khi đẹp', 'Tweak until it looks good'), T('Chỉ báo cáo chiến lược tốt nhất', 'Report only the best strategy')], a: 0 }
     ]
+  },  // ───────────── UNIT 6 ─────────────
+  {
+    id: '6.1', unit: 6, minutes: 9,
+    title: T('Tương quan không phải nhân quả: biến gây nhiễu', 'Correlation is not causation: confounders'),
+    goal: T('Phân biệt "dự đoán" (Chương 2–5) với "nếu ta can thiệp thì sao?".', 'Tell "prediction" (Chapters 2–5) from "what if we intervene?".'),
+    key: T('Các mô hình ở Chương 1–5 học p(y | x): điều gì hay xảy ra khi thấy x. Câu hỏi nhân quả là p(y | do(x)): nếu ta CHỦ ĐỘNG thay đổi x thì y sẽ thế nào? (do-calculus, Judea Pearl). Hai câu hỏi khác nhau khi có biến gây nhiễu ảnh hưởng đến cả x lẫn y.', 'The models in Chapters 1–5 learn p(y | x): what tends to happen when we see x. Causal questions ask p(y | do(x)): if we ACTIVELY change x, what happens to y? (Pearl\'s do-calculus). The two differ when a confounder affects both x and y.'),
+    steps: [
+      T('Ví dụ ngân hàng VN: ngân hàng A nhận thấy khách có thẻ tín dụng chi tiêu trung bình 8 triệu đồng/tháng, khách không thẻ chỉ 4 triệu. Kết luận vội: "phát thẻ tín dụng sẽ khiến khách chi tiêu gấp đôi". Sai! Người đồng ý nhận thẻ vốn đã là người thu nhập cao, chi tiêu nhiều, trẻ và quen tài chính số. Đó là các biến gây nhiễu (confounder): ảnh hưởng đến việc "có thẻ" lẫn "chi tiêu".', 'Example, a Vietnamese bank: Bank A sees cardholders spend 8 million VND/month on average vs 4 million for non-cardholders. The hasty conclusion: "issuing a credit card will double spending". Wrong! People who accept a card were already higher-income, higher-spending, younger and digitally savvy. Those are the confounders: they affect both "having a card" and "spending".'),
+      T('Câu hỏi dự đoán khác câu hỏi nhân quả. Dự đoán: "khách 28 tuổi, lương 20 triệu sẽ chi tiêu bao nhiêu?" — mô hình hồi quy làm tốt (Chương 2). Nhân quả: "Nếu ngân hàng TẶNG thẻ cho khách 35 tuổi lương 12 triệu, chi tiêu tăng bao nhiêu?" — cần loại bỏ ảnh hưởng của biến gây nhiễu. Ký hiệu: E[Y | X] so với E[Y | do(W)].', 'Prediction differs from causation. Prediction: "how much will a 28-year-old earning 20 million spend?" — regression handles it well (Chapter 2). Causation: "if the bank GIVES a card to a 35-year-old earning 12 million, how much more will they spend?" — we must remove confounder effects. Notation: E[Y | X] vs E[Y | do(W)].'),
+      T('Vì sao nhà quản lý tài chính hay sai? Vì quyết định kinh doanh đều là câu hỏi nhân quả: tăng lãi suất tiết kiệm 0,5% có kéo thêm tiền gửi không? Giảm phí chuyển tiền có tăng giao dịch không? Cho vay ký quỹ (margin) làm tăng rủi ro danh mục bao nhiêu? Mô hình ML dự đoán giỏi có thể "học lén" biến gây nhiễu và đưa ra lời khuyên sai hướng.', 'Why do finance managers get it wrong? Because business decisions are causal questions: does a 0.5% higher deposit rate bring more deposits? Does a lower transfer fee increase transactions? How much risk does margin lending add to a portfolio? A good predictive ML model can "pick up" confounders and point decisions in the wrong direction.'),
+      T('Mô phỏng: 2.000 khách (mô phỏng). Kéo thanh "Mức tự chọn": 0 = ngân hàng giao thẻ ngẫu nhiên (như thử nghiệm), 1 = chỉ khách thu nhập cao nhận thẻ. Biểu đồ cho thấy chênh lệch thô giữa nhóm có/không thẻ tăng vọt theo tự chọn — nhưng hiệu ứng thật không đổi. Bấm "So sánh trong nhóm thu nhập": khớp theo thu nhập, chênh lệch quay về gần đúng.', 'Simulation: 2,000 customers (simulated). Drag "Self-selection": 0 = the bank issues cards at random (like a trial), 1 = only high-income customers get a card. The chart shows the raw gap between cardholders and non-cardholders ballooning with self-selection — yet the true effect never changes. Click "Compare within income bands": matched by income, the gap returns near the truth.'),
+      T('Công cụ phân tích: sơ đồ nhân quả (DAG) vẽ mũi tên giữa biến (Thu nhập → Có thẻ; Thu nhập → Chi tiêu; Có thẻ → Chi tiêu). Ba loại đường nối: chuỗi (X → M → Y: trung gian), chạc (X ← C → Y: biến gây nhiễu phải chặn bằng kiểm soát), hình chữ V (X → C ← Y: kiểm soát vào sẽ TẠO RA tương quan giả — cẩn thận!). Chương 6 dạy các công cụ trả lời p(y | do(w)) từ ba nguồn: thử nghiệm ngẫu nhiên (6.2), khớp điểm xu hướng (6.3), double ML (6.4–6.5) và uplift (6.6).', 'Analysis tools: draw a causal diagram (DAG) with arrows (Income → Card; Income → Spending; Card → Spending). Three kinds of paths: chains (X → M → Y: mediation), forks (X ← C → Y: confounder, must be blocked by controlling), and colliders (X → C ← Y: controlling OPENS a fake path — careful!). Chapter 6 covers how to answer p(y | do(w)) from three sources: randomised trials (6.2), propensity matching (6.3), double ML (6.4–6.5) and uplift (6.6).')
+    ],
+    quiz: [
+      { q: T('p(y | do(x)) khác p(y | x) vì:', 'p(y | do(x)) differs from p(y | x) because:'),
+        o: [T('do(x) loại bỏ ảnh hưởng của biến gây nhiễu', 'do(x) removes confounder effects'), T('do(x) luôn bằng 0', 'do(x) is always zero'), T('Không khác gì', 'No difference')], a: 0 },
+      { q: T('Khi có biến chữ V (collider), kiểm soát vào nó sẽ:', 'With a collider, controlling for it will:'),
+        o: [T('Tạo ra tương quan giả', 'Create a spurious correlation'), T('Làm sạch dữ liệu', 'Clean the data'), T('Không ảnh hưởng', 'Have no effect')], a: 0 },
+      { q: T('Khách thu nhập cao vừa dễ nhận thẻ vừa chi tiêu nhiều. Thu nhập là:', 'High earners both accept cards and spend more. Income is a:'),
+        o: [T('Biến gây nhiễu', 'Confounder'), T('Biến trung gian', 'Mediator'), T('Biến công cụ', 'Instrument')], a: 0 }
+    ]
+  },
+  {
+    id: '6.2', unit: 6, minutes: 9,
+    title: T('Thử nghiệm ngẫu nhiên và A/B test trên app ngân hàng số', 'Randomised experiments and A/B tests on banking apps'),
+    goal: T('Hiểu vì sao chia nhóm ngẫu nhiên là "vàng" của nhân quả, và đo được bao nhiêu là đủ.', 'Understand why random assignment is the "gold standard" of causation — and how much you need to measure.'),
+    key: T('Gán ngẫu nhiên khử được mọi biến gây nhiễu — kể cả những biến ta không quan sát được (như động lực, kiến thức tài chính). Nhưng thử nghiệm vẫn cần đủ lớn để phân biệt tác động thật với may mắn: đó là lực thống kê (power), liên quan đến MDE (hiệu ứng nhỏ nhất phát hiện được), phương sai và p-value.', 'Random assignment removes every confounder — including unobserved ones (motivation, financial literacy). But trials still need enough size to tell a real effect from luck: that is statistical power, tied to the MDE (minimum detectable effect), variance and p-values.'),
+    steps: [
+      T('Ứng dụng thực tế: ngân hàng số muốn tăng tỷ lệ mở tài khoản (từ 12% lên). Nhóm A thấy nút "Mở tài khoản" màu cam chữ "Chỉ 5 phút"; nhóm B thấy nút xanh thông thường. Mỗi ngày 10.000 người dùng mới được gán ngẫu nhiên vào A hoặc B bằng mã khách hàng (hash số điện thoại — vừa ngẫu nhiên vừa ổn định).', 'Real application: a digital bank wants to raise account-opening (from 12%). Group A sees an orange button "Open account – just 5 minutes"; group B sees the usual blue button. Every day 10,000 new visitors are randomly assigned to A or B by customer ID (hashing the phone number — random and stable).'),
+      T('Đọc kết quả: A mở tài khoản 13,2%, B 12,0% → hiệu ứng +1,2 điểm phần trăm, tương đương +10% tương đối. Kiểm định z: z = (0,132 − 0,12) / √[p(1−p)(1/nA + 1/nB)]. Với 30.000 người mỗi nhóm, z ≈ 4,4, p < 0,001 → đáng tin. Với 300 người mỗi nhóm, z ≈ 0,44, p ≈ 0,66 → chỉ là may mắn. Bấm "Thêm ngày thử nghiệm" để thấy p-value co dần.', 'Reading the result: A converts 13.2% vs B 12.0% → a +1.2 pp effect, or +10% relative. z-test: z = (0.132 − 0.12) / √[p(1−p)(1/nA + 1/nB)]. With 30,000 per arm, z ≈ 4.4, p < 0.001 → credible. With 300 per arm, z ≈ 0.44, p ≈ 0.66 → just luck. Click "Add trial day" to watch p-values shrink.'),
+      T('Lực thống kê: để phát hiện MDE = 1 điểm phần trăm (12% → 13%) với lực 80% và mức ý nghĩa 5%, cần khoảng 14.000–15.000 người mỗi nhóm (công thức gần đúng 16p(1−p)/MDE²). Thử nghiệm quá nhỏ → "không có khác biệt" chỉ vì chưa đủ dữ liệu. Quy tắc: TÍNH CỠ MẪU TRƯỚC KHI CHẠY, đừng nhìn p-value mỗi ngày rồi dừng khi nó < 0,05 (peeking — làm tăng tỷ lệ báo nhầm).', 'Power: to detect an MDE of 1 pp (12% → 13%) with 80% power at 5% significance, you need about 14,000–15,000 per arm (approx. formula 16p(1−p)/MDE²). Too-small trials report "no difference" just because there is not enough data. Rule: COMPUTE SAMPLE SIZE BEFORE RUNNING, and do not peek at p-values every day and stop when it drops below 0.05 (peeking inflates false positives).'),
+      T('Mẹo phân tích thử nghiệm: (1) Tiền định định nghĩa chỉ số chính (mở tài khoản) và chỉ số phụ (nạp tiền trong 7 ngày). (2) Dùng CUPED — điều chỉnh theo dữ liệu trước thử nghiệm của từng khách (số lần đăng nhập 30 ngày trước) để giảm phương sai, tăng lực. (3) Kiểm tra cân bằng: nhóm A và B phải có tỷ lệ nam/nữ, tuổi, thu nhập gần giống (simulation sẽ cho thấy).', 'Trial analysis tips: (1) Pre-specify the primary metric (account opened) and secondary metrics (deposit within 7 days). (2) Use CUPED — adjust for each customer\'s pre-trial behaviour (logins in the last 30 days) to cut variance and raise power. (3) Check balance: groups A and B should have similar gender, age and income (the simulation shows this).'),
+      T('Giới hạn: ở tài chính không phải lúc nào cũng được thử nghiệm — không thể từ chối cho vay một khách "để làm nhóm đối chứng" (Klais, 2019). Thử nghiệm cũng không miễn nhiễm rủi ro đạo đức (thử nghiệm trên khách dễ tổn thương), tuân thủ pháp luật về dữ liệu cá nhân (Nghị định 13/2023, nay thay bằng Luật 91/2025/QH15 hiệu lực từ 01/01/2026 và Nghị định 356/2025/NĐ-CP): thông báo và đồng ý và thiên lệch lựa chọn nếu người được giao lờ đi thông báo. Khi không thể thử nghiệm → các phương pháp quan sát ở 6.3–6.5.', 'Limits: in finance you cannot always run trials — you cannot refuse a loan "to make a control group" (Klais, 2019). Trials also carry ethical risk (testing on vulnerable customers), must comply with personal-data law (Decree 13/2023, now replaced by Law 91/2025/QH15 effective 01/01/2026 and Decree 356/2025/ND-CP): notice and consent and suffer selection bias if assigned customers ignore the offer. When trials are impossible → the observational methods of 6.3–6.5.')
+    ],
+    quiz: [
+      { q: T('Gán ngẫu nhiên khử được:', 'Random assignment removes:'),
+        o: [T('Cả biến gây nhiễu chưa quan sát được', 'Even unobserved confounders'), T('Chỉ biến đã quan sát', 'Only observed variables'), T('Không khử được gì', 'Nothing')], a: 0 },
+      { q: T('"Peeking" (xem p-value mỗi ngày) làm:', '"Peeking" (checking p-values daily) makes:'),
+        o: [T('Tăng tỷ lệ báo nhầm', 'More false positives'), T('Giảm chi phí', 'Lower costs'), T('Không ảnh hưởng', 'No difference')], a: 0 },
+      { q: T('Mẫu quá nhỏ khiến kết luận "không khác biệt" vì:', 'A tiny sample says "no difference" because:'),
+        o: [T('Chưa đủ lực thống kê', 'Not enough statistical power'), T('Hiệu ứng bằng 0', 'The effect is zero'), T('Dữ liệu sạch', 'The data is clean')], a: 0 }
+    ]
+  },
+  {
+    id: '6.3', unit: 6, minutes: 10,
+    title: T('Khớp điểm xu hướng: dữ liệu quan sát như thử nghiệm', 'Propensity score matching: observational data as a trial'),
+    goal: T('Dùng khớp (matching) để so sánh "táo với táo" trên dữ liệu lịch sử.', 'Use matching to compare "apples with apples" on historical data.'),
+    key: T('Mỗi khách có một xác suất nhận can thiệp dựa trên đặc điểm của họ — gọi là điểm xu hướng (propensity score) e(X) = P(W=1 | X). So sánh khách có can thiệp với khách KHÔNG có can thiệp nhưng có điểm xu hướng gần như nhau. Điều kiện bắt buộc: chồng lấn (overlap) — mọi loại khách đều có cả người được và không được nhận.', 'Each customer has a probability of receiving the intervention based on their features — the propensity score e(X) = P(W=1 | X). Compare treated customers with untreated customers who have nearly the same propensity score. Mandatory condition: overlap — every type of customer has both treated and untreated members.'),
+    steps: [
+      T('Ví dụ: công ty tài chính tiêu dùng tại TP.HCM đã bán "bảo hiểm tín dụng" (nếu khách mất việc hoặc ốm, khoản vay được giãn nợ) từ năm 2023. Ban quản trị hỏi: bán bảo hiểm có giảm tỷ lệ nợ quá hạn không? Không thể thử nghiệm (sản phẩm đã bán). Dữ liệu quan sát 10.000 hồ sơ: 3.500 mua bảo hiểm.', 'Example: a consumer finance company in Ho Chi Minh City has sold "credit protection" since 2023 (if the borrower loses their job or falls ill, the loan is extended). The board asks: does selling it reduce overdue loans? No trial is possible (the product is live). Observational data: 10,000 files, 3,500 with protection.'),
+      T('So sánh thô: tỷ lệ quá hạn nhóm mua bảo hiểm 6,2%, nhóm không mua 9,5% → "bảo hiểm giảm 3,3 điểm". Nhưng khách mua bảo hiểm thường là người cẩn thận, thu nhập ổn định (self-selection). Phải khớp theo: thu nhập, tuổi, nghề nghiệp ổn định, lịch sử tín dụng CIC, số khoản vay, mức vay.', 'Raw comparison: overdue rate 6.2% among insured vs 9.5% among uninsured → "protection cuts 3.3 pp". But insured borrowers tend to be careful and stable earners (self-selection). We must match on: income, age, job stability, CIC credit history, number of loans, loan size.'),
+      T('Các bước: (1) Hồi quy logistic: W ~ thu nhập + tuổi + nghề + CIC + số khoản vay → điểm xu hướng ê(X) cho từng khách. (2) Với mỗi khách có bảo hiểm, tìm khách không bảo hiểm có ê gần nhất (1:1 không thay lại, caliper 0,02). (3) So sánh kết quả trên cặp đã khớp. (4) Kiểm tra cân bằng: sau khớp, SMD (chênh chuẩn hóa) của mọi biến < 0,1.', 'Steps: (1) Logistic regression: W ~ income + age + job + CIC + n_loans → propensity ê(X) for each customer. (2) For each insured customer, find the uninsured customer with the nearest ê (1:1 without replacement, caliper 0.02). (3) Compare outcomes on matched pairs. (4) Check balance: after matching, the standardised mean difference (SMD) of every variable < 0.1.'),
+      T('Mô phỏng: kéo ngưỡng caliper (độ chặt khi khớp). Bấm "So sánh thô" → 3,3 điểm. Bấm "Khớp điểm xu hướng" → hiệu ứng thật gần −2,0 điểm. Nhìn biểu đồ chồng lấn: nhóm có/không bảo hiểm phải phủ lên nhau; nếu có dải điểm xu hướng gần 1 mà chỉ có nhóm mua — không có đối thủ để so sánh (không đủ chồng lấn).', 'Simulation: drag the caliper (match tightness). Click "Raw comparison" → 3.3 pp. Click "Propensity matching" → near the true effect of −2.0 pp. Look at the overlap chart: the treated and untreated curves must cover each other; if some range near 1 only has insured customers, there is no one to compare (poor overlap).'),
+      T('Ưu nhược điểm: đơn giản, dễ giải thích với ban giám đốc; phù hợp dữ liệu trung bình. Nhược: không khử được biến gây nhiễu CHƯA quan sát (ví dụ: khách mua bảo hiểm cũng là người hay đọc kỹ hợp đồng); khớp làm mất dữ liệu (vứt các khách không có cặp); kém hiệu quả với nhiều biến. Khi đó chuyển sang double ML (6.4) dùng được toàn bộ dữ liệu và mô hình ML linh hoạt.', 'Pros and cons: simple and easy to explain to the board; works on moderate data. Cons: cannot remove UNOBSERVED confounders (e.g. insured customers may read contracts carefully); matching discards data (unmatched customers are dropped); less efficient with many variables. Then move to double ML (6.4), which uses all data and flexible ML models.')
+    ],
+    quiz: [
+      { q: T('Điều kiện bắt buộc để khớp là:', 'The mandatory condition for matching is:'),
+        o: [T('Chồng lấn (overlap)', 'Overlap'), T('Mẫu lớn hơn 1 triệu', 'Over 1 million records'), T('Biến đều liên tục', 'All continuous variables')], a: 0 },
+      { q: T('Sau khớp, SMD mọi biến nên:', 'After matching, SMD of all variables should be:'),
+        o: [T('Dưới 0,1', 'Below 0.1'), T('Trên 0,5', 'Above 0.5'), T('Bằng 1', 'Equal to 1')], a: 0 },
+      { q: T('Khớp KHÔNG khử được:', 'Matching does NOT remove:'),
+        o: [T('Biến gây nhiễu chưa quan sát', 'Unobserved confounders'), T('Ảnh hưởng của thu nhập', 'The effect of income'), T('Thiên lệch tuổi', 'Age bias')], a: 0 }
+    ]
+  },
+  {
+    id: '6.4', unit: 6, minutes: 10,
+    title: T('Double Machine Learning: Robinson trừ phần gây nhiễu', 'Double Machine Learning: Robinson residualisation'),
+    goal: T('Ước lượng hiệu ứng nhân quả với mô hình ML linh hoạt mà không bị thiên lệch.', 'Estimate causal effects with flexible ML models without bias.'),
+    key: T('Ý tưởng của Robinson (1988) / Chernozhukov và cộng sự (2018): Y = θ·W + g(X) + ε, W = m(X) + v. Bước 1: huấn luyện ML dự đoán Y từ X (bỏ W) và dự đoán W từ X; Bước 2: lấy phần dư Ỹ = Y − ĝ(X), W̃ = W − m̂(X); Bước 3: θ = Ỹ·W̃ / W̃². Chia chéo dữ liệu (cross-fitting) để tránh overfit của ML làm méo θ.', 'The idea of Robinson (1988) / Chernozhukov et al. (2018): Y = θ·W + g(X) + ε, W = m(X) + v. Step 1: train ML to predict Y from X (excluding W) and to predict W from X; Step 2: residualise Ỹ = Y − ĝ(X), W̃ = W − m̂(X); Step 3: θ = Ỹ·W̃ / W̃². Use cross-fitting so ML overfitting does not distort θ.'),
+    steps: [
+      T('Ví dụ: hiệu ứng của "có khoản vay tín chấp" lên "chi tiêu tiêu dùng tháng sau" của khách ngân hàng. So sánh thô: khách vay chi tiêu nhiều hơn 4 triệu. Nhưng khách vay thường là người thu nhập cao, trẻ, ở thành phố — các biến X cũng quyết định chi tiêu. Hồi quy tuyến tính "Y ~ W + X" chỉ đúng nếu quan hệ phi tuyến tính giữa X và Y không tồn tại — ở đây thu nhập và tuổi có quan hệ phi tuyến rõ.', 'Example: the effect of "having a consumer loan" on "next-month spending" of bank customers. Raw comparison: borrowers spend 4 million more. But borrowers are often higher-income, younger, urban — the X variables also drive spending. Linear regression "Y ~ W + X" is right only if X→Y relations are linear — here income and age have clear non-linear effects.'),
+      T('Phương trình: Chi tiêu = θ × Vay + g(Thu nhập, tuổi, nghề, lịch sử chi tiêu, thành phố) + ε. g() phi tuyến — dùng Random Forest hoặc Gradient Boosting ước lượng. Điểm mạnh: θ đo hiệu ứng "do(vay)" vì phần chung của X với W đã bị trừ đi ở cả hai phía ("double").', 'Equation: Spending = θ × Loan + g(Income, age, job, spending history, city) + ε. g() is non-linear — estimate with Random Forest or Gradient Boosting. Strength: θ measures the "do(loan)" effect because the part of X shared with W is subtracted on both sides ("double").'),
+      T('Mô phỏng: chọn "Hồi quy tuyến tính" hay "Double ML". Kéo độ phi tuyến của quan hệ thu nhập–chi tiêu. Khi phi tuyến thấp, hai phương pháp gần nhau; khi phi tuyến cao, hồi quy tuyến tính cho θ bị lệch (ví dụ 4,3 triệu thay vì 2,0 triệu thật), Double ML vẫn giữ gần θ = 2,0 triệu. Khoảng tin cậy 95% được tính bằng cross-fitting 5 lần.', 'Simulation: choose "Linear regression" or "Double ML". Drag the non-linearity of the income–spending relation. With low non-linearity the two agree; with high non-linearity linear regression is biased (e.g. 4.3 million instead of the true 2.0 million), while Double ML stays close to θ = 2.0 million. The 95% CI comes from 5-fold cross-fitting.'),
+      T('Bốn giả định không thể bỏ: (1) Không có biến gây nhiễu chưa quan sát (unconfoundedness). (2) Chồng lấn. (3) Mô hình ML của g và m hội tụ đủ nhanh (n^{−1/4}) — thường đạt. (4) Ổn định (stability/SUTVA). Sai giả định (1) → IV (Klais) hoặc thí nghiệm. Chia chéo giúp vượt "regularisation bias": nếu dùng cùng dữ liệu để fit g rồi lấy dư, θ bị kéo về 0 (Belloni, Chernozhukov, Hansen 2014).', 'Four cannot-skip assumptions: (1) No unobserved confounders (unconfoundedness). (2) Overlap. (3) The ML models for g and m converge fast enough (n^{−1/4}) — usually achieved. (4) Consistency (SUTVA). If (1) fails → IV (Klais) or a trial. Cross-fitting avoids "regularisation bias": fitting g and taking residuals on the same data shrinks θ toward 0 (Belloni, Chernozhukov, Hansen 2014).'),
+      T('Công cụ Python: EconML (DoubleML / CausalForestDML, của Microsoft), DoubleML package (DoubleML / DoubleMLPLR, Chernozhukov và Bach), scikit-learn cho các mô hình phụ. Xem notebook Colab Chương 6: DML với Gradient Boosting cho ví dụ vay–chi tiêu, kèm chẩn đoán chồng lấn, calibration (BLP) và tầm quan trọng biến.', 'Python tools: EconML (DoubleML / CausalForestDML, from Microsoft), the DoubleML package (DoubleML / DoubleMLPLR by Chernozhukov and Bach), scikit-learn for nuisance models. See the Chapter 6 Colab notebook: DML with Gradient Boosting on the loan–spending example, with overlap, calibration (BLP) and variable importance diagnostics.')
+    ],
+    quiz: [
+      { q: T('Phần dư trong DML là:', 'In DML the residuals are:'),
+        o: [T('Y − ĝ(X) và W − m̂(X)', 'Y − ĝ(X) and W − m̂(X)'), T('Y − W', 'Y − W'), T('Chỉ phần dư của Y', 'Only the Y residual')], a: 0 },
+      { q: T('Cross-fitting để tránh:', 'Cross-fitting avoids:'),
+        o: [T('Thiên lệch do overfit', 'Overfitting bias'), T('Mất dữ liệu', 'Data loss'), T('Chi phí tính toán', 'Compute cost')], a: 0 },
+      { q: T('DML yêu cầu:', 'DML requires:'),
+        o: [T('Không có biến gây nhiễu chưa quan sát', 'No unobserved confounders'), T('W tuyến tính', 'W is linear'), T('Không có thử nghiệm', 'No trials ever')], a: 0 }
+    ]
+  },
+  {
+    id: '6.5', unit: 6, minutes: 10,
+    title: T('Causal Forest: hiệu ứng khác nhau giữa các khách hàng', 'Causal Forest: different effects for different customers'),
+    goal: T('Ước lượng hiệu ứng trung bình (ATE) VÀ hiệu ứng riêng từng người (CATE).', 'Estimate the average effect (ATE) AND individual effects (CATE).'),
+    key: T('Câu hỏi kinh doanh đúng là "chương trình có hiệu quả KHÔNG?" và "hiệu quả VỚI AI nhất?". Causal Forest (Wager & Athey 2018; Athey, Tibshirani, Wager 2019) xây rừng ngẫu nhiên chia nhóm khách sao cho hiệu ứng khác nhau giữa nhóm; dùng mẫu "honest" (một nửa mẫu để chọn cách chia, nửa còn lại để tính hiệu ứng) để có khoảng tin cậy hợp lệ.', 'The right business questions are "does the program work?" and "for WHOM does it work best?". Causal Forest (Wager & Athey 2018; Athey, Tibshirani, Wager 2019) grows random forests that split customers into groups where effects differ; "honest" splitting (half the sample to choose splits, the other half to estimate effects) gives valid confidence intervals.'),
+    steps: [
+      T('Ví dụ: chương trình khuyến mãi thẻ tín dụng — tặng 200.000đ hoàn tiền khi đạt chi tiêu 2 triệu trong 30 ngày. Khách được chọn vào chương trình theo lịch sử chi tiêu. Kết quả: hiệu ứng trung bình +0,9 triệu chi tiêu tăng thêm/khách — nhưng có thể rất khác nhau: nhóm sinh viên tăng nhiều, nhóm khách doanh nghiệp hầu như không đổi.', 'Example: a credit-card promo — 200,000 VND cashback if you spend 2 million within 30 days. Customers are enrolled by spending history. Result: average effect +0.9 million extra spending per customer — but it may vary widely: students respond strongly, corporate customers hardly at all.'),
+      T('Vì sao hồi quy tương tác (W × X) kém? Với 20 biến, có hàng trăm biến tương tác; tự chọn tương tác nào thì dễ overfit và "bịa" ra nhóm có hiệu ứng cao không thật. Causal Forest tự tìm các tương tác quan trọng nhất bằng dữ liệu, kèm kiểm định.', 'Why is interaction regression (W × X) weak? With 20 variables there are hundreds of interactions; hand-picking them overfits and "invents" high-effect groups that are not real. Causal Forest finds the most important interactions from data, with tests.'),
+      T('Mô phỏng: kéo "Số cây" (độ ổn định). Hiệu ứng thật thay đổi theo "số giao dịch 30 ngày": khách ít giao dịch có hiệu ứng lớn (họ cần khích lệ để bắt đầu dùng thẻ), khách nhiều giao dịch có hiệu ứng nhỏ. Cây nhân quả bắt được quan hệ bậc thang này; hồi quy tuyến tính tương tác thì không.', 'Simulation: drag "Number of trees" (stability). The true effect varies with "transactions in 30 days": low-activity customers have large effects (they need a push to start using the card), high-activity customers have small ones. The causal forest captures this step-shaped relation; linear interaction regression does not.'),
+      T('Ba chẩn đoán bắt buộc (theo skill Causal Random Forest): (1) Chồng lấn — biểu đồ điểm xu hướng hai nhóm. (2) Calibration BLP: hồi quy điểm DR (doubly-robust) lên ATE và (CATE − ATE): hệ số trung bình ≈ 1 nghĩa là ATE đúng; hệ số khác biệt có ý nghĩa → có dị biệt thật. (3) Tầm quan trọng biến: nếu biến nhiễu đứng đầu → nghi ngờ dị biệt giả.', 'Three mandatory diagnostics (from the Causal Random Forest skill): (1) Overlap — propensity histograms of both groups. (2) BLP calibration: regress doubly-robust scores on ATE and (CATE − ATE): mean coefficient ≈ 1 means ATE is right; a significant differential coefficient → real heterogeneity. (3) Variable importance: if a noise variable ranks top → suspect spurious heterogeneity.'),
+      T('Kiểm tra ngoài mẫu: chia khách thành 80% để xây mô hình, 20% để kiểm tra: chọn 20% khách có CATE cao nhất — trên tập kiểm tra họ có thật tăng nhiều hơn không? Gain in-sample thường phóng đại. Xem notebook Colab: CausalForestDML của EconML với n_estimators = 1000, honest = True, cv = 5, kèm biểu đồ CATE theo thu nhập và kiểm tra targeting ngoài mẫu.', 'Out-of-sample check: split 80% to build the model, 20% to test: pick the top 20% customers by CATE — do they really gain more on the test set? In-sample gains are usually exaggerated. See the Colab notebook: EconML CausalForestDML with n_estimators = 1000, honest = True, cv = 5, with CATE vs income plots and out-of-sample targeting checks.')
+    ],
+    quiz: [
+      { q: T('CATE là:', 'CATE is:'),
+        o: [T('Hiệu ứng riêng từng người/khách', 'The individual treatment effect'), T('Hiệu ứng trung bình', 'The average effect'), T('Hệ số hồi quy', 'A regression coefficient')], a: 0 },
+      { q: T('Trong BLP, hệ số "khác biệt" có ý nghĩa nghĩa là:', 'In BLP, a significant "differential" coefficient means:'),
+        o: [T('Có dị biệt hiệu ứng thật', 'Real effect heterogeneity'), T('ATE sai', 'ATE is wrong'), T('Không chồng lấn', 'No overlap')], a: 0 },
+      { q: T('Vì sao cần mẫu "honest"?', 'Why "honest" samples?'),
+        o: [T('Để khoảng tin cậy hợp lệ', 'For valid confidence intervals'), T('Để nhanh hơn', 'For speed'), T('Để bỏ biến', 'To drop variables')], a: 0 }
+    ]
+  },
+  {
+    id: '6.6', unit: 6, minutes: 10,
+    title: T('Thực tế: uplift modeling cho ví điện tử và 100 chiến lược', 'Case study: uplift modelling for an e-wallet — and 100 strategies'),
+    goal: T('Chọn "ai nên tấn công" theo hiệu ứng tăng thêm, không theo khả năng cao.', 'Choose "whom to target" by incremental effect, not by high likelihood.'),
+    key: T('Mô hình dự đoán "khách nào sẽ chuyển đổi" chọn nhầm: nhiều khách vốn đã chuyển đổi dù không có chương trình (sure things). Uplift model dự đoán "chuyển đổi TĂNG THÊM do chương trình" = P(chuyển đổi | được tấn công) − P(chuyển đổi | không tấn công). Bốn nhóm: nhạy cảm (persuadable), chắc chắn (sure thing), bất khả (lost cause), ngược (sleeping dog — tấn công làm giảm).', 'A model predicting "who will convert" targets wrongly: many customers would convert anyway without the program (sure things). An uplift model predicts "the INCREMENTAL conversion caused by the program" = P(convert | targeted) − P(convert | not targeted). Four segments: persuadables, sure things, lost causes, sleeping dogs (targeting hurts).'),
+    steps: [
+      T('Ví dụ: ví điện tử VN có 2 triệu người dùng không hoạt động 30 ngày. Chương trình: hoàn tiền 20.000đ cho hóa đơn điện/nước đầu tiên sau kích hoạt lại. Chi phí mỗi voucher 20.000đ + chi phí tin nhắn 200đ. Doanh thu kỳ vọng mỗi khách kích hoạt lại trong 3 tháng: 250.000đ (hoa hồng + phí giao dịch).', 'Example: a Vietnamese e-wallet has 2 million users inactive for 30 days. Program: 20,000 VND cashback on the first electricity/water bill after reactivation. Each voucher costs 20,000 VND plus a 200 VND SMS. Expected revenue per reactivated user over 3 months: 250,000 VND (fees and commissions).'),
+      T('Cách 1 (dự đoán chuyển đổi): tấn công 10% khách có xác suất kích hoạt cao nhất. Nhóm này phần lớn là "sure things" — họ sẽ kích hoạt dù có hay không voucher. Tiền voucher là lãng phí, doanh thu tăng thêm ít. Mô phỏng: bấm "Mô hình chuyển đổi" → ROI thấp.', 'Way 1 (conversion model): target the 10% with the highest reactivation probability. Most are "sure things" — they would reactivate with or without the voucher. Vouchers are wasted; incremental revenue is small. Simulation: click "Conversion model" → low ROI.'),
+      T('Cách 2 (uplift): dựa trên thử nghiệm 2 nhóm ngẫu nhiên 10% khách (một nửa nhận voucher, một nửa không) → hai mô hình (T-learner) dự đoán kích hoạt trong có/không tấn công, uplift = chênh lệch. Tấn công 10% khách có uplift cao nhất → phần lớn là "persuadables". Mô phỏng: bấm "Uplift model" → ROI cao hơn hẳn.', 'Way 2 (uplift): based on a 2-arm randomised trial on 10% of users (half get the voucher, half do not) → two models (T-learner) predict reactivation with and without targeting, uplift = the difference. Target the 10% with the highest uplift → mostly "persuadables". Simulation: click "Uplift model" → much higher ROI.'),
+      T('Mô phỏng hiển thị 4 nhóm: kéo thanh "Tỷ lệ nhạy cảm" — phần nhạy cảm tăng thì uplift thắng đậm hơn; kéo "Tỷ lệ ngược (sleeping dog)" — tấn công nhóm này làm giảm kích hoạt (ví dụ tin nhắn marketing quá nhiều gây khó chịu, khách chặn app).', 'The simulation shows the four segments: drag "Share persuadable" — more persuadables make uplift win bigger; drag "Share sleeping dogs" — targeting them reduces reactivation (e.g. too many marketing messages annoy customers, who mute the app).'),
+      T('Cẩn thận: (1) Uplift cần dữ liệu THỬ NGHIỆM (có nhóm đối chứng) — với dữ liệu quan sát dùng DML/Causal Forest (6.4–6.5). (2) Kiểm tra ngoài mẫu: gain trên tập hold-out. (3) Voucher và marketing tin nhắn phải tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026, thay Nghị định 13/2023) và Nghị định 91/2020 về tin nhắn quảng cáo (phải có đồng ý nhận tin quảng cáo). (4) Đạo đức: tấn công nhóm "ngược" là tự hại mình, tấn công nhóm "chắc chắn" là lãng phí — nhưng không phân biệt đối xử với nhóm "bất khả".', 'Cautions: (1) Uplift needs TRIAL data (a control group) — with observational data use DML/Causal Forest (6.4–6.5). (2) Out-of-sample check: gains on a hold-out set. (3) Vouchers and marketing SMS must comply with the Personal Data Protection Law 91/2025/QH15 (effective 01/01/2026, replacing Decree 13/2023) and Decree 91/2020 on advertising messages (opt-in consent required). (4) Ethics: targeting sleeping dogs hurts you, targeting sure things wastes money — but do not discriminate against lost causes.')
+    ],
+    quiz: [
+      { q: T('Uplift = ', 'Uplift = '),
+        o: [T('P(convert | target) − P(convert | không target)', 'P(convert | target) − P(convert | not target)'), T('P(convert | target)', 'P(convert | target)'), T('Chi phí − doanh thu', 'Cost − revenue')], a: 0 },
+      { q: T('Nhóm "sure things" nên:', '"Sure things" should be:'),
+        o: [T('Không cần tấn công', 'Not be targeted'), T('Tấn công mạnh nhất', 'Targeted the most'), T('Tấn công bằng tin nhắn', 'Targeted by SMS')], a: 0 },
+      { q: T('Uplift model cần dữ liệu:', 'An uplift model needs data from:'),
+        o: [T('Thử nghiệm có nhóm đối chứng', 'A trial with a control group'), T('Chỉ nhóm được tấn công', 'Only the treated group'), T('Chỉ dữ liệu mạng xã hội', 'Social media only')], a: 0 }
+    ]
   }
 ];
 
@@ -671,7 +799,8 @@ export const COLAB = {
   2: 'notebooks/ch02_regression.ipynb',
   3: 'notebooks/ch03_classification.ipynb',
   4: 'notebooks/ch04_clustering_random_forest.ipynb',
-  5: 'notebooks/ch05_time_series.ipynb'
+  5: 'notebooks/ch05_time_series.ipynb',
+  6: 'notebooks/ch06_causal_ml.ipynb'
 };
 export const colabUrl = p => 'https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/' + p;
 
@@ -686,7 +815,10 @@ export const NARRATION = {
   '4.4': 'narration/4.4_banking_segments.md',
   '5.2': 'narration/5.2_time_split_leakage.md',
   '5.5': 'narration/5.5_backtest.md',
-  '5.6': 'narration/5.6_backtest_overfitting.md'
+  '5.6': 'narration/5.6_backtest_overfitting.md',
+  '6.1': 'narration/6.1_confounding.md',
+  '6.4': 'narration/6.4_double_ml.md',
+  '6.6': 'narration/6.6_uplift.md'
 };
 
 // UI dictionary
@@ -701,8 +833,8 @@ export const STR = {
     openLesson: 'Mở bài', done: '✓ Đã xong', minutes: 'phút', back: '← Tất cả bài',
     stepOf: 'BƯỚC', of: '/', prev: '← Trước', next: 'Tiếp →', toQuiz: 'Làm quiz →', keyIdea: 'Ý chính',
     quizTitle: 'Tự kiểm tra', quizSub: 'Chọn đáp án. Bạn sẽ thấy giải thích ngay sau mỗi câu.', submit: 'Kiểm tra', yourScore: 'Điểm',
-    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành Chương 5!',
-    endText: 'Tiếp theo khóa học có thể mở rộng sang mạng nơ-ron, ML nhân quả (causal ML) và dữ liệu thị trường VN.',
+    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành toàn bộ khóa học (6 chương)!',
+    endText: 'Gợi ý tiếp theo: áp dụng Causal Forest vào dữ liệu thật VN (FiinPro) và mạng nơ-ron sâu.',
     footer: 'Khóa học mở, nội dung có thể chỉnh sửa trên GitHub. Số liệu trong các ví dụ tài chính là minh họa.',
     showGaps: 'Hiện độ lệch', showResiduals: 'Hiện phần dư', showAll: 'Xem toàn bộ dữ liệu', hint: 'Mẹo:',
     level: 'San bằng', outlierOn: 'Bỏ giá trị bất thường', outlierOff: 'Thêm giá trị bất thường', atmLarge: 'Thêm giao dịch lớn',
@@ -723,8 +855,8 @@ export const STR = {
     openLesson: 'Open lesson', done: '✓ Done', minutes: 'min', back: '← All lessons',
     stepOf: 'STEP', of: '/', prev: '← Back', next: 'Next →', toQuiz: 'Take the quiz →', keyIdea: 'Key idea',
     quizTitle: 'Self-check', quizSub: 'Pick an answer. You will see an explanation right after each question.', submit: 'Check', yourScore: 'Score',
-    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished Unit 5!',
-    endText: 'Next, the course can expand into neural networks, causal ML and Vietnamese market data.',
+    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the whole course (6 units)!',
+    endText: 'Next steps: apply Causal Forest to real Vietnamese data (FiinPro) and deep neural networks.',
     footer: 'Open course; content can be edited on GitHub. Numbers in finance examples are illustrative.',
     showGaps: 'Show gaps', showResiduals: 'Show residuals', showAll: 'Show all data', hint: 'Tip:',
     level: 'Level the bars', outlierOn: 'Remove outlier', outlierOff: 'Add an outlier', atmLarge: 'Add a large withdrawal',

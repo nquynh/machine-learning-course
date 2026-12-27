@@ -43,11 +43,15 @@ Content: CC BY 4.0 · Code: MIT.
 - [Chương 3 – Phân loại](notebooks/ch03_classification.ipynb)
 - [Chương 4 – Gom nhóm & Random Forest](notebooks/ch04_clustering_random_forest.ipynb)
 - [Chương 5 – Dự báo chuỗi thời gian tài chính](notebooks/ch05_time_series.ipynb)
+- [Chương 6 – Machine Learning nhân quả (Causal ML)](notebooks/ch06_causal_ml.ipynb)
 
 Mở trên Colab: `https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/notebooks/<file>.ipynb`. Mọi dữ liệu trong notebook là giả lập minh họa.
 
 ### Kịch bản video thuyết minh song ngữ VI/EN
-Bài 1.1, 1.4, 2.3, 2.5, 3.3, 4.2, 4.4, 5.2, 5.5, 5.6 – xem trong thư mục [narration](narration/), hoặc bấm nút "Kịch bản video / Narration" trên trang bài học.
+Bài 1.1, 1.4, 2.3, 2.5, 3.3, 4.2, 4.4, 5.2, 5.5, 5.6, 6.1, 6.4, 6.6 – xem trong thư mục [narration](narration/), hoặc bấm nút "Kịch bản video / Narration" trên trang bài học.
 
 ### Chương 5: Dự báo chuỗi thời gian tài chính
 6 bài học (5.1–5.6) với mô phỏng tương tác: giá vàng SJC và độ nhớ (random walk), rò rỉ tương lai khi chia dữ liệu (xáo trộn vs theo thời gian), SMA/EMA/AR(1) trên tỷ giá USD/VND (cú sốc tháng 10/2022), Gradient Boosting dự báo CPI với mùa vụ Tết, backtest chiến lược với phí giao dịch VN và Sharpe, cạm bẫy đa kiểm định với 200 chiến lược ngẫu nhiên. Dữ liệu trong mô phỏng và notebook là giả lập minh họa.
+
+### Chương 6: Machine Learning nhân quả (Causal ML)
+6 bài học (6.1–6.6): tương quan không phải nhân quả (do-calculus, DAG, collider); A/B test trên app ngân hàng số (z-test, lực thống kê/MDE, peeking, CUPED); khớp điểm xu hướng cho bảo hiểm tín dụng (SMD, chồng lấn); Double ML (Robinson, cross-fitting) cho hiệu ứng khoản vay lên chi tiêu; Causal Forest (T-learner honest, BLP, tầm quan trọng biến) cho khuyến mãi thẻ tín dụng; uplift modeling cho kích hoạt lại ví điện tử (persuadables / sure things / lost causes / sleeping dogs). Notebook dùng DoWhy, EconML, linearmodels; kèm phân tích tương tự trong repo private `nquynh/ml-course-causal-ml` (bảng CSV, biểu đồ, giả thuyết VI/EN). Khung pháp lý dữ liệu cá nhân: Luật 91/2025/QH15 (hiệu lực 01/01/2026, thay Nghị định 13/2023) và Nghị định 356/2025/NĐ-CP. Dữ liệu là giả lập minh họa.
