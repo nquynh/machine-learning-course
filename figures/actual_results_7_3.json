@@ -1,0 +1,337 @@
+{
+  "runtime_seconds": 410.8857186789992,
+  "synthetic": false,
+  "fx_rows": 3120,
+  "etf_rows": 1242,
+  "fx_span": [
+    "2015-01-01",
+    "2026-12-24"
+  ],
+  "etf_span": [
+    "2020-01-01",
+    "2026-12-25"
+  ],
+  "arima_diagnostics": [
+    {
+      "asset": "USDVND",
+      "failures": 0.0,
+      "convergence_warnings": 11.0
+    },
+    {
+      "asset": "VN30_ETF",
+      "failures": 0.0,
+      "convergence_warnings": 0.0
+    }
+  ],
+  "main": [
+    {
+      "asset": "USDVND",
+      "model": "Naive",
+      "MAE_return": 0.0010792173007960033,
+      "RMSE_return": 0.0016888990720273802,
+      "R2_return": 0.0,
+      "directional_accuracy": NaN,
+      "implied_price_MAE": 27.216634429400937,
+      "implied_price_RMSE": 42.534932736533506,
+      "dm_p_vs_naive": 1.0,
+      "parameters": 0,
+      "best_epoch": 0.0,
+      "mean_epoch_seconds": 0.0
+    },
+    {
+      "asset": "USDVND",
+      "model": "ARIMA(1,1,1)",
+      "MAE_return": 0.005171054280313966,
+      "RMSE_return": 0.007628407538958522,
+      "R2_return": -19.467403735012578,
+      "directional_accuracy": 0.47675675675675677,
+      "implied_price_MAE": 129.45890207461343,
+      "implied_price_RMSE": 190.69352150698774,
+      "dm_p_vs_naive": 3.2767799238912027e-10,
+      "parameters": 2,
+      "best_epoch": NaN,
+      "mean_epoch_seconds": NaN
+    },
+    {
+      "asset": "USDVND",
+      "model": "MLP",
+      "MAE_return": 0.0010965335879478547,
+      "RMSE_return": 0.0016990412370620357,
+      "R2_return": -0.015319722508447597,
+      "directional_accuracy": 0.5091891891891892,
+      "implied_price_MAE": 27.639450182233578,
+      "implied_price_RMSE": 42.77686870508089,
+      "dm_p_vs_naive": 0.14670018417032837,
+      "parameters": 1761,
+      "best_epoch": 10.0,
+      "mean_epoch_seconds": 0.03979373089987348
+    },
+    {
+      "asset": "USDVND",
+      "model": "LSTM",
+      "MAE_return": 0.001087413516124486,
+      "RMSE_return": 0.0016946243927517736,
+      "R2_return": -0.010047713736994313,
+      "directional_accuracy": 0.4972972972972973,
+      "implied_price_MAE": 27.42303242819134,
+      "implied_price_RMSE": 42.67114814711693,
+      "dm_p_vs_naive": 0.1584698199911515,
+      "parameters": 4513,
+      "best_epoch": 1.0,
+      "mean_epoch_seconds": 0.20053063145463634
+    },
+    {
+      "asset": "USDVND",
+      "model": "GRU",
+      "MAE_return": 0.001096124618615033,
+      "RMSE_return": 0.0017076803466263997,
+      "R2_return": -0.025671158644177794,
+      "directional_accuracy": 0.4843243243243243,
+      "implied_price_MAE": 27.638937061588937,
+      "implied_price_RMSE": 43.00487634025615,
+      "dm_p_vs_naive": 0.024475655340397313,
+      "parameters": 3393,
+      "best_epoch": 1.0,
+      "mean_epoch_seconds": 0.24478842145468993
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "Naive",
+      "MAE_return": 0.007618954477402828,
+      "RMSE_return": 0.0116106835015645,
+      "R2_return": 0.0,
+      "directional_accuracy": NaN,
+      "implied_price_MAE": 256.68187625670305,
+      "implied_price_RMSE": 389.4620178369468,
+      "dm_p_vs_naive": 1.0,
+      "parameters": 0,
+      "best_epoch": 0.0,
+      "mean_epoch_seconds": 0.0
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "ARIMA(1,1,1)",
+      "MAE_return": 0.0367321931524347,
+      "RMSE_return": 0.05002976808336459,
+      "R2_return": -17.57105119947339,
+      "directional_accuracy": 0.4409937888198758,
+      "implied_price_MAE": 1226.7663802738343,
+      "implied_price_RMSE": 1649.8672075638135,
+      "dm_p_vs_naive": 6.080356505232601e-07,
+      "parameters": 2,
+      "best_epoch": NaN,
+      "mean_epoch_seconds": NaN
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "MLP",
+      "MAE_return": 0.007770849928628674,
+      "RMSE_return": 0.011647129201604205,
+      "R2_return": -0.006508146196924525,
+      "directional_accuracy": 0.4720496894409938,
+      "implied_price_MAE": 262.0040739604861,
+      "implied_price_RMSE": 391.063329674889,
+      "dm_p_vs_naive": 0.5106766025642664,
+      "parameters": 1761,
+      "best_epoch": 5.0,
+      "mean_epoch_seconds": 0.017126467333461428
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "LSTM",
+      "MAE_return": 0.007689004217730357,
+      "RMSE_return": 0.0116109826324747,
+      "R2_return": -0.0002704955902259609,
+      "directional_accuracy": 0.5124223602484472,
+      "implied_price_MAE": 259.2667527098727,
+      "implied_price_RMSE": 389.8473422777881,
+      "dm_p_vs_naive": 0.9951891397761853,
+      "parameters": 4513,
+      "best_epoch": 1.0,
+      "mean_epoch_seconds": 0.0770179524552077
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "GRU",
+      "MAE_return": 0.00768146258399751,
+      "RMSE_return": 0.011600183475893653,
+      "R2_return": 0.0015893046768801211,
+      "directional_accuracy": 0.5124223602484472,
+      "implied_price_MAE": 258.9832588992221,
+      "implied_price_RMSE": 389.37774827648695,
+      "dm_p_vs_naive": 0.7997866550850381,
+      "parameters": 3393,
+      "best_epoch": 1.0,
+      "mean_epoch_seconds": 0.11062858018141758
+    }
+  ],
+  "h1_decisions": [
+    {
+      "asset": "USDVND",
+      "model": "LSTM",
+      "RMSE_improvement_pct": -0.3389972094377969,
+      "DM_p": 0.1584698199911515,
+      "supports_H1": false
+    },
+    {
+      "asset": "USDVND",
+      "model": "GRU",
+      "RMSE_improvement_pct": -1.1120424488406,
+      "DM_p": 0.024475655340397313,
+      "supports_H1": false
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "LSTM",
+      "RMSE_improvement_pct": -0.0025763419540192345,
+      "DM_p": 0.9951891397761853,
+      "supports_H1": false
+    },
+    {
+      "asset": "VN30_ETF",
+      "model": "GRU",
+      "RMSE_improvement_pct": 0.09043417357326167,
+      "DM_p": 0.7997866550850381,
+      "supports_H1": false
+    }
+  ],
+  "h2": [
+    {
+      "asset": "USDVND",
+      "GRU_parameter_ratio": 0.7518280522933747,
+      "LSTM_parameters": 4513,
+      "GRU_parameters": 3393,
+      "GRU_RMSE_minus_LSTM_pct": 0.7704334913665178,
+      "GRU_MAE_minus_LSTM_pct": 0.8010846252484827,
+      "DM_GRU_vs_LSTM_p": 0.023423270302963435,
+      "DM_GRU_vs_LSTM_stat": 2.2664593993843325,
+      "approx_within_5pct": true,
+      "same_seeds": true,
+      "training_rule": "same hyperparameters and expanding refit cadence / c\u00f9ng si\u00eau tham s\u1ed1, refit m\u1edf r\u1ed9ng"
+    },
+    {
+      "asset": "VN30_ETF",
+      "GRU_parameter_ratio": 0.7518280522933747,
+      "LSTM_parameters": 4513,
+      "GRU_parameters": 3393,
+      "GRU_RMSE_minus_LSTM_pct": -0.09300811932009267,
+      "GRU_MAE_minus_LSTM_pct": -0.09808336059248246,
+      "DM_GRU_vs_LSTM_p": 0.63531019048774,
+      "DM_GRU_vs_LSTM_stat": -0.4742660607122282,
+      "approx_within_5pct": true,
+      "same_seeds": true,
+      "training_rule": "same hyperparameters and expanding refit cadence / c\u00f9ng si\u00eau tham s\u1ed1, refit m\u1edf r\u1ed9ng"
+    }
+  ],
+  "h3": [
+    {
+      "asset": "USDVND",
+      "architecture": "LSTM",
+      "baseline_L": 20,
+      "best_L": 10,
+      "best_RMSE_return": 0.0016902506464498348,
+      "best_R2_return": -0.0053796886315578,
+      "best_parameters": 4513,
+      "improvement_vs_L20_pct": 0.7225227135836954,
+      "at_least_5pct_improvement": false
+    },
+    {
+      "asset": "USDVND",
+      "architecture": "GRU",
+      "baseline_L": 20,
+      "best_L": 60,
+      "best_RMSE_return": 0.001695080851202497,
+      "best_R2_return": -0.011134016833678428,
+      "best_parameters": 3393,
+      "improvement_vs_L20_pct": 0.3817507488318772,
+      "at_least_5pct_improvement": false
+    },
+    {
+      "asset": "USDVND",
+      "architecture": "GRU_D2",
+      "baseline_L": 20,
+      "best_L": 20,
+      "best_RMSE_return": 0.001688674408924884,
+      "best_R2_return": -0.0035054360950574903,
+      "best_parameters": 9729,
+      "improvement_vs_L20_pct": 0.0,
+      "at_least_5pct_improvement": false
+    },
+    {
+      "asset": "VN30_ETF",
+      "architecture": "LSTM",
+      "baseline_L": 20,
+      "best_L": 5,
+      "best_RMSE_return": 0.011533323838115552,
+      "best_R2_return": -0.008488879058083931,
+      "best_parameters": 4513,
+      "improvement_vs_L20_pct": 0.1500595053695042,
+      "at_least_5pct_improvement": false
+    },
+    {
+      "asset": "VN30_ETF",
+      "architecture": "GRU",
+      "baseline_L": 20,
+      "best_L": 10,
+      "best_RMSE_return": 0.011554293287713907,
+      "best_R2_return": -0.0121594048781688,
+      "best_parameters": 3393,
+      "improvement_vs_L20_pct": 0.14746440145657624,
+      "at_least_5pct_improvement": false
+    },
+    {
+      "asset": "VN30_ETF",
+      "architecture": "GRU_D2",
+      "baseline_L": 20,
+      "best_L": 10,
+      "best_RMSE_return": 0.011534589252407832,
+      "best_R2_return": -0.008710190150669872,
+      "best_parameters": 9729,
+      "improvement_vs_L20_pct": 0.09352418587178501,
+      "at_least_5pct_improvement": false
+    }
+  ],
+  "uncertainty": [
+    {
+      "asset": "USDVND",
+      "nominal": 80,
+      "MC_passes": 50,
+      "raw_coverage": 0.14893617021276595,
+      "calibrated_coverage": 0.6499032882011605,
+      "raw_mean_width": 10.589542410119003,
+      "calibrated_mean_width": 81.66386128863047,
+      "n_test": 1034
+    },
+    {
+      "asset": "USDVND",
+      "nominal": 95,
+      "MC_passes": 50,
+      "raw_coverage": 0.20309477756286268,
+      "calibrated_coverage": 0.9061895551257253,
+      "raw_mean_width": 16.195307745819285,
+      "calibrated_mean_width": 217.2385791622109,
+      "n_test": 1034
+    },
+    {
+      "asset": "VN30_ETF",
+      "nominal": 80,
+      "MC_passes": 50,
+      "raw_coverage": 0.058981233243967826,
+      "calibrated_coverage": 0.613941018766756,
+      "raw_mean_width": 56.083778858788435,
+      "calibrated_mean_width": 784.9016012131171,
+      "n_test": 373
+    },
+    {
+      "asset": "VN30_ETF",
+      "nominal": 95,
+      "MC_passes": 50,
+      "raw_coverage": 0.10723860589812333,
+      "calibrated_coverage": 0.8739946380697051,
+      "raw_mean_width": 85.77275274586079,
+      "calibrated_mean_width": 1773.517564519702,
+      "n_test": 373
+    }
+  ],
+  "pytorch": "2.16.0+cu132"
+}

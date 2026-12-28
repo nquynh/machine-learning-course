@@ -11,7 +11,9 @@ export const UNITS = [
   { id: 5, title: { vi: 'Dự báo chuỗi thời gian tài chính', en: 'Financial time-series forecasting' },
     sub: { vi: 'Vàng, tỷ giá, CPI, VN-Index: dự báo được gì, và trung thực đến đâu?', en: 'Gold, FX, CPI, VN-Index: what can we forecast — and how honest are we?' } },
   { id: 6, title: { vi: 'Machine Learning nhân quả', en: 'Causal Machine Learning' },
-    sub: { vi: 'Tương quan không phải nhân quả: thử nghiệm, khớp, Double ML, Causal Forest, uplift', en: 'Correlation is not causation: trials, matching, Double ML, Causal Forest, uplift' } }
+    sub: { vi: 'Tương quan không phải nhân quả: thử nghiệm, khớp, Double ML, Causal Forest, uplift', en: 'Correlation is not causation: trials, matching, Double ML, Causal Forest, uplift' } },
+  { id: 7, title: { vi: 'Deep Learning trong tài chính và định lượng', en: 'Deep Learning for Finance and Quantitative Analysis' },
+    sub: { vi: 'Mạng nơ-ron, LSTM/GRU cho tỷ giá và VN-Index, CNN cho nến, NLP cảm xúc và quản trị mô hình', en: 'Neural nets, LSTM/GRU for FX and VN-Index, CNN for candlesticks, sentiment NLP and model governance' } }
 ];
 
 const T = (vi, en) => ({ vi, en });
@@ -790,6 +792,134 @@ export const LESSONS = [
       { q: T('Uplift model cần dữ liệu:', 'An uplift model needs data from:'),
         o: [T('Thử nghiệm có nhóm đối chứng', 'A trial with a control group'), T('Chỉ nhóm được tấn công', 'Only the treated group'), T('Chỉ dữ liệu mạng xã hội', 'Social media only')], a: 0 }
     ]
+  },
+  // ───────────── UNIT 7 ─────────────
+  {
+    id: '7.1', unit: 7, minutes: 9,
+    title: T('Vì sao cần Deep Learning? Mạng nơ-ron từ một nơ-ron', 'Why deep learning? Neural networks from one neuron'),
+    goal: T('Hiểu nơ-ron nhân tạo, hàm kích hoạt và vì sao nhiều lớp học được quan hệ phi tuyến.', 'Understand an artificial neuron, activations and why many layers learn non-linear relations.'),
+    key: T('Một nơ-ron: đầu ra = kích hoạt(b + Σ wᵢxᵢ). Kích hoạt phi tuyến (ReLU, tanh) là thứ giúp mạng nhiều lớp "uốn" được đường ranh giới mà hồi quy logistic không làm được. Backpropagation = quy tắc chuỗi của đạo hàm: mỗi trọng số biết mình đóng góp bao nhiêu vào sai số và chỉnh theo hướng đó.', 'A neuron: output = activation(b + Σ wᵢxᵢ). A non-linear activation (ReLU, tanh) is what lets a multi-layer network "bend" the decision boundary that logistic regression cannot. Backpropagation = the chain rule: every weight learns how much it contributed to the error and moves in that direction.'),
+    steps: [
+      T('Ví dụ: ngân hàng chấm điểm tín dụng với 8 đặc điểm (thu nhập, tuổi, số thẻ, tỷ lệ sử dụng hạn mức, trễ hạn 12 tháng, nghề, thành phố, số khoản vay). Hồi quy logistic (Chương 3) vẽ MỘT mặt phẳng. Nhưng rủi ro vỡ nợ có "vùng": thu nhập trung bình 15–25 triệu mà tỷ lệ sử dụng hạn mức > 90% là vùng nguy hiểm — logistic khó bắt nếu ta không tự tạo biến tương tác.', 'Example: a bank scores credit on 8 features (income, age, number of cards, credit utilisation, 12-month delinquency, job, city, number of loans). Logistic regression (Chapter 3) draws ONE plane. But default risk has "zones": income 15–25 million with >90% utilisation is a danger zone — logistic struggles unless we hand-craft interactions.'),
+      T('Mạng MLP 2 lớp ẩn (8 → 16 → 8 → 1) với ReLU: mỗi nơ-ron lớp ẩn học một "khúc" ranh giới; 16 nơ-ron ghép lại thành ranh giới cong. Không cần tự tạo biến tương tác. Hàm mất mát: cross-entropy nhị phân L = −[y·log p + (1−y)·log(1−p)].', 'A 2-hidden-layer MLP (8 → 16 → 8 → 1) with ReLU: each hidden neuron learns one "piece" of the boundary; 16 neurons combine into a curved boundary. No manual interactions needed. Loss: binary cross-entropy L = −[y·log p + (1−y)·log(1−p)].'),
+      T('Mô phỏng: 1.000 hồ sơ mô phỏng. Mạng nhỏ huấn luyện NGAY trong trình duyệt (PyTorch không cần thiết — quy tắc chuỗi viết tay). Chọn "Logistic" hay "MLP", kéo số nơ-ron ẩn: xem đường ranh giới (logistic = thẳng; MLP nhiều nơ-ron = cong theo vùng rủi ro) và loss giảm theo epoch. Kéo tốc độ học: quá lớn → loss dao động, không giảm.', 'Simulation: 1,000 simulated files. A small network trains RIGHT IN THE BROWSER (no PyTorch needed — chain rule written by hand). Choose "Logistic" or "MLP", drag hidden units: see the decision boundary (logistic = straight; MLP with more units = curved along the risk zone) and the loss falling per epoch. Drag the learning rate: too large → loss oscillates and never falls.'),
+      T('Quy tắc chuẩn bị dữ liệu (bắt buộc): chuẩn hóa đầu vào (Z-score), chia train/validation/test (có stratify), cố định seed, theo dõi loss validation (không phải train) để biết khi nào dừng. Python (PyTorch): model = nn.Sequential(nn.Linear(8,16), nn.ReLU(), nn.Linear(16,8), nn.ReLU(), nn.Linear(8,1), nn.Sigmoid()); optimizer = torch.optim.Adam(model.parameters(), lr=1e-3); loss_fn = nn.BCELoss().', 'Mandatory preparation: standardise inputs (Z-score), split train/validation/test (stratified), fix seeds, watch validation loss (not train) to decide when to stop. Python (PyTorch): model = nn.Sequential(nn.Linear(8,16), nn.ReLU(), nn.Linear(16,8), nn.ReLU(), nn.Linear(8,1), nn.Sigmoid()); optimizer = torch.optim.Adam(model.parameters(), lr=1e-3); loss_fn = nn.BCELoss().'),
+      T('Khi nào deep learning KHÔNG đáng dùng? Dữ liệu dạng bảng vài chục nghìn dòng, biến đã chọn lọc tốt: XGBoost/Gradient Boosting (Chương 4) thường bằng hoặc hơn mạng nơ-ron mà huấn luyện nhanh hơn, dễ giải thích hơn (SHAP). Deep learning tỏa sáng khi có dữ liệu phi cấu trúc (ảnh nến 7.4, văn bản 7.5), chuỗi dài (7.3) hoặc rất nhiều mẫu (triệu hồ sơ).', 'When is deep learning NOT worth it? Tabular data with tens of thousands of rows and well-chosen features: XGBoost/Gradient Boosting (Chapter 4) often matches or beats neural nets, trains faster and is easier to explain (SHAP). Deep learning shines with unstructured data (candlestick images 7.4, text 7.5), long sequences (7.3) or huge samples (millions of records).')
+    ],
+    quiz: [
+      { q: T('Hàm kích hoạt phi tuyến giúp:', 'A non-linear activation lets the network:'),
+        o: [T('Học ranh giới cong', 'Learn curved boundaries'), T('Huấn luyện nhanh hơn', 'Train faster'), T('Bỏ chuẩn hóa', 'Skip standardisation')], a: 0 },
+      { q: T('Backpropagation là:', 'Backpropagation is:'),
+        o: [T('Quy tắc chuỗi để tính đạo hàm', 'The chain rule to compute gradients'), T('Một kiểu thử-ngẫu-nhiên', 'Random search'), T('Một hàm kích hoạt', 'An activation function')], a: 0 },
+      { q: T('Dữ liệu dạng bảng vừa phải, nên ưu tiên:', 'Moderate tabular data — prefer:'),
+        o: [T('Gradient Boosting', 'Gradient Boosting'), T('Mạng 100 lớp', 'A 100-layer net'), T('Bỏ chia test', 'Drop the test split')], a: 0 }
+    ]
+  },
+  {
+    id: '7.2', unit: 7, minutes: 9,
+    title: T('Huấn luyện thực chiến: learning rate, dropout, early stopping', 'Training in practice: learning rate, dropout, early stopping'),
+    goal: T('Huấn luyện mạng nơ-ron mà không rơi vào hai cái bẫy phổ biến nhất.', 'Train neural networks without falling into the two most common traps.'),
+    key: T('Bẫy 1: learning rate sai — quá lớn thì loss nhảy loạn/NaN, quá nhỏ thì học mãi không xong. Bẫy 2: overfit — loss train giảm đều nhưng loss validation tăng. Bốn vũ khí: dropout (tắt ngẫu nhiên nơ-ron), early stopping (dừng ở điểm validation tốt nhất), weight decay (phạt trọng số lớn) và batch norm (ổn định phân phối giữa các lớp).', 'Trap 1: wrong learning rate — too large makes loss jump/NaN, too small never converges. Trap 2: overfitting — train loss keeps falling while validation loss rises. Four weapons: dropout (randomly switch neurons off), early stopping (stop at the best validation point), weight decay (penalise large weights) and batch norm (stabilise layer distributions).'),
+    steps: [
+      T('Ví dụ: ngân hàng số TP.HCM dự báo rời bỏ 60 ngày tới từ 15 đặc điểm hành vi app (số lần mở app, số giao dịch, khoản thanh toán, giờ sử dụng...). 120.000 khách, 8% rời bỏ. Mạng MLP 15 → 64 → 32 → 1.', 'Example: a digital bank in Ho Chi Minh City predicts 60-day churn from 15 app-behaviour features (app opens, transactions, bill payments, usage hours...). 120,000 customers, 8% churn. MLP 15 → 64 → 32 → 1.'),
+      T('Learning rate: kéo slider (1e-4 → 1). lr = 0,001 (Adam) là điểm khởi đầu chuẩn. lr = 0,1 → loss nhảy lên xuống; lr = 1 → loss tăng hoặc NaN. Kỹ thuật nâng cao: warm-up (tăng dần lr trong vài epoch đầu), cosine decay (giảm dần về cuối), OneCycle.', 'Learning rate: drag the slider (1e-4 → 1). lr = 0.001 (Adam) is the standard start. lr = 0.1 → loss bounces; lr = 1 → loss rises or NaN. Advanced: warm-up (ramp lr up in early epochs), cosine decay (shrink towards the end), OneCycle.'),
+      T('Mô phỏng: kéo dropout 0 → 0,8 và số epoch. Xem hai đường loss train (xanh) và validation (cam). Dropout 0,3–0,5 giữ khoảng cách giữa hai đường nhỏ nhất. Bấm "Bật early stopping": đánh dấu epoch validation thấp nhất — đó là mô hình được lưu, không phải epoch cuối.', 'Simulation: drag dropout 0 → 0.8 and the number of epochs. Watch the train loss (blue) and validation loss (orange). Dropout 0.3–0.5 keeps the gap smallest. Click "Enable early stopping": mark the lowest-validation epoch — that model is saved, not the last epoch.'),
+      T('Mất cân bằng lớp: 8% churn. Dùng BCE với pos_weight = (1−p)/p ≈ 11,5 hoặc focal loss. Với phí: một khách churn mất 150.000đ/năm; một voucher giữ chân tốn 20.000đ. Ngưỡng quyết định chọn theo chi phí, không phải 0,5 (ôn lại Chương 3).', 'Class imbalance: 8% churn. Use BCE with pos_weight = (1−p)/p ≈ 11.5 or focal loss. With costs: a churned customer costs 150,000 VND/year; a retention voucher 20,000 VND. Pick the decision threshold by cost, not 0.5 (revisit Chapter 3).'),
+      T('Quy trình chuẩn trong PyTorch: vòng lặp epoch { train one epoch → evaluate on validation → if val_loss < best: save; else: patience −1 } — dừng khi patience = 0. Ghi lại: thời gian, seed, số epoch, lr, dropout. Không ghi lại → không tái lập được → không thể báo cáo hội đồng/ngân hàng.', 'Standard PyTorch loop: for each epoch { train one epoch → evaluate on validation → if val_loss < best: save; else: patience −1 } — stop when patience = 0. Log: time, seed, epochs, lr, dropout. No log → not reproducible → cannot report to a committee or bank.')
+    ],
+    quiz: [
+      { q: T('Learning rate quá lớn gây ra:', 'Too large a learning rate causes:'),
+        o: [T('Loss dao động hoặc phân kỳ', 'Loss to oscillate or diverge'), T('Học nhanh hơn vô hạn', 'Infinitely faster learning'), T('Không ảnh hưởng', 'No effect')], a: 0 },
+      { q: T('Dấu hiệu overfit là:', 'A sign of overfitting is:'),
+        o: [T('Loss validation tăng trong khi train giảm', 'Validation loss rising while train falls'), T('Loss train = loss validation = 0', 'Train = val loss = 0'), T('lr = 1', 'lr = 1')], a: 0 },
+      { q: T('Early stopping lưu mô hình ở:', 'Early stopping saves the model at:'),
+        o: [T('Epoch validation tốt nhất', 'The best-validation epoch'), T('Epoch cuối cùng', 'The last epoch'), T('Epoch đầu tiên', 'The first epoch')], a: 0 }
+    ]
+  },
+  {
+    id: '7.3', unit: 7, minutes: 14,
+    title: T('LSTM và GRU: dự báo tỷ giá USD/VND và VN-Index', 'LSTM and GRU: forecasting USD/VND and VN-Index'),
+    goal: T('Xây mạng hồi quy thật sự cho chuỗi thời gian, đánh giá trung thực bằng walk-forward, Diebold–Mariano và mốc naive — trên dữ liệu thật từ 2015.', 'Build a real recurrent network for time series and evaluate it honestly with walk-forward, Diebold–Mariano and naive baselines — on real data since 2015.'),
+    key: T('LSTM (Hochreiter & Schmidhuber, 1997) và GRU (Cho và cộng sự, 2014) giải quyết bài toán "trí nhớ ngắn" của RNN thường: cổng quên (forget gate) quyết định bỏ gì, cổng vào (input gate) nhận gì, cổng ra (output gate) đưa ra gì. GRU gộp thành cổng cập nhật và cổng đặt lại — ít tham số hơn khoảng 25%. Nhưng nhớ rằng: mạng chỉ "đoán" được phần CÓ NHỚ của thị trường (Chương 5). Mục tiêu bài này không phải "đánh bại thị trường", mà là biết mạng LSTM/GRU làm được gì, không làm được gì — một cách trung thực.', 'LSTM (Hochreiter & Schmidhuber, 1997) and GRU (Cho et al., 2014) solve the "short memory" problem of plain RNNs: the forget gate decides what to drop, the input gate what to take in, the output gate what to emit. GRU merges them into update and reset gates — about 25% fewer parameters. But remember: the network can only "read" the part of the market that HAS memory (Chapter 5). The goal of this lesson is not to "beat the market" but to learn honestly what LSTM/GRU can and cannot do.'),
+    steps: [
+      T('Dữ liệu thật (notebook Colab): tỷ giá trung tâm/liên ngân hàng USD/VND hằng ngày 2015–2026 (3.100+ phiên, nguồn Yahoo Finance, mã USDVND=X) và chỉ số chứng khoán: VN-Index (HOSE). VN-Index không có sẵn trên Yahoo Finance, nên notebook dùng quỹ ETF E1VFVN30 (theo dõi rổ VN30) làm "chỉ số thay thế" — ghi rõ điều này. Mọi dữ liệu được lưu cache để tái lập; nếu không tải được, notebook dùng dữ liệu mô phỏng có seed cố định.', 'Real data (Colab notebook): daily USD/VND interbank/central rate 2015–2026 (3,100+ sessions, Yahoo Finance ticker USDVND=X) and a Vietnamese equity index: VN-Index (HOSE). VN-Index is not on Yahoo Finance, so the notebook uses the VN30-tracking ETF E1VFVN30 as a "proxy index" — clearly stated. All data is cached for reproducibility; if download fails, a seeded synthetic series is used.'),
+      T('Bước 1 — nhìn dữ liệu trước. Tỷ giá USD/VND tăng từ khoảng 21.900 (2015) lên trên 26.000 (2025–2026); cú sốc tháng 10/2022 khi NHNN nới biên độ ±5% hiện rõ. Giá KHÔNG dừng (Chương 5). Vì vậy ta dự báo LỢI SUẤT log rₜ = log(Pₜ/Pₜ₋₁): trung bình ~0, phương sai ổn định hơn. Một mạng học dự báo giá mức từ đầu chuỗi chỉ "đoán" giá hôm qua — R² trên giá rất cao (0,99) nhưng vô nghĩa.', 'Step 1 — look before modelling. USD/VND rose from about 21,900 (2015) to above 26,000 (2025–26); the October 2022 band widening (±5%) stands out. Prices are NOT stationary (Chapter 5). So we forecast log returns rₜ = log(Pₜ/Pₜ₋₁): mean ~0, more stable variance. A network trained to predict the price level from the start just "predicts yesterday" — price-level R² is huge (0.99) yet meaningless.'),
+      T('Bước 2 — thiết kế đầu vào. Cửa sổ L = 20 ngày (khoảng một tháng giao dịch): xₜ = [rₜ₋₁₉, ..., rₜ₋₁] (chuẩn hóa bằng mean/std của TẬP TRAIN), nhãn yₜ = rₜ. Kiến trúc: Input(20,1) → LSTM(32) → Dropout(0,2) → Dense(1). GRU thay LSTM: GRU(32) → Dropout(0,2) → Dense(1). Mất mát HuberLoss(δ = 1) — bền với ngày có cú sốc lớn (như 10/2022) hơn MSE. Optimizer Adam lr = 1e-3, batch 64, tối đa 100 epoch, early stopping patience 10 trên tập validation.', 'Step 2 — design the input. Window L = 20 days (about one trading month): xₜ = [rₜ₋₁₉, ..., rₜ₋₁] (standardised with TRAIN mean/std), label yₜ = rₜ. Architecture: Input(20,1) → LSTM(32) → Dropout(0.2) → Dense(1). GRU variant: GRU(32) → Dropout(0.2) → Dense(1). Loss HuberLoss(δ = 1) — more robust to shock days (like Oct 2022) than MSE. Optimizer Adam lr = 1e-3, batch 64, max 100 epochs, early stopping patience 10 on validation.'),
+      T('Bước 3 — chia dữ liệu walk-forward (Chương 5). USD/VND: train 2015–2022, test 2023–01/2026. ETF VN30: 70% đầu train, 30% sau test. KHÔNG xáo trộn. Chuẩn hóa chỉ bằng thống kê tập train. Dự báo 1 bước; nếu muốn 5 ngày tới → dự báo đệ quy và thừa nhận lỗi tích lũy.', 'Step 3 — walk-forward split (Chapter 5). USD/VND: train 2015–2022, test 2023–01/2026. VN30 ETF: first 70% train, last 30% test. NO shuffling. Standardise only with train statistics. One-step forecasts; for 5-day horizons → recursive forecasts and acknowledge error accumulation.'),
+      T('Bước 4 — mốc so sánh bắt buộc. Naive: r̂ₜ = 0 (giá mai = giá hôm nay). ARIMA(1,1,1) trên giá log (statsmodels) → lợi suất dự báo. MLP (20 → 64 → 32 → 1). Rồi mới đến LSTM, GRU. Chỉ số: MAE, RMSE của lợi suất (điểm phần trăm), R², độ chính xác chiều (dấu), sai số giá quy đổi (đồng).', 'Step 4 — mandatory baselines. Naive: r̂ₜ = 0 (tomorrow = today). ARIMA(1,1,1) on log price (statsmodels) → implied return. MLP (20 → 64 → 32 → 1). Then LSTM, GRU. Metrics: MAE, RMSE of returns (percentage points), R², directional accuracy (sign), converted price error (VND).'),
+      T('Bước 5 — kiểm định thống kê, không chỉ nhìn con số. Diebold–Mariano (Diebold & Mariano, 1995): so sánh sai số từng ngày của LSTM và naive; p < 0,05 nghĩa là khác biệt CÓ Ý NGHĨA. Mạng có "đường may" (seed) khác nhau: chạy 5 seed (42, 0, 1, 2, 3) và báo cáo trung bình ± độ lệch chuẩn — một seed "đẹp" có thể chỉ là may mắn (ôn Chương 5.6).', 'Step 5 — statistical tests, not just numbers. Diebold–Mariano (Diebold & Mariano, 1995): compare LSTM and naive daily errors; p < 0.05 means the difference is MEANINGFUL. Networks differ by random seed: run 5 seeds (42, 0, 1, 2, 3) and report mean ± SD — a lucky seed can fool you (revisit 5.6).'),
+      T('Bước 6 — độ bất định: MC-Dropout (Gal & Ghahramani, 2016). Giữ dropout BẬT khi dự báo, chạy 50 lần cho mỗi ngày: phân bố dự báo. Khoảng 95% được tính từ phân vị 2,5% và 97,5%; kiểm tra tỷ lệ ngày thật lọt trong khoảng (coverage ≈ 95%). Doanh nghiệp xuất khẩu dùng khoảng này để đặt kế hoạch phòng hộ tỷ giá.', 'Step 6 — uncertainty: MC-Dropout (Gal & Ghahramani, 2016). Keep dropout ON at prediction, run 50 passes per day: a forecast distribution. The 95% interval comes from the 2.5% and 97.5% quantiles; check the share of actual days inside (coverage ≈ 95%). Exporters use this interval to plan FX hedging.'),
+      T('Bước 7 — đọc kết quả như một nhà nghiên cứu trung thực (kết quả thật trong notebook): USD/VND, tập test 2023–2026 — MAE naive 0,108% vs LSTM 0,109%, GRU 0,110%; R² OOS: naive 0, LSTM −0,010, GRU −0,026; đoán đúng chiều 48–51%; DM p = 0,16 (LSTM, không khác naive có ý nghĩa), p = 0,02 (GRU, KÉM hơn naive có ý nghĩa). ETF VN30: LSTM R² −0,0003, GRU +0,0016, chiều 51,2%, DM p ≈ 1. ARIMA(1,1,1) thất bại nặng (R² ≈ −19). Trên GIÁ, mọi mô hình có R² > 0,95 — ảo. Kết luận: mạng LSTM/GRU KHÔNG đánh bại naive; giá trị nằm ở khoảng tin cậy (sau hiệu chỉnh phủ 90,6%/87,4% so với 95% danh nghĩa), phát hiện cú sốc biến động và làm đầu vào đặc trưng. GRU dùng ít hơn 24,8% tham số, hiệu năng tương đương LSTM.', 'Step 7 — read results like an honest researcher (real notebook results): USD/VND, 2023–2026 test set — naive MAE 0.108% vs LSTM 0.109%, GRU 0.110%; OOS R²: naive 0, LSTM −0.010, GRU −0.026; direction hit 48–51%; DM p = 0.16 (LSTM, not different from naive), p = 0.02 (GRU, significantly WORSE than naive). VN30 ETF: LSTM R² −0.0003, GRU +0.0016, direction 51.2%, DM p ≈ 1. ARIMA(1,1,1) failed badly (R² ≈ −19). On PRICES every model shows R² > 0.95 — fake. Conclusion: LSTM/GRU do NOT beat naive; their value lies in confidence intervals (after calibration 90.6%/87.4% coverage vs 95% nominal), shock detection and input features. GRU uses 24.8% fewer parameters with LSTM-level performance.'),
+      T('Bước 8 — bài tập và mở rộng. (a) Đa biến: thêm chỉ số lãi suất liên ngân hàng hoặc chỉ số chứng khoán vào đầu vào. (b) Phân loại dấu thay vì hồi quy lợi suất (BCE). (c) Attention (mạng Transformer, giới thiệu). (d) So sánh XGBoost (Chương 4) trên cùng đặc trưng trễ. Toàn bộ mã trong notebook Colab "ch07_3_lstm_gru_fx_index.ipynb" và repo private "ml-course-deep-learning".', 'Step 8 — exercises and extensions. (a) Multivariate: add the interbank rate or the equity index as inputs. (b) Classify the sign instead of regressing the return (BCE). (c) Attention (Transformer, intro). (d) Compare XGBoost (Chapter 4) on the same lag features. All code in the Colab notebook "ch07_3_lstm_gru_fx_index.ipynb" and the private repo "ml-course-deep-learning".')
+    ],
+    quiz: [
+      { q: T('Dự báo tỷ giá nên dùng mục tiêu:', 'For FX forecasting the target should be:'),
+        o: [T('Lợi suất log, không phải giá', 'Log returns, not the price'), T('Giá, vì R² cao', 'The price, because R² is high'), T('Không cần mốc naive', 'No naive baseline needed')], a: 0 },
+      { q: T('GRU so với LSTM:', 'GRU vs LSTM:'),
+        o: [T('Ít tham số hơn, hiệu năng tương đương thường', 'Fewer parameters, usually similar accuracy'), T('Không học được gì', 'Cannot learn anything'), T('Chỉ dùng cho ảnh', 'Only for images')], a: 0 },
+      { q: T('MC-Dropout dùng để:', 'MC-Dropout is used for:'),
+        o: [T('Ước lượng độ bất định', 'Estimating uncertainty'), T('Tăng tốc huấn luyện', 'Speeding up training'), T('Bỏ dữ liệu test', 'Dropping test data')], a: 0 }
+    ]
+  },
+  {
+    id: '7.4', unit: 7, minutes: 9,
+    title: T('CNN cho ảnh biểu đồ nến và nhận dạng mẫu thị trường', 'CNNs for candlestick images and chart pattern recognition'),
+    goal: T('Hiểu mạng tích chập (CNN) qua một ví dụ trực quan: ảnh 64 × 64 biểu đồ nến.', 'Understand convolutional networks (CNNs) through a visual example: 64 × 64 candlestick images.'),
+    key: T('CNN (LeCun và cộng sự, 1998) dùng "kính lúp" (bộ lọc/filter) trượt qua ảnh để bắt đường nét: cạnh, góc, đỉnh/đáy. Ba ý tưởng: chia sẻ trọng số (cùng một bộ lọc dùng ở mọi vị trí), kết nối cục bộ (chỉ nhìn một vùng nhỏ), gộp (pooling) để tóm gọn. Nhiều lớp chồng nhau: cạnh → hình dạng → mẫu phức tạp (vai đầu vai, hai đáy...).', 'A CNN (LeCun et al., 1998) slides a "magnifying glass" (filter) across the image to catch lines: edges, corners, tops/bottoms. Three ideas: weight sharing (one filter used everywhere), local connectivity (look only at a small patch), pooling to summarise. Stacked layers: edges → shapes → complex patterns (head-and-shoulders, double bottoms...).'),
+    steps: [
+      T('Ý tưởng: nhà đầu tư VN nhìn biểu đồ nến (candlestick) trên các app chứng khoán để tìm "mẫu": nến búa, nến bao trùm, hai đáy, vai đầu vai. Mô hình CNN có thể học những mẫu này từ ảnh — không cần ta viết quy tắc bằng tay.', 'Idea: Vietnamese investors read candlestick charts on trading apps to spot "patterns": hammer, engulfing, double bottom, head-and-shoulders. A CNN can learn these from images — no hand-coded rules.'),
+      T('Tạo ảnh: mỗi cửa sổ 30 nến vẽ thành ảnh 64 × 64 (pixel trắng/đen: thân nến, bóng nến). Nhãn: "đảo chiều" (nến tăng sau chuỗi giảm 3 nến và khối lượng tăng) hoặc "không". 5.000 ảnh mô phỏng cho mỗi lớp.', 'Image generation: each 30-candle window is rendered as a 64 × 64 image (black/white pixels: body, wick). Label: "reversal" (bullish candle after a 3-candle decline with rising volume) or "none". 5,000 simulated images per class.'),
+      T('Mô phỏng: kéo thanh "nhiễu" (độ rõ của mẫu). Mạng 3 lớp Conv → ReLU → MaxPool, rồi Dense → sigmoid. Xem bản đồ kích hoạt (heatmap): vùng nào của ảnh mạng "chú ý" — phải là phần nến đảo chiều, không phải góc ảnh. Khi nhiễu cao, độ chính xác giảm — đúng với trực giác: mẫu không rõ thì không thể nhận dạng.', 'Simulation: drag the "noise" slider (how clear the pattern is). Network: 3× [Conv → ReLU → MaxPool], then Dense → sigmoid. Watch the activation heatmap: which image region the network "looks at" — it should be the reversal candle, not the corners. With high noise, accuracy drops — as intuition says: an unclear pattern cannot be recognised.'),
+      T('Cảnh báo thực chứng: nghiên cứu Lo, Mamaysky & Wang (2000, Journal of Finance) và Sullivan, Timmermann & White (1999, JF) cho thấy nhiều mẫu biểu đồ có giá trị dự báo hạn chế hoặc biến mất sau khi tính phí giao dịch. Ở VN, biên độ ±7% (HOSE) và thanh khoản làm nến "méo". CNN nhận dạng ĐÚNG mẫu không có nghĩa mẫu DỰ BÁO đúng — luôn kiểm tra bằng backtest trung thực (Chương 5.5–5.6).', 'Empirical warning: Lo, Mamaysky & Wang (2000, Journal of Finance) and Sullivan, Timmermann & White (1999, JF) found many chart patterns have limited predictive value or lose it after trading costs. In Vietnam, the ±7% daily band (HOSE) and liquidity distort candles. A CNN correctly recognising a pattern does not mean the pattern FORECASTS — always check with an honest backtest (5.5–5.6).')
+    ],
+    quiz: [
+      { q: T('Chia sẻ trọng số trong CNN nghĩa là:', 'Weight sharing in a CNN means:'),
+        o: [T('Một bộ lọc dùng ở mọi vị trí ảnh', 'One filter used at every image position'), T('Chia dữ liệu cho nhiều máy', 'Splitting data across machines'), T('Bỏ lớp pooling', 'Removing pooling')], a: 0 },
+      { q: T('Pooling dùng để:', 'Pooling is used to:'),
+        o: [T('Tóm gọn thông tin', 'Summarise information'), T('Tăng số tham số', 'Add parameters'), T('Vẽ biểu đồ', 'Draw charts')], a: 0 },
+      { q: T('Mạng nhận đúng mẫu nến nghĩa là:', 'A net spotting a candle pattern correctly means:'),
+        o: [T('Chưa đủ — cần backtest', 'Not enough — backtest needed'), T('Chắc chắn có lợi nhuận', 'Guaranteed profit'), T('Không cần dữ liệu test', 'No test data needed')], a: 0 }
+    ]
+  },
+  {
+    id: '7.5', unit: 7, minutes: 10,
+    title: T('Cảm xúc mạng xã hội: NLP và transformer', 'Social sentiment: NLP and transformers'),
+    goal: T('Chuyển văn bản tài chính thành tín hiệu, và kiểm tra trung thực xem tín hiệu đó có dự báo được lợi suất không.', 'Turn financial text into a signal — and honestly test whether it predicts returns.'),
+    key: T('Hai tầng NLP: TF-IDF + logistic (nhanh, dễ giải thích, tốt cho văn bản dài) và transformer (Vaswani và cộng sự, 2017) như PhoBERT/ViSoBERT — hiểu ngữ cảnh, từ phủ định ("không sập") và tiếng lóng chứng khoán VN ("xả hàng", "ôm sắt đáy"). Tín hiệu cảm xúc có giá trị nhất khi kết hợp NHIỀU nguồn và đo thay đổi (bất thường) chứ không chỉ mức tuyệt đối.', 'Two NLP layers: TF-IDF + logistic (fast, interpretable, good on long text) and transformers (Vaswani et al., 2017) such as PhoBERT/ViSoBERT — they understand context, negation ("không sập") and Vietnamese market slang ("xả hàng", "ôm sắt đáy"). Sentiment is most valuable when combining MANY sources and measuring changes (anomalies), not just levels.'),
+    steps: [
+      T('Dữ liệu: bài đăng công khai về mã/chỉ số VN-Index trên TradingView và StockTwits (tải qua API công khai hoặc thủ công, theo điều khoản sử dụng của nền tảng), văn bản tin tức tài chính công khai. Gắn nhãn cảm xúc: tích cực/trung tính/tiêu cực — dùng từ điển tài chính VN + gán tay 500 bài cho tập kiểm tra. Tuân thủ Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 khi lưu trữ tên/ID người đăng — ẩn danh hóa.', 'Data: public posts about VN-Index tickers on TradingView and StockTwits (via public API or manual collection, respecting platform terms of use), public financial news text. Sentiment labels: positive/neutral/negative — using a Vietnamese finance lexicon + 500 hand-labelled posts as test set. Comply with Personal Data Protection Law 91/2025/QH15 when storing usernames/IDs — anonymise.'),
+      T('Hai mô hình: (1) TF-IDF (uni-gram + bi-gram) → logistic regression; (2) transformer đã huấn luyện sẵn cho tiếng Việt (PhoBERT — Nguyen & Nguyen, 2020; hoặc ViSoBERT) tinh chỉnh với 3.000 bài. So F1 từng lớp trên 500 bài gán tay.', 'Two models: (1) TF-IDF (uni + bi-grams) → logistic regression; (2) a pre-trained Vietnamese transformer (PhoBERT — Nguyen & Nguyen, 2020; or ViSoBERT) fine-tuned on 3,000 posts. Compare per-class F1 on the 500 hand-labelled posts.'),
+      T('Chỉ số cảm xúc hằng ngày (SSI): SSIₜ = (tích cực − tiêu cực) / tổng bài. Mô phỏng: kéo thanh "tỷ lệ tin tích cực" — SSI thay đổi; xem biểu đồ SSI so với lợi suất VN-Index ngày mai. Kiểm tra: tương quan SSIₜ với lợi suấtₜ₊₁ và kiểm định độ trễ dài — có khi cảm xúc "đi sau" giá (người ta post nhiều khi giá tăng).', 'Daily sentiment index (SSI): SSIₜ = (positive − negative) / total posts. Simulation: drag the "share of positive posts" — SSI changes; see SSI vs next-day VN-Index returns. Check: correlation of SSIₜ with returnₜ₊₁ and long lags — sometimes sentiment "follows" price (people post more when it rises).'),
+      T('Kết quả nghiên cứu tham khảo: Antweiler & Frank (2004, Journal of Finance) — thảo luận Bullish/Bearish trên Yahoo! Finance giúp dự báo biến động vài phần trăm; Tetlock (2007, JF) — mức bi quan báo trước khối lượng và biến động. Với VN, hướng nghiên cứu SENTIRE/TV-SSI của khóa học (cảm xúc TradingView cho thị trường VN) là ví dụ đương đại — luôn kiểm tra walk-forward và chi phí giao dịch (Chương 5).', 'Reference findings: Antweiler & Frank (2004, Journal of Finance) — Yahoo! Finance Bullish/Bearish chatter predicts volatility by a few percent; Tetlock (2007, JF) — pessimism predicts volume and volatility. In Vietnam, the SENTIRE/TV-SSI research line of this course (TradingView sentiment for the VN market) is a contemporary example — always test with walk-forward and trading costs (Chapter 5).')
+    ],
+    quiz: [
+      { q: T('Transformer vượt TF-IDF chủ yếu vì:', 'Transformers beat TF-IDF mainly because:'),
+        o: [T('Hiểu ngữ cảnh và phủ định', 'They understand context and negation'), T('Không cần huấn luyện', 'No training needed'), T('Chỉ cần 10 bài', 'Only 10 posts needed')], a: 0 },
+      { q: T('Cảm xúc "đi sau" giá nghĩa là:', 'Sentiment "following" price means:'),
+        o: [T('Nhà đầu tư post khi thấy giá biến động', 'Investors post when they see price moves'), T('Cảm xúc dự báo tốt', 'Sentiment predicts well'), T('Dữ liệu bị lỗi', 'The data is broken')], a: 0 },
+      { q: T('Khi lưu dữ liệu mạng xã hội cần:', 'Storing social data requires:'),
+        o: [T('Ẩn danh theo Luật 91/2025', 'Anonymisation under Law 91/2025'), T('Lưu mọi tên người dùng', 'Keeping every username'), T('Bỏ qua điều khoản nền tảng', 'Ignoring platform terms')], a: 0 }
+    ]
+  },
+  {
+    id: '7.6', unit: 7, minutes: 9,
+    title: T('Thực tế: quản trị mô hình deep learning trong tài chính', 'Case study: governing deep learning models in finance'),
+    goal: T('Biết khi nào nên (và không nên) triển khai mô hình hộp đen, và chứng minh giá trị bằng bảng so sánh.', 'Know when to deploy (and not deploy) black-box models — and prove the value with a comparison table.'),
+    key: T('Mô hình tốt nhất về độ chính xác không phải mô hình tốt nhất để TRIỂN KHAI. Ở ngân hàng, tài chính tiêu dùng, chứng khoán, mô hình phải: giải thích được (vì sao từ chối khoản vay?), ổn định (không "lảo đảo" khi thị trường đổi), tuân thủ pháp luật và có quy trình giám sát. Deep learning "hộp đen" cần thêm công cụ (SHAP, attention, kiểm định độ trôi dữ liệu).', 'The most accurate model is not the best model to DEPLOY. In banking, consumer finance and securities, a model must be explainable (why was the loan refused?), stable (not "wobble" when the market changes), legally compliant and monitored. Black-box deep learning needs extra tools (SHAP, attention, data-drift checks).'),
+    steps: [
+      T('Ví dụ: công ty tài chính tiêu dùng phát hiện gian lận giao dịch ví điện tử (20 triệu giao dịch, 0,3% gian lận). Mô hình MLP/LSTM chuỗi giao dịch đạt AUC 0,95 — tốt hơn logistic (0,91). Nhưng hội đồng rủi ro hỏi: "Vì sao khóa giao dịch của khách này?" — cần giải thích cho khách và cho báo cáo giám sát.', 'Example: a consumer-finance firm detects e-wallet fraud (20 million transactions, 0.3% fraud). An MLP/LSTM over transaction sequences reaches AUC 0.95 — better than logistic (0.91). But the risk committee asks: "Why block this customer\'s transaction?" — an answer is needed for the customer and for supervision reports.'),
+      T('Mô phỏng: bảng so sánh 4 mô hình trên cùng dữ liệu gian lận mô phỏng — Logistic, Random Forest, Gradient Boosting, MLP/LSTM: độ chính xác, thời gian huấn luyện, số tham số, mức giải thích (SHAP nhanh hay chậm, có hay không). Bấm vào từng dòng để xem nhận xét: khi lợi ích AUC của mạng chỉ +0,01 nhưng thời gian tăng 50 lần và không giải thích được → Gradient Boosting là lựa chọn hợp lý.', 'Simulation: a comparison table of 4 models on the same simulated fraud data — Logistic, Random Forest, Gradient Boosting, MLP/LSTM: accuracy, training time, parameter count, explainability (fast/slow SHAP, yes/no). Click each row to see a verdict: when the net gains only +0.01 AUC but is 50× slower and not explainable → Gradient Boosting is the sensible choice.'),
+      T('Khung pháp lý VN (cập nhật 2026): Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026, thay Nghị định 13/2023) và Nghị định 356/2025/NĐ-CP — mô hình phải minh bạch, khách có quyền yêu cầu giải thích về quyết định tự động. Quốc tế: EU AI Act (2024) xếp chấm điểm tín dụng là "hệ thống AI rủi ro cao". Hậu quả: hồ sơ mô hình (model card), kiểm định độc lập, giám sát độ trôi dữ liệu hằng quý.', 'Vietnam legal framework (updated 2026): Personal Data Protection Law 91/2025/QH15 (effective 01/01/2026, replacing Decree 13/2023) and Decree 356/2025/ND-CP — models must be transparent and customers have the right to ask for explanations of automated decisions. International: the EU AI Act (2024) classifies credit scoring as a "high-risk AI system". Consequences: a model card, independent validation, quarterly data-drift monitoring.'),
+      T('Kiểm soát tối thiểu trước khi triển khai: (1) Hồ sơ mô hình: mục đích, dữ liệu, phiên bản, ngưỡng, người chịu trách nhiệm. (2) Giám sát trôi dữ liệu (PSI, KS test) và hiệu năng theo tháng. (3) A/B hoặc "champion–challenger": mô hình mới chạy song song với mô hình cũ. (4) Kế hoạch thoái lui (rollback) nếu AUC giảm > 0,03. (5) Với khách: giải thích lý do từ chối (lý do cụ thể, không phải "mô hình quyết định").', 'Minimum controls before deployment: (1) Model card: purpose, data, version, threshold, owner. (2) Data-drift monitoring (PSI, KS test) and monthly performance. (3) A/B or "champion–challenger": the new model runs alongside the old. (4) Rollback plan if AUC drops > 0.03. (5) For customers: specific rejection reasons (not "the model decided").')
+    ],
+    quiz: [
+      { q: T('AUC cao hơn 0,01 nhưng không giải thích được:', 'AUC higher by 0.01 but unexplainable:'),
+        o: [T('Chưa chắc nên triển khai', 'Not necessarily worth deploying'), T('Luôn triển khai', 'Always deploy'), T('Luôn cấm', 'Always forbidden')], a: 0 },
+      { q: T('Champion–challenger là:', 'Champion–challenger is:'),
+        o: [T('Chạy mô hình mới song song mô hình cũ', 'Running the new model alongside the old'), T('Một loại quiz', 'A type of quiz'), T('Huấn luyện 2 mạng', 'Training two nets')], a: 0 },
+      { q: T('Khách hàng có quyền theo Luật 91/2025:', 'Under Law 91/2025, customers have the right to:'),
+        o: [T('Yêu cầu giải thích quyết định tự động', 'Ask for explanations of automated decisions'), T('Tự sửa dữ liệu ngân hàng', 'Edit bank data'), T('Không có quyền gì', 'Nothing')], a: 0 }
+    ]
   }
 ];
 
@@ -800,7 +930,11 @@ export const COLAB = {
   3: 'notebooks/ch03_classification.ipynb',
   4: 'notebooks/ch04_clustering_random_forest.ipynb',
   5: 'notebooks/ch05_time_series.ipynb',
-  6: 'notebooks/ch06_causal_ml.ipynb'
+  6: 'notebooks/ch06_causal_ml.ipynb',
+  7: 'notebooks/ch07_deep_learning.ipynb'
+};
+export const LESSON_NB = {
+  '7.3': 'notebooks/ch07_3_lstm_gru_fx_index.ipynb'
 };
 export const colabUrl = p => 'https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/' + p;
 
@@ -818,7 +952,10 @@ export const NARRATION = {
   '5.6': 'narration/5.6_backtest_overfitting.md',
   '6.1': 'narration/6.1_confounding.md',
   '6.4': 'narration/6.4_double_ml.md',
-  '6.6': 'narration/6.6_uplift.md'
+  '6.6': 'narration/6.6_uplift.md',
+  '7.1': 'narration/7.1_why_deep_learning.md',
+  '7.3': 'narration/7.3_lstm_gru.md',
+  '7.5': 'narration/7.5_sentiment_nlp.md'
 };
 
 // UI dictionary
@@ -828,13 +965,13 @@ export const STR = {
     heroTag: 'Khóa học miễn phí · Song ngữ Việt – Anh',
     heroTitle: 'Machine Learning từ số 0',
     heroLead: 'Học ML từ những ý tưởng đơn giản nhất: không cần nền toán nặng, không cần biết lập trình. Mỗi bài có mô phỏng tương tác để tự kéo, tự thử và tự hiểu.',
-    tryit: 'Thử ngay', colab: 'Mở notebook Colab', videoScript: 'Kịch bản video', mean: 'Trung bình', median: 'Trung vị', reset: 'Đặt lại', newData: 'Dữ liệu mới', showLine: 'Hiện đường hồi quy',
+    tryit: 'Thử ngay', colab: 'Mở notebook Colab', lessonNb: '▶ Colab chuyên sâu', videoScript: 'Kịch bản video', mean: 'Trung bình', median: 'Trung vị', reset: 'Đặt lại', newData: 'Dữ liệu mới', showLine: 'Hiện đường hồi quy',
     start: 'Bắt đầu học', lessons: 'bài học', units: 'chương', quizCount: 'câu quiz',
     openLesson: 'Mở bài', done: '✓ Đã xong', minutes: 'phút', back: '← Tất cả bài',
     stepOf: 'BƯỚC', of: '/', prev: '← Trước', next: 'Tiếp →', toQuiz: 'Làm quiz →', keyIdea: 'Ý chính',
     quizTitle: 'Tự kiểm tra', quizSub: 'Chọn đáp án. Bạn sẽ thấy giải thích ngay sau mỗi câu.', submit: 'Kiểm tra', yourScore: 'Điểm',
-    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành toàn bộ khóa học (6 chương)!',
-    endText: 'Gợi ý tiếp theo: áp dụng Causal Forest vào dữ liệu thật VN (FiinPro) và mạng nơ-ron sâu.',
+    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành toàn bộ khóa học (7 chương)!',
+    endText: 'Gợi ý tiếp theo: Chương 8 — LLM và AI tạo sinh trong tài chính; áp dụng LSTM/GRU và Causal Forest vào dữ liệu thật VN (FiinPro).',
     footer: 'Khóa học mở, nội dung có thể chỉnh sửa trên GitHub. Số liệu trong các ví dụ tài chính là minh họa.',
     showGaps: 'Hiện độ lệch', showResiduals: 'Hiện phần dư', showAll: 'Xem toàn bộ dữ liệu', hint: 'Mẹo:',
     level: 'San bằng', outlierOn: 'Bỏ giá trị bất thường', outlierOff: 'Thêm giá trị bất thường', atmLarge: 'Thêm giao dịch lớn',
@@ -850,13 +987,13 @@ export const STR = {
     heroTag: 'Free course · Bilingual English – Vietnamese',
     heroTitle: 'Machine Learning from Zero',
     heroLead: 'Learn ML from the simplest ideas: no heavy maths, no programming required. Every lesson has an interactive simulation so you can drag, try and understand by yourself.',
-    tryit: 'Try it', colab: 'Open Colab notebook', videoScript: 'Video script', mean: 'Mean', median: 'Median', reset: 'Reset', newData: 'New data', showLine: 'Show regression line',
+    tryit: 'Try it', colab: 'Open Colab notebook', lessonNb: '▶ Deep-dive Colab', videoScript: 'Video script', mean: 'Mean', median: 'Median', reset: 'Reset', newData: 'New data', showLine: 'Show regression line',
     start: 'Start learning', lessons: 'lessons', units: 'units', quizCount: 'quiz questions',
     openLesson: 'Open lesson', done: '✓ Done', minutes: 'min', back: '← All lessons',
     stepOf: 'STEP', of: '/', prev: '← Back', next: 'Next →', toQuiz: 'Take the quiz →', keyIdea: 'Key idea',
     quizTitle: 'Self-check', quizSub: 'Pick an answer. You will see an explanation right after each question.', submit: 'Check', yourScore: 'Score',
-    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the whole course (6 units)!',
-    endText: 'Next steps: apply Causal Forest to real Vietnamese data (FiinPro) and deep neural networks.',
+    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the whole course (7 units)!',
+    endText: 'Next steps: Chapter 8 — LLMs and generative AI in finance; apply LSTM/GRU and Causal Forest to real Vietnamese data (FiinPro).',
     footer: 'Open course; content can be edited on GitHub. Numbers in finance examples are illustrative.',
     showGaps: 'Show gaps', showResiduals: 'Show residuals', showAll: 'Show all data', hint: 'Tip:',
     level: 'Level the bars', outlierOn: 'Remove outlier', outlierOff: 'Add an outlier', atmLarge: 'Add a large withdrawal',

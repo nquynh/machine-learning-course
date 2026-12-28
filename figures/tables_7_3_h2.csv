@@ -1,0 +1,3 @@
+asset,GRU_parameter_ratio,LSTM_parameters,GRU_parameters,GRU_RMSE_minus_LSTM_pct,GRU_MAE_minus_LSTM_pct,DM_GRU_vs_LSTM_p,DM_GRU_vs_LSTM_stat,approx_within_5pct,same_seeds,training_rule
+USDVND,0.7518280522933747,4513,3393,0.7704334913665178,0.8010846252484827,0.023423270302963435,2.2664593993843325,True,True,"same hyperparameters and expanding refit cadence / cùng siêu tham số, refit mở rộng"
+VN30_ETF,0.7518280522933747,4513,3393,-0.09300811932009267,-0.09808336059248246,0.63531019048774,-0.4742660607122282,True,True,"same hyperparameters and expanding refit cadence / cùng siêu tham số, refit mở rộng"
