@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "6f4097403b28b2785029c9e40b3d157243a43d3c14860c8cc5b49a8a78149750",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Dùng giả định R01, tổng lãi của cả180 tháng là bao nhiêu VND?",
+  "payload": {
+    "id": "R05",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 100, \"reason\": \"Câu hỏi thiếu ngữ cảnh và dữ liệu chi tiết về giả định R01 để có thể tính toán.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 128,
+      "output_tokens": 40,
+      "thinking_tokens": 244,
+      "total_tokens": 412
+    }
+  },
+  "created_utc": "2026-12-29T05:42:36.208380+00:00"
+}

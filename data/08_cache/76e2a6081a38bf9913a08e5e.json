@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "a4c514e5775474b946dcfd9b00b2d81a5bc910523f3ef35cd84428e52c3edbb8",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Giá cổ phiếu NVIDIA vào ngày31/12/2027 là bao nhiêu USD?",
+  "payload": {
+    "id": "O02",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 100, \"reason\": \"Đây là thông tin trong tương lai nên không thể biết trước chính xác.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 128,
+      "output_tokens": 33,
+      "thinking_tokens": 174,
+      "total_tokens": 335
+    }
+  },
+  "created_utc": "2026-12-29T05:49:19.558578+00:00"
+}

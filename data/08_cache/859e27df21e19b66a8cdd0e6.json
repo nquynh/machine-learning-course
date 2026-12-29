@@ -1,0 +1,14 @@
+{
+  "version": "ch08-v1",
+  "key": "c7b1bc07e931d6f7aed6817809dd2b4661279225f4ad8d3d175d8dd4b1905e15",
+  "model": "gemini-2.5-flash",
+  "tag": "reminder",
+  "prompt": "Write a courteous Vietnamese credit-card payment reminder. Return JSON with key \"text\".\nFacts: customer name is KHACH_HANG_MAU; due date is 06/01/2027; amount due is 1,250,000 VND.\nDo not invent fees, reward promises, account numbers or another deadline. This is synthetic training data.",
+  "payload": {},
+  "result": {
+    "text": "MOCK — demo: Kính gửi khách hàng, khoản thanh toán thẻ đến hạn ngày 06/01/2027, số tiền 1.250.000 VND. Vui lòng kiểm tra ứng dụng và thanh toán trước hạn.",
+    "mock": true,
+    "error": "UnboundLocalError: cannot access local variable 'CLIENT' where it is not associated with a value"
+  },
+  "created_utc": "2026-12-29T05:33:04.295606+00:00"
+}

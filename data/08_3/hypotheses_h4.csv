@@ -1,0 +1,2 @@
+﻿hypothesis,comparison,n,metric,delta,ci95_low,ci95_high,p_value,alpha,verdict,notes
+H4,Explicit abstention increases out-of-scope abstention,4,abstention_accuracy,1.0,1.0,1.0,0.0004997501249375312,0.05,Supported,Very small fixed four-question stress test; paired exact McNemar in JSON notes.

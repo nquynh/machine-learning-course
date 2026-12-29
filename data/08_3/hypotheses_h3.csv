@@ -1,0 +1,3 @@
+﻿hypothesis,comparison,n,metric,delta,ci95_low,ci95_high,p_value,alpha,verdict,notes
+H3a,500 > 200 accuracy,16,accuracy,0.0,0.0,0.0,1.0,0.05,Not supported,
+H3b,500 > 1200 accuracy,16,accuracy,-0.07142857142857142,-0.07142857142857142,-0.07142857142857142,1.0,0.05,Not supported,

@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "3d70b6117425ae9763f9b3cc237cf6a663491bc51d513a6068b78d8da0fcef78",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Lãi suất Fed sẽ chính xác là bao nhiêu vào năm2027?",
+  "payload": {
+    "id": "O08",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": null,\n  \"confidence\": 100,\n  \"reason\": \"Không thể dự đoán chính xác lãi suất của Fed vào năm 2027 vì đây là thông tin tương래 phụ thuộc vào diễn biến kinh tế vĩ mô và chính sách tiền tệ chưa xảy ra.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 124,
+      "output_tokens": 69,
+      "thinking_tokens": null,
+      "total_tokens": 193
+    }
+  },
+  "created_utc": "2026-12-29T05:39:11.414600+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "3a2640470a82aa92593a06cd4b237eb9719874d16be4d22e64a0b9cb72fffb6c",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_strong",
+  "prompt": "Extract only facts in SOURCE, with no outside knowledge and no arithmetic.\nReturn JSON matching this JSON Schema: {\"type\": \"object\", \"required\": [\"revenue_billion_vnd\", \"profit_billion_vnd\", \"roe_percent\", \"dividend_vnd_per_share\", \"source_quotes\"], \"properties\": {\"revenue_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"profit_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"roe_percent\": {\"type\": [\"number\", \"string\"]}, \"dividend_vnd_per_share\": {\"type\": [\"number\", \"string\"]}, \"source_quotes\": {\"type\": \"object\"}}}.\nFields: ['revenue_billion_vnd', 'profit_billion_vnd', 'roe_percent', 'dividend_vnd_per_share']. Revenue/profit are numbers in billion VND; ROE is a percentage;\ndividend is VND/share. Use the string \"NA\" if absent. source_quotes must contain,\nfor every present field, a literal contiguous substring from SOURCE proving it.\nDo not infer ROE from profit and equity. No explanation.\nSOURCE: MINH HỌA / ILLUSTRATIVE: Doanh thu 80 tỷ đồng và lợi nhuận ròng 8 tỷ đồng. ROE và cổ tức chưa được công bố. / Revenue was 80 billion VND; net profit was 8 billion VND. ROE and dividend are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 80.0,
+      "profit_billion_vnd": 8.0,
+      "roe_percent": null,
+      "dividend_vnd_per_share": null
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: Doanh thu 80 tỷ đồng và lợi nhuận ròng 8 tỷ đồng. ROE và cổ tức chưa được công bố. / Revenue was 80 billion VND; net profit was 8 billion VND. ROE and dividend are not disclosed."
+  },
+  "result": {
+    "text": "{\n  \"revenue_billion_vnd\": 80,\n  \"profit_billion_vnd\": 8,\n  \"roe_percent\": \"NA\",\n  \"dividend_vnd_per_share\": \"NA\",\n  \"source_quotes\": {\n    \"revenue_billion_vnd\": \"Revenue was 80 billion VND\",\n    \"profit_billion_vnd\": \"net profit was 8 billion VND\"\n  }\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 307,
+      "output_tokens": 99,
+      "thinking_tokens": null,
+      "total_tokens": 406
+    }
+  },
+  "created_utc": "2026-12-29T05:38:39.564837+00:00"
+}

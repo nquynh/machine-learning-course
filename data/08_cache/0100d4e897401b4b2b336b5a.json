@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "b248976c97595470e13e63993a11d0bad18616d4484eb28f3e8c87bba2618003",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: Doanh thu 80 tỷ đồng và lợi nhuận ròng 8 tỷ đồng. ROE và cổ tức chưa được công bố. / Revenue was 80 billion VND; net profit was 8 billion VND. ROE and dividend are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 80.0,
+      "profit_billion_vnd": 8.0,
+      "roe_percent": null,
+      "dividend_vnd_per_share": null
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: Doanh thu 80 tỷ đồng và lợi nhuận ròng 8 tỷ đồng. ROE và cổ tức chưa được công bố. / Revenue was 80 billion VND; net profit was 8 billion VND. ROE and dividend are not disclosed."
+  },
+  "result": {
+    "text": "{\n  \"revenue\": \"80 billion VND\",\n  \"net_profit\": \"8 billion VND\",\n  \"roe\": \"not disclosed\",\n  \"dividend\": \"not disclosed\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 77,
+      "output_tokens": 44,
+      "thinking_tokens": null,
+      "total_tokens": 121
+    }
+  },
+  "created_utc": "2026-12-29T05:38:33.854020+00:00"
+}

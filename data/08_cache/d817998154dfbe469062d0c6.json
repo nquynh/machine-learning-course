@@ -1,0 +1,21 @@
+{
+  "version": "ch08-v1",
+  "key": "fcc45256d1f2b08424ed8c14101403485bb904ec6400ee0699b9f03f68277e01",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: ROE đạt 18,2% và cổ tức bằng tiền là 2.000 đồng/cp. Báo cáo không công bố doanh thu hoặc lợi nhuận. / ROE was 18.2%; cash dividend was 2,000 VND/share. Revenue and profit are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": null,
+      "profit_billion_vnd": null,
+      "roe_percent": 18.2,
+      "dividend_vnd_per_share": 2000.0
+    }
+  },
+  "result": {
+    "text": "MOCK {\"revenue_billion_vnd\": 0, \"profit_billion_vnd\": 0, \"roe_percent\": 18.2, \"dividend_vnd_per_share\": 2000.0}",
+    "mock": true,
+    "error": "UnboundLocalError: cannot access local variable 'CLIENT' where it is not associated with a value"
+  },
+  "created_utc": "2026-12-29T05:35:36.755682+00:00"
+}

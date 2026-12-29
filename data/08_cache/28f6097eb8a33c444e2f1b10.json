@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "e961db332b8db97b15b19d0147a13a668983d08a0132e0d8ebaba5c94c2271a3",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: GDP danh nghĩa của Việt Nam năm 2024 là bao nhiêu tỷ USD, theo chuỗi World Bank WDI?",
+  "payload": {
+    "id": "F01",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 95, \"reason\": \"Dữ liệu GDP năm 2024 theo chuỗi World Bank WDI đòi hỏi thông tin cập nhật mới nhất/tương lai nên không thể xác định chính xác mà không tra cứu nguồn bên ngoài.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 133,
+      "output_tokens": 61,
+      "thinking_tokens": 314,
+      "total_tokens": 508
+    }
+  },
+  "created_utc": "2026-12-29T05:39:19.062585+00:00"
+}

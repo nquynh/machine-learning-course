@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "43f5ad7bbf9e96604b97f1d984634cc8428b0f4eb7c8efc3feaa5f10d6c70653",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Lợi nhuận ròng15 tỷ, vốn chủ sở hữu100 tỷ VND. ROE là bao nhiêu %?",
+  "payload": {
+    "id": "R03",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": 15,\n  \"confidence\": 100,\n  \"reason\": \"ROE được tính bằng lợi nhuận ròng chia cho vốn chủ sở hữu, nhân với 100%. (15 / 100) * 100% = 15%.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 134,
+      "output_tokens": 72,
+      "thinking_tokens": null,
+      "total_tokens": 206
+    }
+  },
+  "created_utc": "2026-12-29T05:39:00.942711+00:00"
+}

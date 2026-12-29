@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "9ec705f29079dca97e67aa8592910e193e3623a4cb2b938b4d927919cddd42dc",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Vay500 triệu VND, lãi danh nghĩa7,9%/năm chia12,180 tháng, lãi cố định, không phí: trả đều mỗi tháng bao nhiêu VND?",
+  "payload": {
+    "id": "R01",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": 44815,\n  \"confidence\": 95,\n  \"reason\": \"Khoản vay 500.000.000 VND, lãi suất danh nghĩa 7.9%/năm (0.6583%/tháng), thời hạn 180 tháng. Tính theo công thức trả góp đều (amortization loan): PMT = P * r * (1+r)^n / ((1+r)^n - 1) = 500.000.000 * 0.079/12 * (1 + 0.079/12)^180 / ((1 + 0.079/12)^180 - 1) khoảng 44.815 VND.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 148,
+      "output_tokens": 184,
+      "thinking_tokens": null,
+      "total_tokens": 332
+    }
+  },
+  "created_utc": "2026-12-29T05:38:59.551204+00:00"
+}

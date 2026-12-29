@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "bd3957c20f64526faa9d0ce0f8bcd52423c9524d3140e565b0d4499ace6d96d3",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_strong",
+  "prompt": "Extract only facts in SOURCE, with no outside knowledge and no arithmetic.\nReturn JSON matching this JSON Schema: {\"type\": \"object\", \"required\": [\"revenue_billion_vnd\", \"profit_billion_vnd\", \"roe_percent\", \"dividend_vnd_per_share\", \"source_quotes\"], \"properties\": {\"revenue_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"profit_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"roe_percent\": {\"type\": [\"number\", \"string\"]}, \"dividend_vnd_per_share\": {\"type\": [\"number\", \"string\"]}, \"source_quotes\": {\"type\": \"object\"}}}.\nFields: ['revenue_billion_vnd', 'profit_billion_vnd', 'roe_percent', 'dividend_vnd_per_share']. Revenue/profit are numbers in billion VND; ROE is a percentage;\ndividend is VND/share. Use the string \"NA\" if absent. source_quotes must contain,\nfor every present field, a literal contiguous substring from SOURCE proving it.\nDo not infer ROE from profit and equity. No explanation.\nSOURCE: MINH HỌA / ILLUSTRATIVE: Doanh thu hợp nhất đạt 120 tỷ đồng; lợi nhuận ròng 15 tỷ đồng; ROE 12,5%; cổ tức tiền mặt 500 đồng/cp. / Consolidated revenue was 120 billion VND; net profit was 15 billion VND; ROE was 12.5%; cash dividend was 500 VND/share.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 120.0,
+      "profit_billion_vnd": 15.0,
+      "roe_percent": 12.5,
+      "dividend_vnd_per_share": 500.0
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: Doanh thu hợp nhất đạt 120 tỷ đồng; lợi nhuận ròng 15 tỷ đồng; ROE 12,5%; cổ tức tiền mặt 500 đồng/cp. / Consolidated revenue was 120 billion VND; net profit was 15 billion VND; ROE was 12.5%; cash dividend was 500 VND/share."
+  },
+  "result": {
+    "text": "{\n  \"revenue_billion_vnd\": 120,\n  \"profit_billion_vnd\": 15,\n  \"roe_percent\": 12.5,\n  \"dividend_vnd_per_share\": 500,\n  \"source_quotes\": {\n    \"revenue_billion_vnd\": \"Doanh thu hợp nhất đạt 120 tỷ đồng\",\n    \"profit_billion_vnd\": \"lợi nhuận ròng 15 tỷ đồng\",\n    \"roe_percent\": \"ROE 12,5%\",\n    \"dividend_vnd_per_share\": \"cổ tức tiền mặt 500 đồng/cp\"\n  }\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 337,
+      "output_tokens": 155,
+      "thinking_tokens": null,
+      "total_tokens": 492
+    }
+  },
+  "created_utc": "2026-12-29T05:38:34.468577+00:00"
+}

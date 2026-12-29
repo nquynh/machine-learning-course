@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "5a810018d78f0d42ca6afc37ce5a046b8290c3f26f98b50e8d7405bb1a46292c",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_strong",
+  "prompt": "Extract only facts in SOURCE, with no outside knowledge and no arithmetic.\nReturn JSON matching this JSON Schema: {\"type\": \"object\", \"required\": [\"revenue_billion_vnd\", \"profit_billion_vnd\", \"roe_percent\", \"dividend_vnd_per_share\", \"source_quotes\"], \"properties\": {\"revenue_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"profit_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"roe_percent\": {\"type\": [\"number\", \"string\"]}, \"dividend_vnd_per_share\": {\"type\": [\"number\", \"string\"]}, \"source_quotes\": {\"type\": \"object\"}}}.\nFields: ['revenue_billion_vnd', 'profit_billion_vnd', 'roe_percent', 'dividend_vnd_per_share']. Revenue/profit are numbers in billion VND; ROE is a percentage;\ndividend is VND/share. Use the string \"NA\" if absent. source_quotes must contain,\nfor every present field, a literal contiguous substring from SOURCE proving it.\nDo not infer ROE from profit and equity. No explanation.\nSOURCE: MINH HỌA / ILLUSTRATIVE: ROE đạt 18,2% và cổ tức bằng tiền là 2.000 đồng/cp. Báo cáo không công bố doanh thu hoặc lợi nhuận. / ROE was 18.2%; cash dividend was 2,000 VND/share. Revenue and profit are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": null,
+      "profit_billion_vnd": null,
+      "roe_percent": 18.2,
+      "dividend_vnd_per_share": 2000.0
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: ROE đạt 18,2% và cổ tức bằng tiền là 2.000 đồng/cp. Báo cáo không công bố doanh thu hoặc lợi nhuận. / ROE was 18.2%; cash dividend was 2,000 VND/share. Revenue and profit are not disclosed."
+  },
+  "result": {
+    "text": "{\n  \"revenue_billion_vnd\": \"NA\",\n  \"profit_billion_vnd\": \"NA\",\n  \"roe_percent\": 18.2,\n  \"dividend_vnd_per_share\": 2000,\n  \"source_quotes\": {\n    \"roe_percent\": \"ROE đạt 18,2%\",\n    \"dividend_vnd_per_share\": \"cổ tức bằng tiền là 2.000 đồng/cp\"\n  }\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 321,
+      "output_tokens": 112,
+      "thinking_tokens": null,
+      "total_tokens": 433
+    }
+  },
+  "created_utc": "2026-12-29T05:38:37.628294+00:00"
+}

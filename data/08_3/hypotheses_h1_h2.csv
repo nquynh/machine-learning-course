@@ -1,0 +1,4 @@
+﻿hypothesis,comparison,n,metric,delta,ci95_low,ci95_high,p_value,alpha,verdict,notes
+H1,Embedding recall@5 > TF-IDF recall@5,58,recall@5,-0.11538461538461539,-0.21153846153846154,-0.038461538461538464,1.0,0.05,Not supported,Dense minus lexical; all 58 document-grounded questions.
+H2a,RAG accuracy > no-context LLM accuracy,32,accuracy,0.0,0.0,0.0,1.0,0.05,Not supported,
+H2b,RAG factual errors < no-context LLM errors,32,factual_error,0.0,0.0,0.0,1.0,0.05,Not supported,

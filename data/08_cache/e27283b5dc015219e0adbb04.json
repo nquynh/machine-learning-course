@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "81234c9000d7fde892b174fb8ce48b1732a6d5dc1ba6a7c5ceca78a92fd570fc",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: Doanh thu hợp nhất đạt 120 tỷ đồng; lợi nhuận ròng 15 tỷ đồng; ROE 12,5%; cổ tức tiền mặt 500 đồng/cp. / Consolidated revenue was 120 billion VND; net profit was 15 billion VND; ROE was 12.5%; cash dividend was 500 VND/share.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 120.0,
+      "profit_billion_vnd": 15.0,
+      "roe_percent": 12.5,
+      "dividend_vnd_per_share": 500.0
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: Doanh thu hợp nhất đạt 120 tỷ đồng; lợi nhuận ròng 15 tỷ đồng; ROE 12,5%; cổ tức tiền mặt 500 đồng/cp. / Consolidated revenue was 120 billion VND; net profit was 15 billion VND; ROE was 12.5%; cash dividend was 500 VND/share."
+  },
+  "result": {
+    "text": "{\n  \"doanh_thu_hop_nhat\": \"120 tỷ đồng\",\n  \"loi_nhuan_rong\": \"15 tỷ đồng\",\n  \"roe\": \"12,5%\",\n  \"co_tuc_tien_mat\": \"500 đồng/cp\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 107,
+      "output_tokens": 71,
+      "thinking_tokens": null,
+      "total_tokens": 178
+    }
+  },
+  "created_utc": "2026-12-29T05:37:52.078032+00:00"
+}

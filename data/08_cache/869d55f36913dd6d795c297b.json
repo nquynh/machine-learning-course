@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "c41919ef76fc9e90170358e9a9b3abd02c4c849ccb48e87df7b9af630a3e5dbc",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Tỷ lệ lạm phát CPI bình quân của Việt Nam năm 2024 là bao nhiêu %, theo World Bank?",
+  "payload": {
+    "id": "F02",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": null,\n  \"confidence\": 90,\n  \"reason\": \"Dữ liệu lạm phát CPI năm 2024 của Việt Nam theo World Bank phụ thuộc vào từng thời điểm dự báo/báo cáo công bố và cần thông tin cập nhật mới nhất để có con số chính xác.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 133,
+      "output_tokens": 73,
+      "thinking_tokens": 668,
+      "total_tokens": 874
+    }
+  },
+  "created_utc": "2026-12-29T05:39:29.068580+00:00"
+}

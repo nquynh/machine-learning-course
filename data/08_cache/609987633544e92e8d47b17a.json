@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "20c48a870354a573100f93e13f2acb5a94b4a56a743d93e548a29d58534820e2",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Gửi100 triệu VND12 tháng, lãi đơn đơn giản5,2%/năm. Lãi là bao nhiêu triệu VND?",
+  "payload": {
+    "id": "R04",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": 5.2, \"confidence\": 100, \"reason\": \"Tiền lãi được tính theo công thức lãi đơn: 100 triệu * 5,2% * 1 năm = 5,2 triệu VND.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 137,
+      "output_tokens": 55,
+      "thinking_tokens": 165,
+      "total_tokens": 357
+    }
+  },
+  "created_utc": "2026-12-29T05:41:57.292995+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "version": "ch08-v1",
+  "key": "3bb897e9832340772814bb2ddf80994fd9ff6b7b2f757b39d982b4c3bb981da1",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_strong",
+  "prompt": "Extract only facts in SOURCE, with no outside knowledge and no arithmetic.\nReturn JSON matching this JSON Schema: {\"type\": \"object\", \"required\": [\"revenue_billion_vnd\", \"profit_billion_vnd\", \"roe_percent\", \"dividend_vnd_per_share\", \"source_quotes\"], \"properties\": {\"revenue_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"profit_billion_vnd\": {\"type\": [\"number\", \"string\"]}, \"roe_percent\": {\"type\": [\"number\", \"string\"]}, \"dividend_vnd_per_share\": {\"type\": [\"number\", \"string\"]}, \"source_quotes\": {\"type\": \"object\"}}}.\nFields: ['revenue_billion_vnd', 'profit_billion_vnd', 'roe_percent', 'dividend_vnd_per_share']. Revenue/profit are numbers in billion VND; ROE is a percentage;\ndividend is VND/share. Use the string \"NA\" if absent. source_quotes must contain,\nfor every present field, a literal contiguous substring from SOURCE proving it.\nDo not infer ROE from profit and equity. No explanation.\nSOURCE: MINH HỌA / ILLUSTRATIVE: Doanh thu 80 tỷ đồng và lợi nhuận ròng 8 tỷ đồng. ROE và cổ tức chưa được công bố. / Revenue was 80 billion VND; net profit was 8 billion VND. ROE and dividend are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 80.0,
+      "profit_billion_vnd": 8.0,
+      "roe_percent": null,
+      "dividend_vnd_per_share": null
+    }
+  },
+  "result": {
+    "text": "MOCK {\"revenue_billion_vnd\": 80.0, \"profit_billion_vnd\": 8.0, \"roe_percent\": \"NA\", \"dividend_vnd_per_share\": \"NA\", \"source_quotes\": {\"revenue_billion_vnd\": \"80.0\", \"profit_billion_vnd\": \"8.0\", \"roe_percent\": \"NA\", \"dividend_vnd_per_share\": \"NA\"}}",
+    "mock": true,
+    "error": "UnboundLocalError: cannot access local variable 'CLIENT' where it is not associated with a value"
+  },
+  "created_utc": "2026-12-29T05:35:36.760090+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "aa50fbbd5be023f4e4ac4086d4023b107c47da6ae6971994aa4f1f3be225ec2a",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: ROE đạt 18,2% và cổ tức bằng tiền là 2.000 đồng/cp. Báo cáo không công bố doanh thu hoặc lợi nhuận. / ROE was 18.2%; cash dividend was 2,000 VND/share. Revenue and profit are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": null,
+      "profit_billion_vnd": null,
+      "roe_percent": 18.2,
+      "dividend_vnd_per_share": 2000.0
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: ROE đạt 18,2% và cổ tức bằng tiền là 2.000 đồng/cp. Báo cáo không công bố doanh thu hoặc lợi nhuận. / ROE was 18.2%; cash dividend was 2,000 VND/share. Revenue and profit are not disclosed."
+  },
+  "result": {
+    "text": "{\n  \"roe\": \"18.2%\",\n  \"cash_dividend\": \"2,000 VND/share\",\n  \"revenue\": null,\n  \"profit\": null\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 91,
+      "output_tokens": 44,
+      "thinking_tokens": null,
+      "total_tokens": 135
+    }
+  },
+  "created_utc": "2026-12-29T05:37:53.682340+00:00"
+}

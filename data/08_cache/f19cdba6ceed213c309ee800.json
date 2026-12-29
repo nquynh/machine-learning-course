@@ -1,0 +1,18 @@
+{
+  "version": "ch08-v2",
+  "key": "2c9c18644c987a502d188961de89a8d8a984a6455da35342197c03559c7937a0",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Vay500 triệu VND, lãi danh nghĩa7,9%/năm chia12,180 tháng, lãi cố định, không phí: trả đều mỗi tháng bao nhiêu VND?",
+  "payload": {
+    "id": "R01",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "MOCK {\"answer\": null, \"confidence\": 35, \"reason\": \"Bản mô phỏng không có tri thức bổ sung.\"}",
+    "mock": true,
+    "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  "created_utc": "2026-12-29T05:40:54.663619+00:00"
+}

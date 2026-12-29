@@ -1,0 +1,28 @@
+{
+  "version": "ch08-v2",
+  "key": "f3657de9debe9ecfe0cc68b4ff1d65a39376ef0d208d984f017a0d1f6828b765",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: Báo cáo năm chỉ công bố doanh thu 250 tỷ đồng và cổ tức 1.200 đồng/cp. Không công bố lợi nhuận ròng hoặc ROE. / The report discloses revenue of 250 billion VND and dividend of 1,200 VND/share. Net profit and ROE are not disclosed.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 250.0,
+      "profit_billion_vnd": null,
+      "roe_percent": null,
+      "dividend_vnd_per_share": 1200.0
+    },
+    "source": "MINH HỌA / ILLUSTRATIVE: Báo cáo năm chỉ công bố doanh thu 250 tỷ đồng và cổ tức 1.200 đồng/cp. Không công bố lợi nhuận ròng hoặc ROE. / The report discloses revenue of 250 billion VND and dividend of 1,200 VND/share. Net profit and ROE are not disclosed."
+  },
+  "result": {
+    "text": "{\n  \"doanh_thu\": \"250 tỷ đồng\",\n  \"co_tuc\": \"1.200 đồng/cp\",\n  \"loi_nhuan_ron\": \"Không công bố\",\n  \"roe\": \"Không công bố\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 97,
+      "output_tokens": 62,
+      "thinking_tokens": null,
+      "total_tokens": 159
+    }
+  },
+  "created_utc": "2026-12-29T05:37:52.845472+00:00"
+}

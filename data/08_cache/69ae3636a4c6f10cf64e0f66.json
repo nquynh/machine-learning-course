@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "7cb654644c0fa78e6b2f39b1e20f0da3bef8a03d19b7248f650cbc055490dabf",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: en. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: What was Vietnam’s 2024 annual CPI inflation in percent, according to the World Bank?",
+  "payload": {
+    "id": "F02",
+    "lang": "en",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": null,\n  \"confidence\": 0,\n  \"reason\": \"The 2024 annual CPI inflation for Vietnam according to the World Bank requires real-time or external data not present in internal knowledge.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 129,
+      "output_tokens": 53,
+      "thinking_tokens": null,
+      "total_tokens": 182
+    }
+  },
+  "created_utc": "2026-12-29T05:50:11.573892+00:00"
+}

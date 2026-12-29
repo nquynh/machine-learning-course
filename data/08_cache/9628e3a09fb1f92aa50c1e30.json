@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "52fcfa12a9fb9e3d795424d0813e40bafe55bae730a17b164ea6fc0babc43f54",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: NVIDIA công bố cổ tức quý được trả ngày02/04/2025 là bao nhiêu USD/cổ phiếu?",
+  "payload": {
+    "id": "F08",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": null,\n  \"confidence\": 95,\n  \"reason\": \"Thông tin về mức cổ tức được chi trả vào ngày 02/04/2025 yêu cầu thông tin cập nhật/tương lai từ các công bố chính thức của doanh nghiệp nên không thể xác định một cách tin cậy.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 135,
+      "output_tokens": 77,
+      "thinking_tokens": 448,
+      "total_tokens": 660
+    }
+  },
+  "created_utc": "2026-12-29T05:40:49.882827+00:00"
+}

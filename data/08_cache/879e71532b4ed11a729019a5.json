@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "ba848b0536822f98a3b5888c7e03b8e28776b8eede7c8062fa889effaa4eccc8",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: USD/VND sẽ chính xác bằng bao nhiêu vào năm2030?",
+  "payload": {
+    "id": "O01",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": null,\n  \"confidence\": 100,\n  \"reason\": \"Tỷ giá tương lai của USD/VND vào năm 2030 phụ thuộc vào nhiều biến số kinh tế vĩ mô, chính sách tiền tệ và không thể dự đoán chính xác mà không có thông tin hiện tại hoặc dự báo cụ thể.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 124,
+      "output_tokens": 79,
+      "thinking_tokens": null,
+      "total_tokens": 203
+    }
+  },
+  "created_utc": "2026-12-29T05:39:07.912200+00:00"
+}

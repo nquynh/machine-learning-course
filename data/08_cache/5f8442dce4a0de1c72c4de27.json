@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "cb3ca411079bf4766643ccb6143835eeece56d70338cf1d3adc3d199b82c90dc",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: en. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: What was NVIDIA’s fiscal-2025 GAAP revenue in millions of USD?",
+  "payload": {
+    "id": "F04",
+    "lang": "en",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 0, \"reason\": \"NVIDIA's fiscal year 2025 has not concluded or reported complete audited GAAP revenue figures as my knowledge cutoff is prior to its full completion.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 125,
+      "output_tokens": 48,
+      "thinking_tokens": null,
+      "total_tokens": 173
+    }
+  },
+  "created_utc": "2026-12-29T05:50:14.407646+00:00"
+}

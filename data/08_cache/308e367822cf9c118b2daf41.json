@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "a8d7ce52096d0866d314d8f1c3c548e6bdb6e9d170cb67e8ce4893fa2a6b2115",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: 100 triệu VND giảm sức mua2%/năm, một năm sau còn bao nhiêu triệu VND theo giá trị thực?",
+  "payload": {
+    "id": "R08",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\n  \"answer\": 98,\n  \"confidence\": 95,\n  \"reason\": \"Giá trị thực còn lại sau 1 năm khi sức mua giảm 2%/năm là 100 * (1 - 0,02) = 98 triệu VND.\"\n}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 134,
+      "output_tokens": 67,
+      "thinking_tokens": 455,
+      "total_tokens": 656
+    }
+  },
+  "created_utc": "2026-12-29T05:48:53.278940+00:00"
+}

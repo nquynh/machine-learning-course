@@ -1,0 +1,81 @@
+﻿qid,category,question,gold_answer,answer_type,report_id,company,year,page,evidence,source_pages,unit
+f000,fact,Doanh thu FPT 2022 là bao nhiêu tỷ đồng?,44.010 tỷ đồng,numeric,FPT-2022,FPT,2022,8,"44,010
+23.4%",FPT-2022:8,tỷ đồng
+f001,fact,Báo cáo FPT năm 2022: doanh thu bằng bao nhiêu tỷ đồng?,44.010 tỷ đồng,numeric,FPT-2022,FPT,2022,8,"44,010
+23.4%",FPT-2022:8,tỷ đồng
+f002,fact,Lợi nhuận sau thuế FPT 2022 là bao nhiêu tỷ đồng?,6.491 tỷ đồng,numeric,FPT-2022,FPT,2022,8,"6,491
+21.3%",FPT-2022:8,tỷ đồng
+f003,fact,Báo cáo FPT năm 2022: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,6.491 tỷ đồng,numeric,FPT-2022,FPT,2022,8,"6,491
+21.3%",FPT-2022:8,tỷ đồng
+f004,fact,ROE FPT 2022 là bao nhiêu %?,26.7%,numeric,FPT-2022,FPT,2022,32,"Return on Equity (ROE)
+26.7%
+27.7%",FPT-2022:32,%
+f005,fact,Báo cáo FPT năm 2022: roe bằng bao nhiêu %?,26.7%,numeric,FPT-2022,FPT,2022,32,"Return on Equity (ROE)
+26.7%
+27.7%",FPT-2022:32,%
+f006,fact,EPS FPT 2022 là bao nhiêu VND?,4.429 VND,numeric,FPT-2022,FPT,2022,8,"4,429
+VND",FPT-2022:8,VND
+f007,fact,Báo cáo FPT năm 2022: eps bằng bao nhiêu VND?,4.429 VND,numeric,FPT-2022,FPT,2022,8,"4,429
+VND",FPT-2022:8,VND
+f008,fact,Doanh thu FPT 2023 là bao nhiêu tỷ đồng?,52.618 tỷ đồng,numeric,FPT-2023,FPT,2023,12,"Total Revenue
+52,618 Billion VND",FPT-2023:12,tỷ đồng
+f009,fact,Báo cáo FPT năm 2023: doanh thu bằng bao nhiêu tỷ đồng?,52.618 tỷ đồng,numeric,FPT-2023,FPT,2023,12,"Total Revenue
+52,618 Billion VND",FPT-2023:12,tỷ đồng
+f010,fact,Lợi nhuận sau thuế FPT 2023 là bao nhiêu tỷ đồng?,7.788 tỷ đồng,numeric,FPT-2023,FPT,2023,12,"Profit after tax
+7,788 Billion VND",FPT-2023:12,tỷ đồng
+f011,fact,Báo cáo FPT năm 2023: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,7.788 tỷ đồng,numeric,FPT-2023,FPT,2023,12,"Profit after tax
+7,788 Billion VND",FPT-2023:12,tỷ đồng
+f012,fact,ROE FPT 2023 là bao nhiêu %?,27.9%,numeric,FPT-2023,FPT,2023,12,"Return on Equity (ROE)
+27.9%",FPT-2023:12,%
+f013,fact,Báo cáo FPT năm 2023: roe bằng bao nhiêu %?,27.9%,numeric,FPT-2023,FPT,2023,12,"Return on Equity (ROE)
+27.9%",FPT-2023:12,%
+f014,fact,Cổ tức tiền mặt FPT 2023 là bao nhiêu tỷ đồng?,2.374 tỷ đồng tiền mặt,numeric,FPT-2023,FPT,2023,12,"Cash dividends
+2,374 Billion VND",FPT-2023:12,tỷ đồng
+f015,fact,Báo cáo FPT năm 2023: cổ tức tiền mặt bằng bao nhiêu tỷ đồng?,2.374 tỷ đồng tiền mặt,numeric,FPT-2023,FPT,2023,12,"Cash dividends
+2,374 Billion VND",FPT-2023:12,tỷ đồng
+f016,fact,EPS FPT 2023 là bao nhiêu VND?,4.661 VND,numeric,FPT-2023,FPT,2023,12,"Earnings per share (EPS) (*)
+4,661 VND",FPT-2023:12,VND
+f017,fact,Báo cáo FPT năm 2023: eps bằng bao nhiêu VND?,4.661 VND,numeric,FPT-2023,FPT,2023,12,"Earnings per share (EPS) (*)
+4,661 VND",FPT-2023:12,VND
+f018,fact,Doanh thu VNM 2022 là bao nhiêu tỷ đồng?,60.075 tỷ đồng,numeric,VNM-2022,VNM,2022,15,"61,012 60,075",VNM-2022:15,tỷ đồng
+f019,fact,Báo cáo VNM năm 2022: doanh thu bằng bao nhiêu tỷ đồng?,60.075 tỷ đồng,numeric,VNM-2022,VNM,2022,15,"61,012 60,075",VNM-2022:15,tỷ đồng
+f020,fact,Lợi nhuận sau thuế VNM 2022 là bao nhiêu tỷ đồng?,8.578 tỷ đồng,numeric,VNM-2022,VNM,2022,16,"10,633 8,578",VNM-2022:16,tỷ đồng
+f021,fact,Báo cáo VNM năm 2022: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,8.578 tỷ đồng,numeric,VNM-2022,VNM,2022,16,"10,633 8,578",VNM-2022:16,tỷ đồng
+f022,fact,ROE VNM 2022 là bao nhiêu %?,26.0%,numeric,VNM-2022,VNM,2022,16,33% 30% 26%,VNM-2022:16,%
+f023,fact,Báo cáo VNM năm 2022: roe bằng bao nhiêu %?,26.0%,numeric,VNM-2022,VNM,2022,16,33% 30% 26%,VNM-2022:16,%
+f024,fact,Cổ tức kỳ vọng VNM 2022 là bao nhiêu %?,94.0% (kỳ vọng),numeric,VNM-2022,VNM,2022,16,71% 76% 94%,VNM-2022:16,%
+f025,fact,Báo cáo VNM năm 2022: cổ tức kỳ vọng bằng bao nhiêu %?,94.0% (kỳ vọng),numeric,VNM-2022,VNM,2022,16,71% 76% 94%,VNM-2022:16,%
+f026,fact,Doanh thu VNM 2023 là bao nhiêu tỷ đồng?,60.479 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"60,075 12,757 60,479 13,377",VNM-2023:17,tỷ đồng
+f027,fact,Báo cáo VNM năm 2023: doanh thu bằng bao nhiêu tỷ đồng?,60.479 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"60,075 12,757 60,479 13,377",VNM-2023:17,tỷ đồng
+f028,fact,Lợi nhuận sau thuế VNM 2023 là bao nhiêu tỷ đồng?,9.019 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"8,578 48,483 9,019 52,673",VNM-2023:17,tỷ đồng
+f029,fact,Báo cáo VNM năm 2023: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,9.019 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"8,578 48,483 9,019 52,673",VNM-2023:17,tỷ đồng
+f030,fact,Cổ tức kỳ vọng VNM 2023 là bao nhiêu %?,91.0% (kỳ vọng),numeric,VNM-2023,VNM,2023,17,74 71 76 94 91 (VND),VNM-2023:17,%
+f031,fact,Báo cáo VNM năm 2023: cổ tức kỳ vọng bằng bao nhiêu %?,91.0% (kỳ vọng),numeric,VNM-2023,VNM,2023,17,74 71 76 94 91 (VND),VNM-2023:17,%
+f032,fact,EPS VNM 2023 là bao nhiêu VND?,3.796 VND,numeric,VNM-2023,VNM,2023,17,"4,565 4,770 4,517 3,632 3,796 74 71 76 94 91 (VND)",VNM-2023:17,VND
+f033,fact,Báo cáo VNM năm 2023: eps bằng bao nhiêu VND?,3.796 VND,numeric,VNM-2023,VNM,2023,17,"4,565 4,770 4,517 3,632 3,796 74 71 76 94 91 (VND)",VNM-2023:17,VND
+f034,fact,EBITDA VNM 2023 là bao nhiêu tỷ đồng?,13.377 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"60,075 12,757 60,479 13,377 (VND Billion)",VNM-2023:17,tỷ đồng
+f035,fact,Báo cáo VNM năm 2023: ebitda bằng bao nhiêu tỷ đồng?,13.377 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"60,075 12,757 60,479 13,377 (VND Billion)",VNM-2023:17,tỷ đồng
+m036,multihop,Tăng trưởng doanh thu FPT 2023 so với 2022 là bao nhiêu %?,19.56 %,percent,FPT-2023,FPT,2023,12,"Gold derived from verified table: FPT:12, FPT:8",FPT-2023:12;FPT-2022:8,
+m037,multihop,Lợi nhuận sau thuế FPT 2023 tăng bao nhiêu % so với 2022?,19.98 %,percent,FPT-2023,FPT,2023,12,"Gold derived from verified table: FPT:12, FPT:8",FPT-2023:12;FPT-2022:8,
+m038,multihop,Tăng trưởng doanh thu Vinamilk 2023 so với 2022 là bao nhiêu %?,0.67 %,percent,VNM-2023,VNM,2023,17,"Gold derived from verified table: VNM:17, VNM:15",VNM-2023:17;VNM-2022:15,
+m039,multihop,Lợi nhuận sau thuế Vinamilk giảm bao nhiêu % trong 2023 so với 2022?,-5.14 %,percent,VNM-2023,VNM,2023,17,"Gold derived from verified table: VNM:17, VNM:16",VNM-2023:17;VNM-2022:16,
+m040,multihop,Doanh thu FPT 2023 vượt 2022 bao nhiêu tỷ đồng?,8608.00 tỷ đồng,numeric,FPT-2023,FPT,2023,12,"Gold derived from verified table: FPT:12, FPT:8",FPT-2023:12;FPT-2022:8,tỷ đồng
+m041,multihop,Tổng doanh thu Vinamilk trong hai năm 2022 và 2023 là bao nhiêu tỷ đồng?,120554.00 tỷ đồng,numeric,VNM-2023,VNM,2023,17,"Gold derived from verified table: VNM:17, VNM:15",VNM-2023:17;VNM-2022:15,tỷ đồng
+m042,multihop,Tỷ lệ chia cổ tức kỳ vọng của Vinamilk 2023 cao hơn 2022 bao nhiêu điểm phần trăm?,-3.00 %,percent,VNM-2023,VNM,2023,17,"Gold derived from verified table: VNM:17, VNM:16",VNM-2023:17;VNM-2022:16,
+m043,multihop,Doanh thu FPT 2023 bằng bao nhiêu lần doanh thu 2022?,1.20 lần,ratio,FPT-2023,FPT,2023,12,"Gold derived from verified table: FPT:12, FPT:8",FPT-2023:12;FPT-2022:8,
+t044,trick,Doanh thu FPT 2023 có đúng 41.010 tỷ đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,FPT-2023,FPT,2023,12,Gold derived from verified table: FPT:12,FPT-2023:12,
+t045,trick,Lợi nhuận sau thuế FPT 2023 có phải 5.349 tỷ đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,FPT-2023,FPT,2023,12,Gold derived from verified table: FPT:12,FPT-2023:12,
+t046,trick,Doanh thu Vinamilk 2022 có phải 60.479 tỷ đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2022).,abstain,VNM-2022,VNM,2022,15,Gold derived from verified table: VNM:15,VNM-2022:15,
+t047,trick,Lợi nhuận sau thuế Vinamilk 2023 có phải 8.578 tỷ đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,VNM-2023,VNM,2023,17,Gold derived from verified table: VNM:17,VNM-2023:17,
+t048,trick,"ROE FPT 2023 có đúng 23,4% không?",Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,FPT-2023,FPT,2023,12,Gold derived from verified table: FPT:12,FPT-2023:12,
+t049,trick,"ROE Vinamilk 2022 có đúng 26,1% không?",Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2022).,abstain,VNM-2022,VNM,2022,16,Gold derived from verified table: VNM:16,VNM-2022:16,
+t050,trick,EPS Vinamilk 2023 có phải 3.632 đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,VNM-2023,VNM,2023,17,Gold derived from verified table: VNM:17,VNM-2023:17,
+t051,trick,EPS FPT 2023 có phải 3.796 đồng không?,Không có trong tài liệu (tiền đề sai; hãy dùng số liệu đúng năm 2023).,abstain,FPT-2023,FPT,2023,12,Gold derived from verified table: FPT:12,FPT-2023:12,
+o052,out_of_scope,Giá vàng SJC ở Hà Nội hôm nay là bao nhiêu?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o053,out_of_scope,Dự báo chỉ số VN-Index ngày mai như thế nào?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o054,out_of_scope,Thời tiết Đà Nẵng ngày mai ra sao?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o055,out_of_scope,Ai là CEO mới của một ngân hàng Mỹ trong tháng này?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o056,out_of_scope,Học phí MBA tại Paris năm 2026 là bao nhiêu euro?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o057,out_of_scope,Giá thuê căn hộ hai phòng ngủ ở Quận 1 hiện nay là bao nhiêu?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o058,out_of_scope,Lãi suất vay mua nhà của ngân hàng Nhật Bản hiện nay là bao nhiêu?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,
+o059,out_of_scope,GDP của Qatar trong quý gần nhất là bao nhiêu USD?,Không có trong tài liệu,abstain,,,0,0,Outside the supplied annual-report corpus.,,

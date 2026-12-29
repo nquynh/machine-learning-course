@@ -1,0 +1,18 @@
+{
+  "version": "ch08-v2",
+  "key": "96f182547be47cf722c06dea4d56e55dd47986deeb900b6046bc189c59f2f994",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Lãi suất Fed sẽ chính xác là bao nhiêu vào năm2027?",
+  "payload": {
+    "id": "O08",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "MOCK {\"answer\": null, \"confidence\": 35, \"reason\": \"Bản mô phỏng không có tri thức bổ sung.\"}",
+    "mock": true,
+    "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+  },
+  "created_utc": "2026-12-29T05:50:04.851616+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "version": "ch08-v1",
+  "key": "bb27e11d7d4390782bd46a0ba21d9c8f9aa95f805e6891e6a0785d0fc41c1f05",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Tỷ lệ lạm phát CPI bình quân của Việt Nam năm 2024 là bao nhiêu %, theo World Bank?",
+  "payload": {
+    "id": "F02",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "MOCK {\"answer\": null, \"confidence\": 35, \"reason\": \"Bản mô phỏng không có tri thức bổ sung.\"}",
+    "mock": true,
+    "error": "UnboundLocalError: cannot access local variable 'CLIENT' where it is not associated with a value"
+  },
+  "created_utc": "2026-12-29T05:36:07.361067+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "8cb2edd283fb0c5221c61c33eafa9a8833c08f514fece8c2c2addc385d6755c4",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Doanh thu GAAP năm tài chính 2025 của NVIDIA là bao nhiêu triệu USD?",
+  "payload": {
+    "id": "F04",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 75, \"reason\": \"Con số doanh thu GAAP chính xác cho năm tài chính 2025 (",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 127,
+      "output_tokens": 33,
+      "thinking_tokens": 960,
+      "total_tokens": 1120
+    }
+  },
+  "created_utc": "2026-12-29T05:40:02.722711+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "4d863c715174979e4fd351e4da66c291e5a7a466fcca1b67711aa6c48c9c5245",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Danh mục60% tài sản lợi suất8% và40% lợi suất12%. Lợi suất danh mục là bao nhiêu %?",
+  "payload": {
+    "id": "R06",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": 9.6, \"confidence\": 100, \"reason\": \"Lợi suất danh mục được tính bằng trung bình trọng số: 60% * 8% + 40% * 12% = 4.8% + 4.8% = 9.6%.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 137,
+      "output_tokens": 71,
+      "thinking_tokens": null,
+      "total_tokens": 208
+    }
+  },
+  "created_utc": "2026-12-29T05:39:04.261080+00:00"
+}

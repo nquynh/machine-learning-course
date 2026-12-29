@@ -1,0 +1,3 @@
+﻿system,n,accuracy,citation_accuracy,citation_coverage,factual_error,mode
+"RAG (E5/Vietnamese, 500)",32,0.0,0.0,0.4375,1.0,GEMINI
+TF-IDF RAG,32,0.0625,0.0,0.4375,0.9375,GEMINI

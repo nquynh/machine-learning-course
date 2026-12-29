@@ -1,0 +1,21 @@
+{
+  "version": "ch08-v1",
+  "key": "9dad2952fddf0124267bbec5c81be84ae5e9acd532c51cf03ce9a4a565e08f19",
+  "model": "gemini-2.5-flash",
+  "tag": "extract_weak",
+  "prompt": "Read this synthetic annual report. Give the main figures briefly.\nMINH HỌA / ILLUSTRATIVE: Doanh thu hợp nhất đạt 120 tỷ đồng; lợi nhuận ròng 15 tỷ đồng; ROE 12,5%; cổ tức tiền mặt 500 đồng/cp. / Consolidated revenue was 120 billion VND; net profit was 15 billion VND; ROE was 12.5%; cash dividend was 500 VND/share.",
+  "payload": {
+    "gold": {
+      "revenue_billion_vnd": 120.0,
+      "profit_billion_vnd": 15.0,
+      "roe_percent": 12.5,
+      "dividend_vnd_per_share": 500.0
+    }
+  },
+  "result": {
+    "text": "MOCK {\"revenue_billion_vnd\": 120.0, \"profit_billion_vnd\": 15.0, \"roe_percent\": 12.5, \"dividend_vnd_per_share\": 500.0}",
+    "mock": true,
+    "error": "UnboundLocalError: cannot access local variable 'CLIENT' where it is not associated with a value"
+  },
+  "created_utc": "2026-12-29T05:35:36.752776+00:00"
+}

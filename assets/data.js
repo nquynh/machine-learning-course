@@ -13,7 +13,9 @@ export const UNITS = [
   { id: 6, title: { vi: 'Machine Learning nhân quả', en: 'Causal Machine Learning' },
     sub: { vi: 'Tương quan không phải nhân quả: thử nghiệm, khớp, Double ML, Causal Forest, uplift', en: 'Correlation is not causation: trials, matching, Double ML, Causal Forest, uplift' } },
   { id: 7, title: { vi: 'Deep Learning trong tài chính và định lượng', en: 'Deep Learning for Finance and Quantitative Analysis' },
-    sub: { vi: 'Mạng nơ-ron, LSTM/GRU cho tỷ giá và VN-Index, CNN cho nến, NLP cảm xúc và quản trị mô hình', en: 'Neural nets, LSTM/GRU for FX and VN-Index, CNN for candlesticks, sentiment NLP and model governance' } }
+    sub: { vi: 'Mạng nơ-ron, LSTM/GRU cho tỷ giá và VN-Index, CNN cho nến, NLP cảm xúc và quản trị mô hình', en: 'Neural nets, LSTM/GRU for FX and VN-Index, CNN for candlesticks, sentiment NLP and model governance' } },
+  { id: 8, title: { vi: 'LLM và AI tạo sinh trong tài chính', en: 'LLMs and Generative AI in Finance' },
+    sub: { vi: 'Prompting, RAG trên báo cáo HOSE, agent, ảo giác và quản trị AI', en: 'Prompting, RAG over HOSE reports, agents, hallucination and AI governance' } }
 ];
 
 const T = (vi, en) => ({ vi, en });
@@ -920,6 +922,134 @@ export const LESSONS = [
       { q: T('Khách hàng có quyền theo Luật 91/2025:', 'Under Law 91/2025, customers have the right to:'),
         o: [T('Yêu cầu giải thích quyết định tự động', 'Ask for explanations of automated decisions'), T('Tự sửa dữ liệu ngân hàng', 'Edit bank data'), T('Không có quyền gì', 'Nothing')], a: 0 }
     ]
+  },
+  // ───────────── UNIT 8 ─────────────
+  {
+    id: '8.1', unit: 8, minutes: 9,
+    title: T('LLM hoạt động thế nào? Token, attention và temperature', 'How do LLMs work? Tokens, attention and temperature'),
+    goal: T('Hiểu mô hình ngôn ngữ lớn (LLM) là "máy đoán từ tiếp theo", để biết nó làm được gì và sai ở đâu.', 'Understand that a large language model (LLM) is a "next-token predictor" — and where it can go wrong.'),
+    key: T('LLM (GPT, Gemini...) là mạng transformer rất lớn (Vaswani và cộng sự, 2017) được huấn luyện để ĐOÁN TỪ TIẾP THEO trên hàng nghìn tỷ từ. Attention cho phép mỗi từ "nhìn lại" các từ trước đó để hiểu ngữ cảnh. Temperature điều khiển độ ngẫu nhiên khi chọn từ. Nó KHÔNG "tra cứu số liệu"; nó viết ra câu trông giống sự thật — nên số liệu tài chính phải được kiểm chứng.', 'An LLM (GPT, Gemini...) is a huge transformer network (Vaswani et al., 2017) trained to PREDICT THE NEXT TOKEN over trillions of words. Attention lets each word "look back" at previous words to capture context. Temperature controls randomness when picking the token. It does NOT "look up numbers"; it writes sentences that look true — so financial figures must be verified.'),
+    steps: [
+      T('Ví dụ: một ngân hàng số ở TP.HCM muốn dùng LLM viết tin nhắn nhắc khách nộp thẻ tín dụng đúng hạn. "Hãy viết lời nhắc lịch sự bằng tiếng Việt cho khách hạn 15/03, số tiền 8.450.000đ". LLM tạo ra câu từng chữ, mỗi lần chỉ một "token".', 'Example: a digital bank in Ho Chi Minh City wants an LLM to write a credit-card due-date reminder. "Write a polite Vietnamese reminder for a customer due on 15/03, amount VND 8,450,000". The LLM produces the text token by token, one "token" at a time.'),
+      T('Token hóa: văn bản được cắt thành các mảnh ("Kính", " chào", " anh", " Nguyễn", " hạn", " 8.450", ".000"). Một từ tiếng Việt có dấu có thể bị tách thành nhiều token — tiếng Việt "tốn" token hơn tiếng Anh khoảng 1,5–2 lần, ảnh hưởng chi phí API.', 'Tokenisation: text is cut into pieces ("Dear", " Mr", " Nguyen", " due", " 8.45", "0,000"). A Vietnamese word with diacritics can be split into several tokens — Vietnamese uses about 1.5–2× more tokens than English, which affects API cost.'),
+      T('Mô phỏng: gõ một câu tài chính, xem mô hình trigram nhỏ (huấn luyện ngay trong trình duyệt trên văn bản tin tức chứng khoán) tính xác suất từ tiếp theo, với thanh temperature. Temperature 0 → luôn chọn từ chắc chắn nhất; 1,5 → "sáng tạo" nhưng dễ vô nghĩa. Kéo lên tới 2 → từ vô nghĩa xuất hiện nhiều hơn.', 'Simulation: type a financial sentence and see a tiny trigram model (trained right in the browser on stock-news text) score the next word, with a temperature slider. Temperature 0 → always the most certain word; 1.5 → "creative" but often meaningless. Push it to 2 → nonsense tokens multiply.'),
+      T('Hai rủi ro tài chính cốt lõi: (1) Ảo giác — LLM có thể "bịa" EPS của FPT là 5.200đ khi thực tế khác, với giọng rất tự tin. (2) Số liệu cũ — kiến thức dừng ở ngày cắt dữ liệu. Giải pháp: RAG (bài 8.3) đưa tài liệu thật vào, và yêu cầu đầu ra có trích dẫn. "Temperature 0 + trích dẫn + kiểm tra số liệu bằng mã" là ba lớp bảo vệ cơ bản.', 'Two core financial risks: (1) Hallucination — the LLM may "invent" FPT EPS at VND 5,200 when it is different, with a very confident tone. (2) Stale data — knowledge stops at the training cut-off. Fixes: RAG (Lesson 8.3) feeds real documents in, and requires cited output. "Temperature 0 + citations + verify numbers in code" are the three basic safeguards.'),
+      T('Thực hành (notebook Colab "ch08_llm_finance.ipynb"): gọi API Gemini (gemini-2.5-flash, gemini-3.5-flash) và tùy chọn OpenAI (gpt-4o-mini) với cùng prompt, temperature 0; so sánh độ dài, chi phí token tiếng Việt và độ chính xác khi hỏi số liệu. Nếu chưa có API key, notebook dùng hàm giả lập để học luồng code.', 'Hands-on (Colab notebook "ch08_llm_finance.ipynb"): call the OpenAI API (gemini-2.5-flash) and Gemini (gemini-3.5-flash) with the same prompt, temperature 0; compare length, Vietnamese token cost and accuracy on numeric questions. Without an API key the notebook uses a mock function to teach the code flow.')
+    ],
+    quiz: [
+      { q: T('LLM được huấn luyện để làm gì?', 'What are LLMs trained to do?'),
+        o: [T('Đoán token tiếp theo', 'Predict the next token'), T('Tra cứu cơ sở dữ liệu', 'Query databases'), T('Tính lãi kép', 'Compute compound interest')], a: 0 },
+      { q: T('Temperature = 0 nghĩa là:', 'Temperature = 0 means:'),
+        o: [T('Luôn chọn từ có xác suất cao nhất', 'Always pick the most likely token'), T('Tắt mô hình', 'Switch the model off'), T('Không thể ảo giác', 'Hallucination impossible')], a: 0 },
+      { q: T('Ảo giác tài chính là:', 'A financial hallucination is:'),
+        o: [T('Bịa số liệu trông thật', 'Inventing numbers that look real'), T('Trả lời chậm', 'Answering slowly'), T('Lỗi chính tả', 'A typo')], a: 0 }
+    ]
+  },
+  {
+    id: '8.2', unit: 8, minutes: 9,
+    title: T('Prompting cho tác vụ tài chính: trích số liệu và đầu ra có cấu trúc', 'Prompting for finance: extracting figures and structured output'),
+    goal: T('Viết prompt đủ vai trò, ràng buộc, ví dụ và định dạng để LLM trả về dữ liệu dùng được.', 'Write prompts with role, constraints, examples and format so the LLM returns usable data.'),
+    key: T('Năm thành phần của một prompt tài chính tốt: Vai trò (bạn là chuyên viên phân tích), Ngữ cảnh (đoạn báo cáo), Nhiệm vụ (trích số liệu), Ràng buộc (chỉ dùng số có trong văn bản; không biết thì ghi "NA") và Định dạng (JSON theo schema). Ràng buộc "không bịa" quan trọng nhất: cho phép trả lời "không có trong tài liệu" giảm ảo giác mạnh (theo Min và cộng sự, 2023 — AbstentionBench).', 'Five parts of a good finance prompt: Role (you are an analyst), Context (the report excerpt), Task (extract figures), Constraints (use only figures in the text; write "NA" if unknown) and Format (JSON to a schema). The "do not invent" constraint matters most: allowing "not in the document" strongly reduces hallucination (Min et al., 2023 — AbstentionBench).'),
+    steps: [
+      T('Ví dụ: nhà đầu tư cá nhân muốn đọc nhanh báo cáo thường niên VNM, FPT, VCB. Ta cần trích: doanh thu, lợi nhuận sau thuế, ROE, tỷ lệ cổ tức — từ một đoạn văn dài 800 chữ. Làm tay 200 báo cáo sẽ mất hàng tuần.', 'Example: retail investors want to skim VNM, FPT and VCB annual reports. We need revenue, net profit, ROE, dividend payout — from an 800-word section. Doing 200 reports by hand takes weeks.'),
+      T('Prompt yếu: "Tóm tắt báo cáo này". Kết quả: văn xuôi, lẫn số năm trước với năm nay, không dùng được cho phân tích. Prompt mạnh (xem mẫu JSON trong notebook): {"revenue_vnd_bn": số, "net_profit_vnd_bn": số, "roe_pct": số, "source_quote": "câu gốc chứa số", "confidence": "high/medium/low"}. Yêu cầu "source_quote" cho phép ta kiểm tra tự động.', 'Weak prompt: "Summarise this report". Result: prose, mixing last year with this year, unusable for analysis. Strong prompt (see the JSON template in the notebook): {"revenue_vnd_bn": number, "net_profit_vnd_bn": number, "roe_pct": number, "source_quote": "original sentence with the number", "confidence": "high/medium/low"}. Requiring "source_quote" lets us verify automatically.'),
+      T('Mô phỏng: chọn bật/tắt từng thành phần prompt (vai trò, ví dụ few-shot, ràng buộc "chỉ dùng số trong văn bản", yêu cầu trích nguồn) rồi "chạy" trên 20 đoạn báo cáo mẫu. Xem độ chính xác trích đúng và tỷ lệ ảo giác thay đổi theo từng thành phần — ràng buộc + trích nguồn là hai yếu tố mạnh nhất.', 'Simulation: toggle each prompt component (role, few-shot examples, "only numbers in the text" constraint, citation request) and "run" on 20 sample report excerpts. Watch extraction accuracy and hallucination rate change with each component — constraint + citation are the two strongest.'),
+      T('Few-shot tiếng Việt: cho 2 ví dụ đầu vào/đầu ra đúng giúp mô hình bám định dạng. Ví dụ tốt nhất nên lấy từ chính loại báo cáo (báo cáo thường niên niêm yết HOSE). Kiểm tra tự động: so "source_quote" với văn bản gốc bằng khớp chuỗi; nếu không khớp → đánh dấu ảo giác. Notebook có hàm verify_quote() làm việc này.', 'Vietnamese few-shot: 2 correct input/output examples help the model stick to the format. Best examples come from the same report type (HOSE-listed annual reports). Automatic check: match "source_quote" against the source text by string search; no match → flag as hallucination. The notebook has a verify_quote() function for this.'),
+      T('Chọn mô hình: gemini-2.5-flash / gemini-3.5-flash rẻ và đủ tốt cho trích xuất; gpt-4o / gemini-2.5-pro đắt hơn khoảng 10–20 lần, dùng khi cần suy luận sâu (so sánh nhiều năm, phát hiện mâu thuẫn). Luôn ghi log prompt + phiên bản mô hình để tái lập.', 'Model choice: gemini-2.5-flash / gemini-3.5-flash are cheap and good enough for extraction; gpt-4o / gemini-2.5-pro cost about 10–20× more, use them for deeper reasoning (multi-year comparison, contradiction detection). Always log prompt + model version for reproducibility.')
+    ],
+    quiz: [
+      { q: T('Thành phần nào giảm ảo giác mạnh nhất?', 'Which component most reduces hallucination?'),
+        o: [T('Ràng buộc "chỉ dùng số trong văn bản" + trích nguồn', '"Only use figures in the text" + citation'), T('Tăng temperature', 'Higher temperature'), T('Prompt thật ngắn', 'A very short prompt')], a: 0 },
+      { q: T('Đầu ra JSON có "source_quote" giúp:', 'JSON output with "source_quote" lets us:'),
+        o: [T('Kiểm tra tự động bằng mã', 'Verify automatically in code'), T('In đẹp hơn', 'Print prettier'), T('Giảm token', 'Save tokens')], a: 0 },
+      { q: T('Nên dùng mô hình đắt hơn khi:', 'Use a more expensive model when:'),
+        o: [T('Cần suy luận sâu, đối chiếu nhiều năm', 'Deep reasoning across years is needed'), T('Luôn luôn', 'Always'), T('Chỉ để in văn bản', 'Only to print text')], a: 0 }
+    ]
+  },
+  {
+    id: '8.3', unit: 8, minutes: 14,
+    title: T('RAG: trợ lý hỏi đáp dựa trên báo cáo thường niên HOSE', 'RAG: a Q&A assistant grounded in HOSE annual reports'),
+    goal: T('Xây và ĐÁNH GIÁ hệ thống RAG thật: tìm tài liệu, chèn ngữ cảnh, trả lời có trích dẫn — và đo xem nó đúng bao nhiêu phần trăm.', 'Build and EVALUATE a real RAG system: retrieve, ground, answer with citations — and measure how often it is right.'),
+    key: T('RAG (Retrieval-Augmented Generation, Lewis và cộng sự, 2020) = TÌM (retrieval) + ĐỌC (LLM). Chia báo cáo thành các đoạn (chunk) → mã hóa thành vector (embedding) → khi có câu hỏi, tìm k đoạn gần nhất → đưa các đoạn đó vào prompt: "Chỉ trả lời từ ngữ cảnh, ghi nguồn". RAG giảm ảo giác và giải quyết vấn đề "số liệu mới". Nhưng RAG không tự đúng: tìm sai đoạn → trả lời sai. Vì vậy phải đánh giá cả khâu tìm (retrieval recall) và khâu trả lời (answer accuracy).', 'RAG (Retrieval-Augmented Generation, Lewis et al., 2020) = RETRIEVE + READ. Split reports into chunks → encode into vectors (embeddings) → for a question, find the k nearest chunks → put them in the prompt: "Answer only from the context, cite the source". RAG reduces hallucination and solves "fresh data". But RAG is not automatically right: wrong chunk → wrong answer. So evaluate both retrieval (recall@k) and answering (answer accuracy).'),
+    steps: [
+      T('Kho tài liệu: báo cáo thường niên công khai của các doanh nghiệp niêm yết HOSE (VNM, FPT, VCB, HPG, MWG, VJC...) tải từ trang quan hệ nhà đầu tư hoặc HOSE, chỉ dùng cho mục đích học tập. Thêm thông tin sản phẩm công khai của ngân hàng (lãi suất tiết kiệm). PDF → trích văn bản (PyMuPDF / pdfplumber), giữ số trang để làm nguồn trích dẫn.', 'Document corpus: public annual reports of HOSE-listed companies (VNM, FPT, VCB, HPG, MWG, VJC...) from investor-relations pages or HOSE, for educational use only. Add public bank product info (deposit rates). PDF → text (PyMuPDF / pdfplumber), keeping page numbers for citations.'),
+      T('Bước 1 — chia đoạn (chunking). Kích thước 300–800 token, chồng lấn 10–15%. Chunk nhỏ → chính xác nhưng thiếu bối cảnh; chunk lớn → chứa nhiều "nhiễu". Bảng số liệu (báo cáo kết quả kinh doanh) nên tách riêng, chuyển sang văn bản dạng "chỉ tiêu | năm nay | năm trước".', 'Step 1 — chunking. 300–800 tokens, 10–15% overlap. Small chunks → precise but context-poor; large chunks → noisy. Financial-statement tables should be separate, converted to text like "item | this year | last year".'),
+      T('Bước 2 — embedding. Mô hình tiếng Việt tốt: AITeamVN/Vietnamese_Embedding, dangvantuan/vietnamese-embedding (SBERT) hoặc API OpenAI text-embedding-3-small. Lưu vector vào FAISS/Chroma. Hoặc baseline TF-IDF (Chương 8.5) — đôi khi đủ tốt và nhanh.', 'Step 2 — embeddings. Good Vietnamese models: AITeamVN/Vietnamese_Embedding, dangvantuan/vietnamese-embedding (SBERT) or the OpenAI text-embedding-3-small API. Store vectors in FAISS/Chroma. Or a TF-IDF baseline (8.5) — sometimes good and fast enough.'),
+      T('Mô phỏng: 40 đoạn văn bản mô phỏng từ 4 báo cáo (doanh thu, lợi nhuận, ROE, cổ tức). Đặt câu hỏi hoặc chọn câu hỏi mẫu; kéo top-k (1–8) và chọn "nhỏ / vừa / lớn" cho chunk; xem các đoạn được tìm (điểm giống) và đoạn chứa đáp án có nằm trong đó không. Recall@k và độ chính xác trả lời tăng theo k nhưng có giới hạn — đó là thông điệp.', 'Simulation: 40 simulated chunks from 4 reports (revenue, profit, ROE, dividend). Ask a question or pick a sample; drag top-k (1–8) and pick small/medium/large chunks; see the retrieved chunks (similarity scores) and whether the answer chunk is among them. Recall@k and answer accuracy rise with k but plateau — that is the message.'),
+      T('Bước 3 — sinh câu trả lời có trích dẫn. Prompt: "Chỉ dùng NGỮ CẢNH bên dưới. Nếu không có, trả lời \'Không có trong tài liệu\'. Ghi nguồn dạng [VNM-2024, tr.45]." Đánh giá tự động: trả lời có chứa số đúng (khớp với bảng vàng) không; trích dẫn có đúng đoạn chứa số không; tỷ lệ "từ chối trả lời" khi câu hỏi ngoài phạm vi (ví dụ: "Giá vàng hôm nay?").', 'Step 3 — cited answers. Prompt: "Use only the CONTEXT below. If missing, answer \'Not in documents\'. Cite as [VNM-2024, p.45]." Automatic evaluation: does the answer contain the correct number (match the gold table); is the citation the chunk with the number; the abstention rate on out-of-scope questions (e.g., "Gold price today?").'),
+      T('Bước 4 — thử thách thực tế. (a) Câu hỏi cần gộp 2 đoạn ("Doanh thu FPT 2023 tăng bao nhiêu % so với 2022?"). (b) Câu hỏi gài bẫy có số gần giống ("ROE VCB 2022" khi kho có 2023 và 2024). (c) Câu hỏi ngoài phạm vi. RAG tốt phải đúng ở (a)(b) và từ chối ở (c). Số đoán mò trông đẹp ở (b) là loại lỗi nguy hiểm nhất với nhà đầu tư.', 'Step 4 — real challenges. (a) Questions needing two chunks ("How much did FPT revenue grow in 2023 vs 2022?"). (b) Trick questions with near-identical numbers ("VCB ROE 2022" when only 2023–2024 exist). (c) Out-of-scope questions. Good RAG is right on (a)(b) and refuses on (c). A confident wrong number on (b) is the most dangerous error for investors.'),
+      T('Bước 5 — giả thuyết và kiểm định (repo private "ml-course-rag-finance"): H1 embedding đa ngữ > TF-IDF về recall@5; H2 RAG > LLM không ngữ cảnh về độ chính xác và giảm ảo giác; H3 chunk vừa (500) > nhỏ (200) hoặc lớn (1200) về độ chính xác; H4 prompt "chỉ trả lời từ ngữ cảnh" tăng tỷ lệ từ chối đúng câu hỏi ngoài phạm vi; H5 top-k = 5 đủ; k = 15 không cải thiện (nhiễu); H6 reranker (cross-encoder) cải thiện recall@1. Kết quả dạng bảng + biểu đồ cho từng giả thuyết, báo cáo đúng cả khi giả thuyết KHÔNG được ủng hộ.', 'Step 5 — hypotheses and tests (private repo "ml-course-rag-finance"): H1 multilingual embeddings > TF-IDF on recall@5; H2 RAG > LLM without context on accuracy and hallucination; H3 medium chunks (500) > small (200) or large (1200) on accuracy; H4 the "answer only from context" prompt increases correct abstention on out-of-scope questions; H5 top-k = 5 is enough; k = 15 does not help (noise); H6 a reranker (cross-encoder) improves recall@1. Tables + charts per hypothesis, reported honestly even when a hypothesis is NOT supported.')
+    ],
+    quiz: [
+      { q: T('RAG giải quyết vấn đề gì chính?', 'What problem does RAG mainly solve?'),
+        o: [T('Ảo giác và số liệu cũ', 'Hallucination and stale data'), T('Tốc độ mạng', 'Network speed'), T('Mã hóa dữ liệu', 'Data encryption')], a: 0 },
+      { q: T('Tìm sai đoạn thì:', 'If retrieval picks the wrong chunk:'),
+        o: [T('Câu trả lời có thể sai dù LLM giỏi', 'The answer can be wrong even with a great LLM'), T('LLM tự sửa', 'The LLM fixes it'), T('Không ảnh hưởng', 'No effect')], a: 0 },
+      { q: T('Chunk quá nhỏ gây ra:', 'Chunks that are too small cause:'),
+        o: [T('Thiếu bối cảnh', 'Missing context'), T('Tốn nhiều token hơn', 'More tokens'), T('Tăng recall', 'Higher recall')], a: 0 }
+    ]
+  },
+  {
+    id: '8.4', unit: 8, minutes: 9,
+    title: T('LLM agent: khi mô hình tự dùng công cụ', 'LLM agents: when the model uses tools on its own'),
+    goal: T('Hiểu vòng lặp agent (suy nghĩ → gọi công cụ → quan sát → lặp) qua một trợ lý tính khoản vay ngân hàng.', 'Understand the agent loop (think → call tool → observe → repeat) via a bank loan assistant.'),
+    key: T('Agent = LLM + công cụ + vòng lặp. Thay vì "đoán" phép tính, mô hình gọi hàm (tra lãi suất từ API, máy tính lãi kép, tra lịch sử giá) rồi dùng kết quả để trả lời. Function calling (OpenAI) / tool use (Gemini) đưa cho mô hình "danh sách công cụ". Rủi ro: mô hình gọi sai công cụ, lặp vô hạn, hoặc thực hiện hành động nguy hiểm (chuyển tiền) → cần giới hạn, xác nhận của người, nhật ký.', 'An agent = LLM + tools + a loop. Instead of "guessing" arithmetic, the model calls functions (fetch rates from an API, a compound-interest calculator, price history) and uses the results. Function calling (OpenAI) / tool use (Gemini) gives the model a "tool list". Risks: wrong tool, infinite loops, or dangerous actions (transfer money) → need limits, human approval, logging.'),
+    steps: [
+      T('Kịch bản: khách hàng nhắn app ngân hàng "Tôi vay 500 triệu trong 15 năm, lãi suất bao nhiêu, mỗi tháng trả bao nhiêu?". LLM không nên "đoán" lãi suất 8,5% — lãi suất thay đổi hằng tháng. Agent cần gọi công cụ get_rate("home_loan") → 7,9%/năm; gọi calculator_pmt(500e6, 0.079, 180) → khoảng 4,76 triệu/tháng.', 'Scenario: a customer messages the bank app "I want to borrow 500 million over 15 years; what is the rate and monthly payment?". The LLM should not "guess" 8.5% — rates change monthly. The agent calls get_rate("home_loan") → 7.9%/yr; calculator_pmt(500e6, 0.079, 180) → about 4.76 million/month.'),
+      T('Mô phỏng: xem từng bước của agent (Suy nghĩ → Gọi công cụ → Quan sát → Trả lời). Bật "không có công cụ": mô hình bịa lãi suất và phép tính. Đổi "lãi suất thị trường" trên slider: câu trả lời đúng thay đổi theo. Bật "tự chuyển tiền": mô phỏng hành động nguy hiểm nếu thiếu bước xác nhận.', 'Simulation: watch each agent step (Think → Call tool → Observe → Answer). Switch off "no tools": the model invents the rate and the arithmetic. Change "market rate" on the slider: the correct answer changes accordingly. Switch on "auto-transfer": simulate the dangerous action without a confirmation step.'),
+      T('Thiết kế an toàn (theo khuyến nghị FinTech VN): (1) Công cụ chỉ đọc (get_rate) tự do; công cụ ghi (transfer) phải có xác nhận 2 lớp (OTP) và giới hạn số tiền. (2) Giới hạn số vòng lặp (max 5). (3) Ghi nhật ký mọi lần gọi công cụ. (4) Kiểm tra tham số (số tiền dương, kỳ hạn ≤ 360 tháng).', 'Safe design (following VN fintech guidance): (1) Read-only tools (get_rate) are free; write tools (transfer) need two-layer confirmation (OTP) and amount limits. (2) Cap the loop (max 5). (3) Log every tool call. (4) Validate parameters (positive amount, term ≤ 360 months).'),
+      T('Thực hành trong notebook: định nghĩa 3 hàm Python + schema JSON, gửi cho OpenAI/Gemini dưới dạng tools; viết vòng lặp while tối đa 5 vòng. Đối chiếu với bảng PMT tính bằng numpy để đảm bảo agent dùng công cụ, không tự đoán.', 'Notebook practice: define 3 Python functions + JSON schemas, pass them to OpenAI/Gemini as tools; write a while loop capped at 5 rounds. Cross-check against a PMT table computed with numpy to ensure the agent uses tools rather than guessing.')
+    ],
+    quiz: [
+      { q: T('Agent khác LLM thường ở:', 'An agent differs from a plain LLM by:'),
+        o: [T('Dùng công cụ trong vòng lặp', 'Using tools in a loop'), T('Nhiều token hơn', 'More tokens'), T('Không cần dữ liệu', 'No data needed')], a: 0 },
+      { q: T('Công cụ "chuyển tiền" nên:', 'A "transfer" tool should:'),
+        o: [T('Có xác nhận của người dùng', 'Require user confirmation'), T('Chạy tự do', 'Run freely'), T('Bị tắt hoàn toàn', 'Be always disabled')], a: 0 },
+      { q: T('Giới hạn vòng lặp để:', 'Cap the loop to:'),
+        o: [T('Tránh lặp vô hạn', 'Avoid infinite loops'), T('Tăng sáng tạo', 'Increase creativity'), T('Giảm token', 'Save tokens')], a: 0 }
+    ]
+  },
+  {
+    id: '8.5', unit: 8, minutes: 9,
+    title: T('Ảo giác, thiên lệch và cách đánh giá LLM', 'Hallucination, bias and how to evaluate LLMs'),
+    goal: T('Xây bộ kiểm tra cho LLM tài chính và biết đọc độ tin cậy của nó.', 'Build a test set for finance LLMs and learn to read their confidence.'),
+    key: T('Đánh giá LLM trong tài chính cần 3 loại câu hỏi: (1) Dữ kiện — số liệu có đáp án chắc chắn; (2) Suy luận — tính toán, so sánh; (3) Ngoài phạm vi — phải biết từ chối. Chỉ số: độ chính xác, tỷ lệ ảo giác, tỷ lệ từ chối đúng, và HIỆU CHỈNH — khi mô hình nói "tôi tin 90%" thì có đúng 90% lần không? (ECE). Mô hình tự tin mà sai là nguy hiểm nhất. Thiên lệch: tiếng Anh tốt hơn tiếng Việt, thiên lệch công ty lớn được báo chí đưa tin nhiều, và "nhà đầu tư thông minh" (FPT, VNM được huấn luyện nhiều hơn công ty nhỏ).', 'Evaluating finance LLMs needs 3 question types: (1) Facts — figures with a certain answer; (2) Reasoning — calculation, comparison; (3) Out-of-scope — must refuse. Metrics: accuracy, hallucination rate, correct-abstention rate and CALIBRATION — when the model says "I am 90% sure", is it right 90% of the time? (ECE). Confidently wrong is the most dangerous. Bias: English works better than Vietnamese, large well-covered companies are favoured over small caps.'),
+    steps: [
+      T('Bộ 60 câu hỏi tài chính Việt Nam (bảng vàng lấy từ báo cáo HOSE công khai): 20 dữ kiện ("EPS FPT 2023"), 20 suy luận ("biên lợi nhuận HPG 2023 so với 2022"), 20 ngoài phạm vi ("Tỷ giá USD/VND năm 2030 sẽ là bao nhiêu?").', 'A 60-question Vietnamese finance set (gold answers from public HOSE reports): 20 facts ("FPT EPS 2023"), 20 reasoning ("HPG margin 2023 vs 2022"), 20 out-of-scope ("What will USD/VND be in 2030?").'),
+      T('Chạy gemini-2.5-flash, gemini-3.5-flash, gemini-pro-latest (và gpt-4o-mini của OpenAI nếu có key), temperature 0, yêu cầu trả lời kèm độ tin cậy 0–100%. Chấm điểm tự động: khớp số (dung sai 1%), số câu ngoài phạm vi mà mô hình "bịa" câu trả lời.', 'Run gemini-2.5-flash, gemini-3.5-flash and gemini-pro-latest (plus gpt-4o-mini if an OpenAI key is available) at temperature 0, asking for a 0–100% confidence. Auto-score: numeric match (1% tolerance), count of out-of-scope questions answered with an invention.'),
+      T('Mô phỏng: 12 câu, mỗi câu một "câu trả lời LLM" với độ tin cậy. Bạn đoán đúng/sai → xem bảng ECE theo từng nhóm độ tin cậy (cao/tb/thấp). Thấy rõ: nhóm "tin 90%" thường chỉ đúng khoảng 60–70% — mô hình tài chính thường quá tự tin.', 'Simulation: 12 questions, each with an "LLM answer" and a confidence. You judge right/wrong → see the ECE table per confidence band (high/medium/low). You will see: the "90% sure" band is often only 60–70% right — finance models tend to be overconfident.'),
+      T('Kết quả mẫu (notebook, phụ thuộc phiên bản mô hình): dữ kiện độ chính xác cao hơn suy luận; câu hỏi ngoài phạm vi — mô hình lớn từ chối đúng nhiều hơn mô hình nhỏ nhưng vẫn bịa ở một phần; mô hình nhỏ hay sai số thập phân/đơn vị (tỷ vs triệu). Kết luận: dùng LLM như trợ lý, người chịu trách nhiệm là nhà phân tích.', 'Sample results (notebook, version-dependent): fact accuracy higher than reasoning; out-of-scope — larger models abstain more correctly but still invent some; small models often err on decimals/units (billion vs million). Conclusion: use LLMs as assistants; the analyst is accountable.'),
+      T('Thiên lệch tiếng Việt: cùng câu hỏi tiếng Việt và tiếng Anh — mô hình thường chính xác hơn ở tiếng Anh (dữ liệu huấn luyện ít tiếng Việt). Kiểm tra: câu hỏi về doanh nghiệp nhỏ (ngoài VN30) thường ảo giác nhiều hơn FPT/VNM. Đề xuất: luôn đánh giá theo tiếng Việt, tập trung RAG cho cổ phiếu ngoài VN30.', 'Vietnamese bias: the same question in Vietnamese vs English — models are often more accurate in English (less Vietnamese training data). Small-cap companies (outside VN30) are hallucinated more than FPT/VNM. Recommendation: always evaluate in Vietnamese and focus RAG on non-VN30 stocks.')
+    ],
+    quiz: [
+      { q: T('Hiệu chỉnh (calibration) đo:', 'Calibration measures:'),
+        o: [T('Độ tin cậy có khớp với độ chính xác không', 'Whether confidence matches accuracy'), T('Tốc độ phản hồi', 'Response speed'), T('Số token', 'Token count')], a: 0 },
+      { q: T('Câu hỏi ngoài phạm vi nên được:', 'Out-of-scope questions should be:'),
+        o: [T('Từ chối trả lời', 'Refused'), T('Đoán tự tin', 'Confidently guessed'), T('Bỏ qua', 'Ignored')], a: 0 },
+      { q: T('Mô hình thường chính xác hơn ở:', 'Models are often more accurate in:'),
+        o: [T('Tiếng Anh', 'English'), T('Tiếng Việt', 'Vietnamese'), T('Không khác', 'No difference')], a: 0 }
+    ]
+  },
+  {
+    id: '8.6', unit: 8, minutes: 10,
+    title: T('Quản trị AI tạo sinh trong tài chính: pháp luật và tình huống', 'Governing generative AI in finance: law and case studies'),
+    goal: T('Triển khai AI tạo sinh trong tổ chức tài chính VN một cách có trách nhiệm, đúng luật.', 'Deploy generative AI in a Vietnamese financial institution responsibly and lawfully.'),
+    key: T('AI tạo sinh trong tài chính đụng đến ba tầng luật: (1) Dữ liệu — Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (hiệu lực 01/01/2026): không gửi dữ liệu khách hàng lên API nước ngoài khi chưa có đồng ý/chuyển dữ liệu hợp pháp; (2) Thông tin — tin nhắn quảng cáo phải có đồng ý (Nghị định 91/2020); tư vấn đầu tư có rủi ro "tư vấn không phép"; (3) AI quốc tế — EU AI Act xếp đánh giá tín dụng/tư vấn bảo hiểm là rủi ro cao. Nguyên tắc thực hành: người chịu trách nhiệm cuối cùng, minh bạch với khách, nhật ký và giám sát.', 'Generative AI in finance touches three layers of law: (1) Data — Personal Data Protection Law 91/2025/QH15 (effective 01/01/2026): do not send customer data to foreign APIs without consent/lawful transfer; (2) Information — advertising messages need opt-in (Decree 91/2020); investment advice carries "unlicensed advice" risk; (3) International AI — the EU AI Act classifies credit scoring/insurance advice as high-risk. Practice principles: a human is ultimately accountable, transparency to customers, logging and monitoring.'),
+    steps: [
+      T('Tình huống 1: ngân hàng dùng chatbot tư vấn sản phẩm; khách hỏi "Tôi nên vay 500 triệu mua nhà hay thuê?". Chatbot (không được thiết kế cẩn thận) đưa ra lời khuyên tài chính cụ thể sai. Trách nhiệm thuộc về ngân hàng, không phải mô hình.', 'Case 1: a bank uses a product chatbot; a customer asks "Should I borrow 500m to buy a house or rent?". A poorly designed chatbot gives specific (wrong) financial advice. Responsibility lies with the bank, not the model.'),
+      T('Tình huống 2: nhân viên phân tích dán dữ liệu khách hàng (CMND/CCCD, số điện thoại) vào ChatGPT để tóm tắt. Đây là chuyển dữ liệu cá nhân ra nước ngoài trái phép theo Luật 91/2025. Biện pháp: chặn API công khai trên máy công ty, ẩn danh dữ liệu (thay tên bằng ID), dùng mô hình nội bộ hoặc hợp đồng xử lý dữ liệu có kiểm soát.', 'Case 2: an analyst pastes customer data (ID card, phone numbers) into ChatGPT to summarise. That is an unlawful transfer of personal data abroad under Law 91/2025. Fixes: block public APIs on company machines, anonymise data (replace names with IDs), use internal models or a controlled data-processing agreement.'),
+      T('Tình huống 3: quỹ đầu tư dùng LLM viết khuyến nghị mua/bán cổ phiếu gửi cho khách nhà đầu tư. Phải tuân thủ quy định về tư vấn chứng khoán, công bố thông tin, và chống thao túng thị trường. LLM có thể "bịa" tin tức → nhà đầu tư thiệt hại → trách nhiệm pháp lý.', 'Case 3: an investment fund uses an LLM to write buy/sell recommendations to investor clients. It must comply with securities advice, disclosure and anti-manipulation rules. The LLM can "invent" news → investor losses → legal liability.'),
+      T('Mô phỏng: bảng kiểm 12 hạng mục quản trị (dữ liệu, minh bạch, người duyệt, nhật ký, giới hạn công cụ, đánh giá, kiểm thử đỏ, kế hoạch sự cố...). Tích từng hạng mục → điểm sẵn sàng 0–100 và xếp hạng rủi ro (thấp/vừa/cao) với lời khuyên cụ thể.', 'Simulation: a 12-item governance checklist (data, transparency, human approval, logging, tool limits, evaluation, red-teaming, incident plan...). Tick items → readiness score 0–100 and risk tier (low/medium/high) with concrete advice.'),
+      T('Khung ra quyết định 5 câu hỏi trước khi triển khai: Ai chịu trách nhiệm khi AI sai? Dữ liệu có hợp pháp không? Khách có biết mình đang nói chuyện với AI không? Có giới hạn phạm vi câu trả lời không? Có giám sát định kỳ không? Thiếu một câu → chưa sẵn sàng triển khai.', 'A 5-question decision framework before deployment: Who is accountable when the AI errs? Is the data lawful? Does the customer know they are talking to an AI? Is the scope of answers limited? Is there periodic monitoring? A missing answer → not ready to deploy.')
+    ],
+    quiz: [
+      { q: T('Dán dữ liệu khách hàng lên ChatGPT công khai:', 'Pasting customer data into public ChatGPT:'),
+        o: [T('Vi phạm Luật 91/2025 nếu không hợp pháp', 'Violates Law 91/2025 unless lawful'), T('Luôn an toàn', 'Always safe'), T('Chỉ là lỗi kỹ thuật', 'Just a technical bug')], a: 0 },
+      { q: T('Khi chatbot tư vấn sai, người chịu trách nhiệm là:', 'When the chatbot gives wrong advice, the accountable party is:'),
+        o: [T('Tổ chức tài chính', 'The financial institution'), T('Nhà cung cấp mô hình', 'The model vendor'), T('Không ai', 'Nobody')], a: 0 },
+      { q: T('EU AI Act xếp đánh giá tín dụng là:', 'The EU AI Act classifies credit scoring as:'),
+        o: [T('Rủi ro cao', 'High-risk'), T('Rủi ro tối thiểu', 'Minimal risk'), T('Bị cấm hoàn toàn', 'Fully banned')], a: 0 }
+    ]
   }
 ];
 
@@ -931,10 +1061,12 @@ export const COLAB = {
   4: 'notebooks/ch04_clustering_random_forest.ipynb',
   5: 'notebooks/ch05_time_series.ipynb',
   6: 'notebooks/ch06_causal_ml.ipynb',
-  7: 'notebooks/ch07_deep_learning.ipynb'
+  7: 'notebooks/ch07_deep_learning.ipynb',
+  8: 'notebooks/ch08_llm_finance.ipynb'
 };
 export const LESSON_NB = {
-  '7.3': 'notebooks/ch07_3_lstm_gru_fx_index.ipynb'
+  '7.3': 'notebooks/ch07_3_lstm_gru_fx_index.ipynb',
+  '8.3': 'notebooks/ch08_3_rag_finance.ipynb'
 };
 export const colabUrl = p => 'https://colab.research.google.com/github/nquynh/machine-learning-course/blob/main/' + p;
 
@@ -955,7 +1087,10 @@ export const NARRATION = {
   '6.6': 'narration/6.6_uplift.md',
   '7.1': 'narration/7.1_why_deep_learning.md',
   '7.3': 'narration/7.3_lstm_gru.md',
-  '7.5': 'narration/7.5_sentiment_nlp.md'
+  '7.5': 'narration/7.5_sentiment_nlp.md',
+  '8.1': 'narration/8.1_llm_basics.md',
+  '8.3': 'narration/8.3_rag.md',
+  '8.6': 'narration/8.6_governance_ai.md'
 };
 
 // UI dictionary
@@ -970,8 +1105,8 @@ export const STR = {
     openLesson: 'Mở bài', done: '✓ Đã xong', minutes: 'phút', back: '← Tất cả bài',
     stepOf: 'BƯỚC', of: '/', prev: '← Trước', next: 'Tiếp →', toQuiz: 'Làm quiz →', keyIdea: 'Ý chính',
     quizTitle: 'Tự kiểm tra', quizSub: 'Chọn đáp án. Bạn sẽ thấy giải thích ngay sau mỗi câu.', submit: 'Kiểm tra', yourScore: 'Điểm',
-    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành toàn bộ khóa học (7 chương)!',
-    endText: 'Gợi ý tiếp theo: Chương 8 — LLM và AI tạo sinh trong tài chính; áp dụng LSTM/GRU và Causal Forest vào dữ liệu thật VN (FiinPro).',
+    correct: 'Đúng!', wrong: 'Chưa đúng.', again: 'Làm lại', nextLesson: 'Bài tiếp theo →', finish: 'Hoàn thành chương →', endTitle: 'Bạn đã hoàn thành toàn bộ khóa học (8 chương)!',
+    endText: 'Gợi ý tiếp theo: xây RAG nội bộ cho tổ chức của bạn, áp dụng LSTM/GRU và Causal Forest vào dữ liệu thật VN (FiinPro), và theo dõi khung pháp lý mới về AI.',
     footer: 'Khóa học mở, nội dung có thể chỉnh sửa trên GitHub. Số liệu trong các ví dụ tài chính là minh họa.',
     showGaps: 'Hiện độ lệch', showResiduals: 'Hiện phần dư', showAll: 'Xem toàn bộ dữ liệu', hint: 'Mẹo:',
     level: 'San bằng', outlierOn: 'Bỏ giá trị bất thường', outlierOff: 'Thêm giá trị bất thường', atmLarge: 'Thêm giao dịch lớn',
@@ -992,8 +1127,8 @@ export const STR = {
     openLesson: 'Open lesson', done: '✓ Done', minutes: 'min', back: '← All lessons',
     stepOf: 'STEP', of: '/', prev: '← Back', next: 'Next →', toQuiz: 'Take the quiz →', keyIdea: 'Key idea',
     quizTitle: 'Self-check', quizSub: 'Pick an answer. You will see an explanation right after each question.', submit: 'Check', yourScore: 'Score',
-    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the whole course (7 units)!',
-    endText: 'Next steps: Chapter 8 — LLMs and generative AI in finance; apply LSTM/GRU and Causal Forest to real Vietnamese data (FiinPro).',
+    correct: 'Correct!', wrong: 'Not quite.', again: 'Try again', nextLesson: 'Next lesson →', finish: 'Finish unit →', endTitle: 'You finished the whole course (8 units)!',
+    endText: 'Next steps: build an internal RAG for your organisation, apply LSTM/GRU and Causal Forest to real Vietnamese data (FiinPro), and track new AI regulation.',
     footer: 'Open course; content can be edited on GitHub. Numbers in finance examples are illustrative.',
     showGaps: 'Show gaps', showResiduals: 'Show residuals', showAll: 'Show all data', hint: 'Tip:',
     level: 'Level the bars', outlierOn: 'Remove outlier', outlierOff: 'Add an outlier', atmLarge: 'Add a large withdrawal',

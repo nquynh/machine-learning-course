@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "886cefc79376c258415ed4d94e43e23207554c42b2cf1134307f923b7cb9d5af",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Dòng tiền hoạt động1.000 triệu, capex300 triệu VND. FCF đơn giản bằng CFO trừ capex là bao nhiêu triệu?",
+  "payload": {
+    "id": "R07",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": 700, \"confidence\": 100, \"reason\": \"FCF = CFO - Capex = 1.000 - 300 = 700 triệu VND.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 141,
+      "output_tokens": 48,
+      "thinking_tokens": 156,
+      "total_tokens": 345
+    }
+  },
+  "created_utc": "2026-12-29T05:48:33.774428+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "900bd3994abe2203a48964830df00434b239d856683a59005680fc176ad64be5",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Tổng tài sản của NVIDIA tại ngày 26/01/2025 là bao nhiêu triệu USD?",
+  "payload": {
+    "id": "F07",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 100, \"reason\": \"Dữ liệu tài chính tại thời điểm 26/01/2025 vượt quá giới hạn tri thức của mô hình.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 131,
+      "output_tokens": 47,
+      "thinking_tokens": null,
+      "total_tokens": 178
+    }
+  },
+  "created_utc": "2026-12-29T05:38:55.088509+00:00"
+}

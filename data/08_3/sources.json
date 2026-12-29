@@ -1,0 +1,47 @@
+[
+  {
+    "id": "FPT-2022",
+    "company": "FPT",
+    "year": 2022,
+    "url": "https://static2.vietstock.vn/vietstock/2023/3/29/20230329_fpt_230329_annual_report_2022_compressed.pdf",
+    "pages": 103,
+    "text_path": "/home/ubuntu/mlcourse/data/08_3/text/FPT-2022.json",
+    "chars": 434793
+  },
+  {
+    "id": "FPT-2023",
+    "company": "FPT",
+    "year": 2023,
+    "url": "https://file.fpts.com.vn/FileStore2/File/2024/03/28/20240328_FPT_240328_Annual_Report_2023.pdf",
+    "pages": 211,
+    "text_path": "/home/ubuntu/mlcourse/data/08_3/text/FPT-2023.json",
+    "chars": 548981
+  },
+  {
+    "id": "VNM-2022",
+    "company": "VNM",
+    "year": 2022,
+    "url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2022/download-file/vinamilk_annual_report_2022.pdf",
+    "pages": 172,
+    "text_path": "/home/ubuntu/mlcourse/data/08_3/text/VNM-2022.json",
+    "chars": 330484
+  },
+  {
+    "id": "VNM-2023",
+    "company": "VNM",
+    "year": 2023,
+    "url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/_astro/VINAMILK-ANNUAL-REPORT-2023.CA8i9BsJ.pdf",
+    "pages": 180,
+    "text_path": "/home/ubuntu/mlcourse/data/08_3/text/VNM-2023.json",
+    "chars": 354151
+  },
+  {
+    "id": "HPG-2023",
+    "company": "HPG",
+    "year": 2023,
+    "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2024/04/hpg-annual-report-2023.pdf",
+    "pages": 145,
+    "text_path": "/home/ubuntu/mlcourse/data/08_3/text/HPG-2023.json",
+    "chars": 298651
+  }
+]

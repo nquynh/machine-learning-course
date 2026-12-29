@@ -1,0 +1,18 @@
+{
+  "version": "ch08-v2",
+  "key": "1fba724ac455e2465779a85ef5b669a7fd293311233b4d3f9dbe7ad19a7cec00",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Lợi nhuận ròng GAAP năm tài chính 2025 của NVIDIA là bao nhiêu triệu USD?",
+  "payload": {
+    "id": "F05",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "MOCK {\"answer\": null, \"confidence\": 35, \"reason\": \"Bản mô phỏng không có tri thức bổ sung.\"}",
+    "mock": true,
+    "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+  },
+  "created_utc": "2026-12-29T05:40:07.632645+00:00"
+}

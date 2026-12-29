@@ -1,0 +1,18 @@
+{
+  "version": "ch08-v2",
+  "key": "b22ce528fbd6a15c8cbf0491eec94015789899a9661f19f8d53b2bf4c92b9640",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: en. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: What was NVIDIA’s fiscal-2025 GAAP revenue in millions of USD?",
+  "payload": {
+    "id": "F04",
+    "lang": "en",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "MOCK {\"answer\": null, \"confidence\": 35, \"reason\": \"Bản mô phỏng không có tri thức bổ sung.\"}",
+    "mock": true,
+    "error": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-"
+  },
+  "created_utc": "2026-12-29T05:50:14.610249+00:00"
+}

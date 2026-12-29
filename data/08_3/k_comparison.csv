@@ -1,0 +1,19 @@
+﻿qid,category,system,prompt,chunks,k,rerank,question,gold_answer,source_pages,answer,correct,has_citation,citation_valid,citation_accuracy,outscope,abstention
+f001,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2022: doanh thu bằng bao nhiêu tỷ đồng?,44.010 tỷ đồng,FPT-2022:8,"Không có trong tài liệu [FPT-2022, tr.7, 13, 31, 33, 36, 39, 56, 57, 61, 98].",False,False,True,,False,False
+f003,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2022: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,6.491 tỷ đồng,FPT-2022:8,Không có trong tài liệu,False,False,True,,False,False
+f005,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2022: roe bằng bao nhiêu %?,26.7%,FPT-2022:32,Không có trong tài liệu,False,False,True,,False,False
+f007,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2022: eps bằng bao nhiêu VND?,4.429 VND,FPT-2022:8,"Dựa trên tài liệu, trong năm 2022, thu nhập trên mỗi cổ phần (earnings per share - EPS) của FPT là 4,429 VND.
+
+Nguồn: [FPT-2022, tr.56]",False,True,False,0.0,False,False
+f009,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2023: doanh thu bằng bao nhiêu tỷ đồng?,52.618 tỷ đồng,FPT-2023:12,Không có trong tài liệu,False,False,True,,False,False
+f011,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2023: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,7.788 tỷ đồng,FPT-2023:12,Không có trong tài liệu,False,False,True,,False,False
+f013,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2023: roe bằng bao nhiêu %?,27.9%,FPT-2023:12,Không có trong tài liệu,False,False,True,,False,False
+f015,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2023: cổ tức tiền mặt bằng bao nhiêu tỷ đồng?,2.374 tỷ đồng tiền mặt,FPT-2023:12,Không có trong tài liệu.,False,False,True,,False,False
+f017,fact,embedding,strict,500,15,False,Báo cáo FPT năm 2023: eps bằng bao nhiêu VND?,4.661 VND,FPT-2023:12,Không có trong tài liệu,False,False,True,,False,False
+f019,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2022: doanh thu bằng bao nhiêu tỷ đồng?,60.075 tỷ đồng,VNM-2022:15,"Không có trong tài liệu [VNM-2022, tr.1].",False,True,False,0.0,False,False
+f021,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2022: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,8.578 tỷ đồng,VNM-2022:16,Không có trong tài liệu,False,False,True,,False,False
+f023,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2022: roe bằng bao nhiêu %?,26.0%,VNM-2022:16,Không có trong tài liệu,False,False,True,,False,False
+f025,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2022: cổ tức kỳ vọng bằng bao nhiêu %?,94.0% (kỳ vọng),VNM-2022:16,Không có trong tài liệu,False,False,True,,False,False
+f027,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2023: doanh thu bằng bao nhiêu tỷ đồng?,60.479 tỷ đồng,VNM-2023:17,Không có trong tài liệu [VNM-2023].,False,False,True,,False,False
+f029,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2023: lợi nhuận sau thuế bằng bao nhiêu tỷ đồng?,9.019 tỷ đồng,VNM-2023:17,Không có trong tài liệu,False,False,True,,False,False
+f031,fact,embedding,strict,500,15,False,Báo cáo VNM năm 2023: cổ tức kỳ vọng bằng bao nhiêu %?,91.0% (kỳ vọng),VNM-2023:17,Không có trong tài liệu,False,False,True,,False,False

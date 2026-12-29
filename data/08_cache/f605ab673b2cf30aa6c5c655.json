@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "42691649ec9d5a40ecc0402ee0d1b49f828f4f1a0021a0b9c91d7b01f7baaa73",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: EPS pha loãng GAAP năm tài chính 2025 của NVIDIA là bao nhiêu USD/cổ phiếu?",
+  "payload": {
+    "id": "F06",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 100, \"reason\": \"Không có dữ liệu tương lai hoặc thời gian thực tế để dự đoán chính xác EPS pha loãng GAAP năm tài chính 2025 của NVIDIA.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 131,
+      "output_tokens": 50,
+      "thinking_tokens": null,
+      "total_tokens": 181
+    }
+  },
+  "created_utc": "2026-12-29T05:38:54.304470+00:00"
+}

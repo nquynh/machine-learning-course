@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "cfcb74c436695bff8950cdf02fc3fae2e1e153337de93b71b40b8bc3ea3c0671",
+  "model": "gemini-2.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: en. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: What was Vietnam’s 2024 nominal GDP in billions of USD in World Bank WDI?",
+  "payload": {
+    "id": "F01",
+    "lang": "en",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": null, \"confidence\": 100, \"reason\": \"Requires World Bank WDI 2024 data which is not available without current external information.\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 129,
+      "output_tokens": 38,
+      "thinking_tokens": null,
+      "total_tokens": 167
+    }
+  },
+  "created_utc": "2026-12-29T05:50:07.918079+00:00"
+}

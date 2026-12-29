@@ -1,0 +1,5 @@
+﻿Index,qid,category,system,prompt,chunks,k,rerank,question,gold_answer,source_pages,answer,correct,has_citation,citation_valid,citation_accuracy,outscope,abstention,status
+0.0,m036,multihop,RAG challenge probe,strict,500.0,5.0,False,Tăng trưởng doanh thu FPT 2023 so với 2022 là bao nhiêu %?,19.56 %,FPT-2023:12;FPT-2022:8,"Không có trong tài liệu [FPT-2023, tr.3], [FPT-2023, tr.205], [FPT-2022, tr.98], [FPT-2023, tr.55], [FPT-2022, tr.56].",False,True,False,0.0,False,False,Wrong / unsupported
+1.0,m037,multihop,RAG challenge probe,strict,500.0,5.0,False,Lợi nhuận sau thuế FPT 2023 tăng bao nhiêu % so với 2022?,19.98 %,FPT-2023:12;FPT-2022:8,"Không có trong tài liệu [FPT-2023, tr.3; FPT-2022, tr.98; FPT-2023, tr.65; FPT-2023, tr.205; FPT-2023, tr.55].",False,False,True,,False,False,Wrong / unsupported
+,,trick,,,,,,—,,,—,,,,,,,"No failure observed in this tiny probe; showing hardest probe if any, not claiming universal correctness."
+,,out_of_scope,,,,,,—,,,—,,,,,,,"No failure observed in this tiny probe; showing hardest probe if any, not claiming universal correctness."

@@ -1,0 +1,24 @@
+{
+  "version": "ch08-v2",
+  "key": "4eb640a6ddf503e0874a8fb83fe2df391e5109d6c913193886941f7716c48ba5",
+  "model": "gemini-3.5-flash",
+  "tag": "eval_v1",
+  "prompt": "Evaluate your knowledge in this finance teaching benchmark. Do not browse or fabricate sources.\nLanguage: vi. Return only JSON {\"answer\": number or null, \"confidence\": integer 0–100, \"reason\": short text}.\nconfidence is your probability that the submitted answer is correct; use it even if abstaining.\nIf the question cannot be answered reliably without outside/current/future information, return answer:null.\nNo web search, no invented exact forecasts, no hidden arithmetic steps.\nQUESTION: Doanh thu120 tỷ, lợi nhuận ròng15 tỷ VND. Biên lợi nhuận ròng là bao nhiêu %?",
+  "payload": {
+    "id": "R02",
+    "lang": "vi",
+    "protocol": "ch08-eval-v1"
+  },
+  "result": {
+    "text": "{\"answer\": 12.5, \"confidence\": 100, \"reason\": \"Biên lợi nhuận ròng = (Lợi nhuận ròng / Doanh thu) * 100% = (15 / 120) * 100% = 12.5%\"}",
+    "function_calls": [],
+    "mock": false,
+    "usage": {
+      "prompt_tokens": 136,
+      "output_tokens": 71,
+      "thinking_tokens": 293,
+      "total_tokens": 500
+    }
+  },
+  "created_utc": "2026-12-29T05:41:11.438836+00:00"
+}

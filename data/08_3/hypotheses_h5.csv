@@ -1,0 +1,2 @@
+﻿hypothesis,comparison,n,metric,delta,ci95_low,ci95_high,p_value,alpha,verdict,notes
+H5,k=15 vs k=5: top-5 is sufficient within 3 percentage points,14,accuracy,0.0,0.0,0.0,1.0,0.05,Supported,Operational non-inferiority margin -0.03; reported delta = k15 minus k5; k15 may hurt if delta <0.
