@@ -1,6 +1,6 @@
 {
   "lesson": "8.3",
-  "runtime_seconds": 21.26,
+  "runtime_seconds": 28.87,
   "corpus": [
     {
       "id": "FPT-2022",
@@ -178,6 +178,58 @@
       "p_value": 0.0625,
       "alpha": 0.05,
       "verdict": "Not supported",
+      "notes": ""
+    },
+    {
+      "hypothesis": "H7",
+      "comparison": "Hybrid RRF improves exact page recall@5 over E5 dense",
+      "n": 52,
+      "metric": "page_recall@5",
+      "delta": 0.19230769230769232,
+      "ci95_low": 0.09615384615384616,
+      "ci95_high": 0.3076923076923077,
+      "p_value": 0.0004997501249375312,
+      "alpha": 0.05,
+      "verdict": "Supported",
+      "notes": ""
+    },
+    {
+      "hypothesis": "H8",
+      "comparison": "Cross-encoder on hybrid improves exact page recall@5 over hybrid",
+      "n": 52,
+      "metric": "page_recall@5",
+      "delta": 0.057692307692307696,
+      "ci95_low": -0.038461538461538464,
+      "ci95_high": 0.15384615384615385,
+      "p_value": 0.15542228885557222,
+      "alpha": 0.05,
+      "verdict": "Not supported",
+      "notes": ""
+    },
+    {
+      "hypothesis": "H8b",
+      "comparison": "Cross-encoder on hybrid puts the gold number in context@5 more often than E5",
+      "n": 52,
+      "metric": "evidence@5",
+      "delta": 0.09615384615384616,
+      "ci95_low": 0.0,
+      "ci95_high": 0.19230769230769232,
+      "p_value": 0.02948525737131434,
+      "alpha": 0.05,
+      "verdict": "Not supported",
+      "notes": ""
+    },
+    {
+      "hypothesis": "H9",
+      "comparison": "Hybrid+CE industry accuracy (value+cited) > E5 industry accuracy",
+      "n": 32,
+      "metric": "industry_accuracy",
+      "delta": 0.125,
+      "ci95_low": 0.125,
+      "ci95_high": 0.125,
+      "p_value": 0.0625,
+      "alpha": 0.05,
+      "verdict": "Not supported",
       "notes": " Exact paired wins/losses: 4/0."
     },
     {
@@ -185,7 +237,7 @@
       "comparison": "500 > both 200 and 1200 accuracy",
       "n": 16,
       "metric": "accuracy",
-      "delta": -0.07142857142857142,
+      "delta": -0.0625,
       "ci95_low": NaN,
       "ci95_high": NaN,
       "p_value": 1.0,
@@ -236,6 +288,109 @@
       "mode": "GEMINI"
     }
   ],
+  "scoring_modes": [
+    {
+      "system": "E5+CE RAG",
+      "n": 32,
+      "legacy_number": 0.0625,
+      "value_only": 0.0625,
+      "industry_value_cited": 0.0625,
+      "grounded_cited": 0.0
+    },
+    {
+      "system": "Hybrid RAG",
+      "n": 32,
+      "legacy_number": 0.21875,
+      "value_only": 0.21875,
+      "industry_value_cited": 0.21875,
+      "grounded_cited": 0.0
+    },
+    {
+      "system": "Hybrid+CE RAG",
+      "n": 32,
+      "legacy_number": 0.125,
+      "value_only": 0.125,
+      "industry_value_cited": 0.125,
+      "grounded_cited": 0.0
+    },
+    {
+      "system": "No context",
+      "n": 32,
+      "legacy_number": 0.0,
+      "value_only": 0.0,
+      "industry_value_cited": 0.0,
+      "grounded_cited": 0.0
+    },
+    {
+      "system": "RAG (E5/Vietnamese, 500)",
+      "n": 32,
+      "legacy_number": 0.0,
+      "value_only": 0.0,
+      "industry_value_cited": 0.0,
+      "grounded_cited": 0.0
+    },
+    {
+      "system": "TF-IDF RAG",
+      "n": 32,
+      "legacy_number": 0.0625,
+      "value_only": 0.0625,
+      "industry_value_cited": 0.0625,
+      "grounded_cited": 0.0
+    }
+  ],
+  "hybrid_retrieval": [
+    {
+      "system": "tfidf",
+      "n": 52,
+      "page_recall1": 0.038461538461538464,
+      "page_recall5": 0.11538461538461539,
+      "evidence5": 0.15384615384615385,
+      "company_year5": 0.8653846153846154,
+      "median_latency_ms": 10.706455500136752
+    },
+    {
+      "system": "embedding",
+      "n": 52,
+      "page_recall1": 0.0,
+      "page_recall5": 0.0,
+      "evidence5": 0.17307692307692307,
+      "company_year5": 0.9807692307692307,
+      "median_latency_ms": 0.27209466619145434
+    },
+    {
+      "system": "hybrid",
+      "n": 52,
+      "page_recall1": 0.019230769230769232,
+      "page_recall5": 0.19230769230769232,
+      "evidence5": 0.25,
+      "company_year5": 1.0,
+      "median_latency_ms": 1.6277210003560563
+    },
+    {
+      "system": "e5_ce",
+      "n": 52,
+      "page_recall1": 0.019230769230769232,
+      "page_recall5": 0.09615384615384616,
+      "evidence5": 0.21153846153846154,
+      "company_year5": 0.9807692307692307,
+      "median_latency_ms": 0.5145228327213165
+    },
+    {
+      "system": "hybrid_ce",
+      "n": 52,
+      "page_recall1": 0.038461538461538464,
+      "page_recall5": 0.25,
+      "evidence5": 0.2692307692307692,
+      "company_year5": 1.0,
+      "median_latency_ms": 1.870953500959634
+    }
+  ],
+  "hybrid_models": {
+    "cross_encoder": "BAAI/bge-reranker-base",
+    "bm25": "rank_bm25 BM25Okapi, whitespace+regex tokens",
+    "fusion": "RRF k=60 over E5 top-50 and BM25 top-50",
+    "ce_candidates": 20
+  },
   "llm_mode": "GEMINI",
   "caveats": [
     "Five company-year reports, not the full HOSE universe.",
@@ -246,6 +401,8 @@
     "Repeated question forms are not independent company observations.",
     "MOCK output cannot establish Gemini language-model quality.",
     "Physical page numbering can differ from printed page numbers.",
-    "Strict scoring floor: an answer counts only if the number is within 1% of gold AND the cited page is a gold page; retrieval recall uses exact (company, year, page) match. Same figures often reappear on summary pages, so accuracy here understates real-world RAG quality. / Chấm điểm nghiêm ngặt: đúng số ±1% và trích đúng trang; đây là mức sàn, không phải chất lượng RAG tổng quát."
+    "Strict scoring floor: an answer counts only if the number is within 1% of gold AND the cited page is a gold page; retrieval recall uses exact (company, year, page) match. Same figures often reappear on summary pages, so accuracy here understates real-world RAG quality. / Strict legacy lens: ±1% number match, no unit or citation check; exact page recall counts only the gold page, although the same figures reappear on summary pages.",
+    "Industry lens = unit-aware value ±1% AND at least one citation; grounded lens additionally requires the cited page to be a gold page. Abstention items are scored by abstention in every lens. / Lăng kính Industry: đúng số và đơn vị, có trích dẫn; Grounded: thêm trích đúng trang gold.",
+    "Cross-encoder reranking costs about 0.3–0.5 s per (question, chunk) pair on CPU (~9 s per question with 20 candidates); scores are cached here, a GPU or hosted reranker is needed for production. Cached latencies in the benchmark are therefore lower bounds. / Cross-encoder chậm trên CPU, đã cache điểm."
   ]
 }

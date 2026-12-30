@@ -7,5 +7,9 @@ H3b,500 > 1200 accuracy,16,accuracy,-0.07142857142857142,-0.07142857142857142,-0
 H4,Explicit abstention increases out-of-scope abstention,4,abstention_accuracy,1.0,1.0,1.0,0.0004997501249375312,0.05,Supported,Very small fixed four-question stress test; paired exact McNemar in JSON notes.
 H5,k=15 vs k=5: top-5 is sufficient within 3 percentage points,14,accuracy,0.0,0.0,0.0,1.0,0.05,Supported,Operational non-inferiority margin -0.03; reported delta = k15 minus k5; k15 may hurt if delta <0.
 H6a,Lexical reranking improves recall@1,58,recall@1,0.019230769230769232,0.0,0.04807692307692308,0.127936031984008,0.05,Not supported,
-H6b,Lexical reranking improves answer accuracy,32,accuracy,0.125,0.125,0.125,0.0625,0.05,Not supported, Exact paired wins/losses: 4/0.
-H3c,500 > both 200 and 1200 accuracy,16,accuracy,-0.07142857142857142,,,1.0,0.05,Not supported,"Joint condition, not a separately resampled test; keep paired rows fixed."
+H6b,Lexical reranking improves answer accuracy,32,accuracy,0.125,0.125,0.125,0.0625,0.05,Not supported,
+H7,Hybrid RRF improves exact page recall@5 over E5 dense,52,page_recall@5,0.19230769230769232,0.09615384615384616,0.3076923076923077,0.0004997501249375312,0.05,Supported,
+H8,Cross-encoder on hybrid improves exact page recall@5 over hybrid,52,page_recall@5,0.057692307692307696,-0.038461538461538464,0.15384615384615385,0.15542228885557222,0.05,Not supported,
+H8b,Cross-encoder on hybrid puts the gold number in context@5 more often than E5,52,evidence@5,0.09615384615384616,0.0,0.19230769230769232,0.02948525737131434,0.05,Not supported,
+H9,Hybrid+CE industry accuracy (value+cited) > E5 industry accuracy,32,industry_accuracy,0.125,0.125,0.125,0.0625,0.05,Not supported, Exact paired wins/losses: 4/0.
+H3c,500 > both 200 and 1200 accuracy,16,accuracy,-0.0625,,,1.0,0.05,Not supported,"Joint condition, not a separately resampled test; keep paired rows fixed."

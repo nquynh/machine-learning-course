@@ -5,3 +5,4 @@ data/08_3/*.npy
 data/08_3/embedding_cache.json
 data/08_3/llm_cache/
 data/08_3/llm_cache.json
+data/08_3/ce_cache.json
