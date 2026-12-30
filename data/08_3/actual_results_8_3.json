@@ -1,6 +1,6 @@
 {
   "lesson": "8.3",
-  "runtime_seconds": 28.87,
+  "runtime_seconds": 29.1,
   "corpus": [
     {
       "id": "FPT-2022",
@@ -211,12 +211,12 @@
       "comparison": "Cross-encoder on hybrid puts the gold number in context@5 more often than E5",
       "n": 52,
       "metric": "evidence@5",
-      "delta": 0.09615384615384616,
-      "ci95_low": 0.0,
-      "ci95_high": 0.19230769230769232,
-      "p_value": 0.02948525737131434,
+      "delta": 0.11538461538461539,
+      "ci95_low": 0.038461538461538464,
+      "ci95_high": 0.21153846153846154,
+      "p_value": 0.0024987506246876563,
       "alpha": 0.05,
-      "verdict": "Not supported",
+      "verdict": "Supported",
       "notes": ""
     },
     {
@@ -345,35 +345,35 @@
       "page_recall1": 0.038461538461538464,
       "page_recall5": 0.11538461538461539,
       "evidence5": 0.15384615384615385,
-      "company_year5": 0.8653846153846154,
-      "median_latency_ms": 10.706455500136752
+      "company_year5": 0.8461538461538461,
+      "median_latency_ms": 10.900827666773694
     },
     {
       "system": "embedding",
       "n": 52,
       "page_recall1": 0.0,
       "page_recall5": 0.0,
-      "evidence5": 0.17307692307692307,
+      "evidence5": 0.15384615384615385,
       "company_year5": 0.9807692307692307,
-      "median_latency_ms": 0.27209466619145434
+      "median_latency_ms": 0.26364483346696943
     },
     {
       "system": "hybrid",
       "n": 52,
       "page_recall1": 0.019230769230769232,
       "page_recall5": 0.19230769230769232,
-      "evidence5": 0.25,
+      "evidence5": 0.2692307692307692,
       "company_year5": 1.0,
-      "median_latency_ms": 1.6277210003560563
+      "median_latency_ms": 1.4734446667716838
     },
     {
       "system": "e5_ce",
       "n": 52,
       "page_recall1": 0.019230769230769232,
       "page_recall5": 0.09615384615384616,
-      "evidence5": 0.21153846153846154,
-      "company_year5": 0.9807692307692307,
-      "median_latency_ms": 0.5145228327213165
+      "evidence5": 0.19230769230769232,
+      "company_year5": 0.9423076923076923,
+      "median_latency_ms": 0.46171633221092634
     },
     {
       "system": "hybrid_ce",
@@ -381,8 +381,8 @@
       "page_recall1": 0.038461538461538464,
       "page_recall5": 0.25,
       "evidence5": 0.2692307692307692,
-      "company_year5": 1.0,
-      "median_latency_ms": 1.870953500959634
+      "company_year5": 0.9807692307692307,
+      "median_latency_ms": 1.758691500678348
     }
   ],
   "hybrid_models": {

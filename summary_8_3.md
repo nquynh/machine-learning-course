@@ -28,7 +28,7 @@ Embedding model: `dangvantuan/vietnamese-embedding`. Generation mode: **GEMINI**
 | H6b          | Lexical reranking improves answer accuracy                                   |  32 |  0.125     | 0.0625     | Not supported |
 | H7           | Hybrid RRF improves exact page recall@5 over E5 dense                        |  52 |  0.192308  | 0.00049975 | Supported     |
 | H8           | Cross-encoder on hybrid improves exact page recall@5 over hybrid             |  52 |  0.0576923 | 0.155422   | Not supported |
-| H8b          | Cross-encoder on hybrid puts the gold number in context@5 more often than E5 |  52 |  0.0961538 | 0.0294853  | Not supported |
+| H8b          | Cross-encoder on hybrid puts the gold number in context@5 more often than E5 |  52 |  0.115385  | 0.00249875 | Supported     |
 | H9           | Hybrid+CE industry accuracy (value+cited) > E5 industry accuracy             |  32 |  0.125     | 0.0625     | Not supported |
 | H3c          | 500 > both 200 and 1200 accuracy                                             |  16 | -0.0625    | 1          | Not supported |
 
@@ -47,11 +47,11 @@ Embedding model: `dangvantuan/vietnamese-embedding`. Generation mode: **GEMINI**
 
 | system    |   n |   page_recall1 |   page_recall5 |   evidence5 |   company_year5 |   median_latency_ms |
 |:----------|----:|---------------:|---------------:|------------:|----------------:|--------------------:|
-| tfidf     |  52 |          0.038 |          0.115 |       0.154 |           0.865 |              10.706 |
-| embedding |  52 |          0     |          0     |       0.173 |           0.981 |               0.272 |
-| hybrid    |  52 |          0.019 |          0.192 |       0.25  |           1     |               1.628 |
-| e5_ce     |  52 |          0.019 |          0.096 |       0.212 |           0.981 |               0.515 |
-| hybrid_ce |  52 |          0.038 |          0.25  |       0.269 |           1     |               1.871 |
+| tfidf     |  52 |          0.038 |          0.115 |       0.154 |           0.846 |              10.901 |
+| embedding |  52 |          0     |          0     |       0.154 |           0.981 |               0.264 |
+| hybrid    |  52 |          0.019 |          0.192 |       0.269 |           1     |               1.473 |
+| e5_ce     |  52 |          0.019 |          0.096 |       0.192 |           0.942 |               0.462 |
+| hybrid_ce |  52 |          0.038 |          0.25  |       0.269 |           0.981 |               1.759 |
 
 ## Corpus sources and reuse / Nguồn và tái sử dụng
 
