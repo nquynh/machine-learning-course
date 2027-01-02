@@ -1,0 +1,5 @@
+config,label,cpu_sec_per_q,gemini_in_tokens,gemini_out_tokens,verifier_tokens,gpt55_judge_tokens,usd_per_1000_cpu,usd_per_1000_llm,usd_per_1000_verifier,usd_per_1000_judge_eval,usd_per_1000_total_viable,usd_per_1000_with_judge,usd_per_1000_viable,vnd_per_1000_viable,vnd_per_q_viable
+rag_500_k5,E5 RAG k=5 (chunk),0.067,2312,76,2616,0,0.001,0.88,1.36,0.0,2.24,2.24,2.24,59023,59
+hybrid_500_k5,Hybrid page RAG k=5,0.067,3515,39,3780,0,0.001,1.15,1.97,0.0,3.12,3.12,3.12,82007,82
+hybrid_ce_500_k5,Hybrid page + bge-base CE k=5,11.997,4432,66,4742,0,0.167,1.5,2.47,0.0,4.13,4.13,4.13,108583,109
+hybrid_chunk_ce_500_k5,Hybrid chunk + bge-base CE k=5,12.157,2353,65,2659,0,0.169,0.87,1.38,0.0,2.42,2.42,2.42,63670,64

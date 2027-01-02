@@ -1,0 +1,25 @@
+metric,value
+n,40
+base,"rag_500_k5 (E5 dense, 500-token chunks, k=5)"
+hybrid,"hybrid_chunk_ce_500_k5 (BM25+E5 RRF, top-10 bge-base CE, k=5)"
+accuracy_base,0.275
+accuracy_hybrid,0.275
+accuracy_delta_pp,0.0
+accuracy_bootstrap95ci_pp,"[0.0, 0.0]"
+mcnemar_accuracy,"{""b_improved_only"": 0, ""c_worse_only"": 0, ""n_discordant"": 0, ""exact_p"": 1.0}"
+abstention_base,0.525
+abstention_hybrid,0.525
+abstention_delta_pp,0.0
+mcnemar_abstention,"{""b_improved_only"": 2, ""c_worse_only"": 2, ""n_discordant"": 4, ""exact_p"": 1.0}"
+verdict_rule,SUPPORTED if hybrid accuracy is higher with exact McNemar p<.05; abstention change reported descriptively
+verdict,NOT SUPPORTED
+rag_500_k5__accuracy,0.275
+rag_500_k5__abstention_rate,0.525
+rag_500_k5__numerically_wrong_rate,0.2
+rag_500_k5__tokens_mean,2387.45
+rag_500_k5__latency_mean_sec,41.86378057405072
+hybrid_chunk_ce_500_k5__accuracy,0.275
+hybrid_chunk_ce_500_k5__abstention_rate,0.525
+hybrid_chunk_ce_500_k5__numerically_wrong_rate,0.2
+hybrid_chunk_ce_500_k5__tokens_mean,2418.75
+hybrid_chunk_ce_500_k5__latency_mean_sec,46.53391750405099

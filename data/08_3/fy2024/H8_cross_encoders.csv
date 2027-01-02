@@ -1,0 +1,4 @@
+model,hf_id,size_gb,max_length,candidates,n,recall@1,recall@5,MRR,load_sec,peak_rss_gb,scored_pairs,sec_per_pair_cold,sec_per_pair_cold_max,sec_per_question_cold
+bge-base,BAAI/bge-reranker-base,2.25,384,10,58,0.07758620689655173,0.07758620689655173,0.08866995073891625,1.6,3.22,660,1.193,1.201,11.93
+Vietnamese_Reranker,AITeamVN/Vietnamese_Reranker,2.28,384,10,58,0.06896551724137931,0.09482758620689655,0.0810344827586207,4.8,3.22,660,4.229,4.233,42.29
+bge-v2-m3,BAAI/bge-reranker-v2-m3,2.29,384,10,58,0.07758620689655173,0.09482758620689655,0.0896551724137931,2.2,3.22,660,4.259,4.352,42.59

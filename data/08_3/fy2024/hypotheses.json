@@ -1,0 +1,624 @@
+{
+  "H1": {
+    "id": "H1",
+    "verdict_vi": "NOT SUPPORTED",
+    "verdict_en": "NOT SUPPORTED",
+    "statistics": {
+      "n": 58,
+      "tfidf_recall5": 0.034482758620689655,
+      "e5_recall5": 0.09482758620689655,
+      "delta_pp": 6.0344827586206895,
+      "bootstrap95ci_pp": [
+        -1.7241379310344827,
+        13.793103448275861
+      ],
+      "wilcoxon_p": 0.14861399645521178,
+      "wilcoxon_two_sided_p": 0.14861399645521178,
+      "direction": "two_sided_greater_than_zero",
+      "seed": 2026,
+      "retrieval_granularity": "physical PDF page",
+      "mrr_relevant_page_definition": "first page containing evidence; all-page coverage required for recall"
+    },
+    "notes_vi": "E5 cải thiện recall@5; kiểm định Wilcoxon hai phía trên 58 câu có đáp án. Gold cấp trang; MRR là hạng của trang nguồn đầu tiên.",
+    "notes_en": "E5 improves recall@5; two-sided Wilcoxon on 58 answerable questions. Page-level gold; MRR uses the first evidence page."
+  },
+  "H2": {
+    "id": "H2",
+    "verdict_vi": "SUPPORTED",
+    "verdict_en": "SUPPORTED",
+    "statistics": {
+      "n": 40,
+      "rag_accuracy": 0.275,
+      "no_context_accuracy": 0.125,
+      "accuracy_delta_pp": 15.000000000000002,
+      "accuracy_bootstrap95ci_pp": [
+        0.0,
+        32.5
+      ],
+      "mcnemar_accuracy": {
+        "b_improved_only": 9,
+        "c_worse_only": 3,
+        "n_discordant": 12,
+        "exact_p": 0.14599609375
+      },
+      "rag_numeric_wrong_rate": 0.2,
+      "no_context_numeric_wrong_rate": 0.8,
+      "hallucination_delta_pp": -60.00000000000001,
+      "mcnemar_numeric_wrong": 24,
+      "hallucination_definition": "numerically wrong non-abstaining answer with any non-citation numeric token",
+      "live_or_cached_answer_share": 1.0
+    },
+    "notes_vi": "RAG so với LLM hoàn toàn không context, n=40; đúng số và giảm số sai là hai tiêu chí. MOCK là chẩn đoán pipeline, không phải bằng chứng chất lượng LLM.",
+    "notes_en": "RAG versus an LLM with no supplied context, n=40. Accuracy and wrong numeric answers are separate criteria. MOCK is a pipeline diagnostic, not LLM-quality evidence."
+  },
+  "H3": {
+    "id": "H3",
+    "verdict_vi": "NOT SUPPORTED",
+    "verdict_en": "NOT SUPPORTED",
+    "statistics": {
+      "n": 40,
+      "comparisons": [
+        {
+          "comparison": "500 vs 200",
+          "accuracy_delta_pp": 15.000000000000002,
+          "b_improved_only": 6,
+          "c_worse_only": 0,
+          "n_discordant": 6,
+          "exact_p": 0.03125,
+          "recall_delta_pp": 0.0,
+          "recall_mcnemar_p": 1.0,
+          "recall_mcnemar": {
+            "b_improved_only": 0,
+            "c_worse_only": 0,
+            "n_discordant": 0,
+            "exact_p": 1.0
+          }
+        },
+        {
+          "comparison": "500 vs 1200",
+          "accuracy_delta_pp": 7.500000000000001,
+          "b_improved_only": 6,
+          "c_worse_only": 3,
+          "n_discordant": 9,
+          "exact_p": 0.5078125,
+          "recall_delta_pp": 0.0,
+          "recall_mcnemar_p": 1.0,
+          "recall_mcnemar": {
+            "b_improved_only": 0,
+            "c_worse_only": 0,
+            "n_discordant": 0,
+            "exact_p": 1.0
+          }
+        }
+      ],
+      "chunk_overlap": "20% tokens",
+      "practical_rule": "500 must improve both accuracy and retrieval for both alternatives; exploratory raw p-values, no multiple-testing significance claim"
+    },
+    "notes_vi": "Chunk theo token E5, chồng lấn 20%; 500 token phải thắng cả hai độ dài ở cả hai thước đo. Đây là tiêu chí khám phá, không phải tối ưu toàn cục.",
+    "notes_en": "E5-token chunks with 20% overlap. 500 tokens must beat both alternatives on both metrics; exploratory criteria, not a global optimum."
+  },
+  "H4": {
+    "id": "H4",
+    "verdict_vi": "SUPPORTED",
+    "verdict_en": "SUPPORTED",
+    "statistics": {
+      "n": 8,
+      "strict_abstention": 1.0,
+      "naive_abstention": 0.0,
+      "delta_pp": 100.0,
+      "b_improved_only": 8,
+      "c_worse_only": 0,
+      "n_discordant": 8,
+      "exact_p": 0.0078125,
+      "comparison": "same E5-500/k5 context; strict context-only instruction versus naive instruction"
+    },
+    "notes_vi": "Hai prompt nhận cùng ngữ cảnh; đo tỷ lệ từ chối đúng trên 8 câu ngoài phạm vi.",
+    "notes_en": "Both prompts receive identical context; correct abstention on eight out-of-scope questions."
+  },
+  "H5": {
+    "id": "H5",
+    "verdict_vi": "MIXED",
+    "verdict_en": "MIXED",
+    "statistics": {
+      "n": 40,
+      "accuracy_k5": 0.275,
+      "accuracy_k15": 0.475,
+      "delta_pp": 20.0,
+      "paired90ci_dd": [
+        0.0,
+        1.0
+      ],
+      "mcnemar": {
+        "b_improved_only": 8,
+        "c_worse_only": 0,
+        "n_discordant": 8,
+        "exact_p": 0.0078125
+      },
+      "tost_margin_pp": 5.0,
+      "paired_interval_within_5pp": false,
+      "tokens_k5": 2387.45,
+      "tokens_k15": 6599.675,
+      "token_increase_pct": 176.431967161616,
+      "latency_k5_sec": 41.86378057405072,
+      "latency_k15_sec": 46.32015547792425,
+      "latency_increase_pct": 10.644941385527451
+    },
+    "notes_vi": "k=5 đủ dùng nếu không có lợi ích độ chính xác và token tăng >20%. Khoảng 90% theo cặp ±5 điểm phần trăm là tiêu chí khám phá, n=40 có công suất thấp.",
+    "notes_en": "k=5 is sufficient when accuracy has no gain and tokens rise by >20%. The paired 90% interval within ±5 percentage points is exploratory; n=40 has low power."
+  },
+  "H6": {
+    "id": "H6",
+    "verdict_vi": "NOT SUPPORTED",
+    "verdict_en": "NOT SUPPORTED",
+    "statistics": {
+      "n": 58,
+      "n_answer_subset": 40,
+      "e5_recall1": 0.034482758620689655,
+      "rerank_recall1": 0.04310344827586207,
+      "delta_pp": 0.8620689655172418,
+      "bootstrap95ci_pp": [
+        0.0,
+        2.586206896551724
+      ],
+      "wilcoxon_p": 0.31731050786291415,
+      "recall1_mcnemar": {
+        "b_improved_only": 1,
+        "c_worse_only": 0,
+        "n_discordant": 1,
+        "exact_p": 1.0
+      },
+      "e5_MRR": 0.09184796873740304,
+      "rerank_MRR": 0.09560467911861102,
+      "e5_recall5": 0.09482758620689655,
+      "rerank_recall5": 0.11206896551724138,
+      "e5_accuracy": 0.275,
+      "rerank_accuracy": 0.075,
+      "accuracy_mcnemar": {
+        "b_improved_only": 1,
+        "c_worse_only": 9,
+        "n_discordant": 10,
+        "exact_p": 0.021484375
+      },
+      "candidate_depth_pages": 20,
+      "reranker": "lexical BM25 + overlap, no neural cross-encoder",
+      "semantic_weight": 0.75,
+      "lexical_weight": 0.25,
+      "new_api_attempts": 0,
+      "models_observed": [
+        "gemini-3.5-flash-lite"
+      ],
+      "mock_share_answer_subset": 0.0
+    },
+    "notes_vi": "BM25+overlap lexical trên 20 trang ứng viên E5; KHÔNG phải cross-encoder. MOCK không được dùng làm bằng chứng chất lượng LLM.",
+    "notes_en": "BM25+token-overlap lexical reranker on E5 top20 candidate pages; NOT a neural cross-encoder. MOCK is not empirical LLM-quality evidence."
+  },
+  "H7": {
+    "id": "H7",
+    "verdict_vi": "NOT SUPPORTED",
+    "verdict_en": "NOT SUPPORTED",
+    "statistics": {
+      "n": 58,
+      "e5_recall5": 0.09482758620689655,
+      "hybrid_recall5": 0.0603448275862069,
+      "delta_pp": -3.448275862068965,
+      "bootstrap95ci_pp": [
+        -10.344827586206897,
+        3.4482758620689653
+      ],
+      "wilcoxon_p": 0.31731050786291415,
+      "e5_recall1": 0.034482758620689655,
+      "hybrid_recall1": 0.04310344827586207,
+      "fusion": "Reciprocal Rank Fusion k=60 over E5 top20 pages and BM25 top20 pages",
+      "e5_dense_MRR": 0.09184796873740304,
+      "hybrid_MRR": 0.06806908684177286
+    },
+    "notes_vi": "Hybrid RRF (BM25+E5) so với E5 dense thuần, recall@5 cấp trang, 58 câu có đáp án.",
+    "notes_en": "Hybrid RRF (BM25+E5) versus pure dense E5, page-level recall@5, 58 answerable questions."
+  },
+  "H8": {
+    "id": "H8",
+    "verdict_vi": "NOT SUPPORTED",
+    "verdict_en": "NOT SUPPORTED",
+    "statistics": {
+      "n": 58,
+      "best_model": "BAAI/bge-reranker-v2-m3",
+      "hybrid_recall1": 0.04310344827586207,
+      "ce_recall1": 0.07758620689655173,
+      "delta_pp": 3.4482758620689653,
+      "bootstrap95ci_pp": [
+        0.0,
+        8.620689655172415
+      ],
+      "wilcoxon_p": 0.15729920705028505,
+      "mcnemar_recall1": {
+        "b_improved_only": 2,
+        "c_worse_only": 0,
+        "n_discordant": 2,
+        "exact_p": 0.5
+      },
+      "hybrid_recall5": 0.0603448275862069,
+      "ce_recall5": 0.09482758620689655,
+      "models": [
+        {
+          "model": "bge-base",
+          "hf_id": "BAAI/bge-reranker-base",
+          "size_gb": 2.25,
+          "max_length": 384,
+          "candidates": 10,
+          "n": 58,
+          "recall@1": 0.07758620689655173,
+          "recall@5": 0.07758620689655173,
+          "MRR": 0.08866995073891625,
+          "load_sec": 1.6,
+          "peak_rss_gb": 3.22,
+          "scored_pairs": 660,
+          "sec_per_pair_cold": 1.193,
+          "sec_per_pair_cold_max": 1.201,
+          "sec_per_question_cold": 11.93
+        },
+        {
+          "model": "Vietnamese_Reranker",
+          "hf_id": "AITeamVN/Vietnamese_Reranker",
+          "size_gb": 2.28,
+          "max_length": 384,
+          "candidates": 10,
+          "n": 58,
+          "recall@1": 0.06896551724137931,
+          "recall@5": 0.09482758620689655,
+          "MRR": 0.0810344827586207,
+          "load_sec": 4.8,
+          "peak_rss_gb": 3.22,
+          "scored_pairs": 660,
+          "sec_per_pair_cold": 4.229,
+          "sec_per_pair_cold_max": 4.233,
+          "sec_per_question_cold": 42.29
+        },
+        {
+          "model": "bge-v2-m3",
+          "hf_id": "BAAI/bge-reranker-v2-m3",
+          "size_gb": 2.29,
+          "max_length": 384,
+          "candidates": 10,
+          "n": 58,
+          "recall@1": 0.07758620689655173,
+          "recall@5": 0.09482758620689655,
+          "MRR": 0.0896551724137931,
+          "load_sec": 2.2,
+          "peak_rss_gb": 3.22,
+          "scored_pairs": 660,
+          "sec_per_pair_cold": 4.259,
+          "sec_per_pair_cold_max": 4.352,
+          "sec_per_question_cold": 42.59
+        }
+      ],
+      "candidates": 10,
+      "max_length": 384,
+      "hybrid_accuracy": 0.075,
+      "ce_accuracy": 0.175,
+      "e5_accuracy": 0.275,
+      "accuracy_mcnemar_ce_vs_hybrid": {
+        "b_improved_only": 4,
+        "c_worse_only": 0,
+        "n_discordant": 4,
+        "exact_p": 0.125
+      },
+      "hybrid_chunk_ce_accuracy": 0.275,
+      "hybrid_chunk_ce_abstain_share": 0.525,
+      "e5_abstain_share": 0.525,
+      "hybrid_abstain_share": 0.925,
+      "accuracy_mcnemar_chunk_ce_vs_e5": {
+        "b_improved_only": 0,
+        "c_worse_only": 0,
+        "n_discordant": 0,
+        "exact_p": 1.0
+      },
+      "chunk_ce_cost": {
+        "model": "BAAI/bge-reranker-base",
+        "candidates": 10,
+        "max_length": 384,
+        "sec_per_pair_cold": 1.209,
+        "sec_per_question_cold": 12.09
+      },
+      "new_answer_rows": 120,
+      "answer_mock_share": 0.0
+    },
+    "notes_vi": "Cross-encoder tốt nhất trên 10 trang hybrid (max_length 384, CPU); đo recall@1 và độ chính xác 40 câu so với hybrid không rerank. Chi phí đo riêng.",
+    "notes_en": "Best cross-encoder on the same 10 hybrid candidate pages (max_length 384, CPU); recall@1 and 40-question accuracy versus hybrid without reranking. Cost measured separately."
+  },
+  "H9": {
+    "id": "H9",
+    "verdict_vi": "SUPPORTED",
+    "verdict_en": "SUPPORTED",
+    "statistics": {
+      "n": 194,
+      "sets": [
+        "E5 RAG k=5 (500-token chunk)",
+        "Hybrid RAG k=5 (full page)",
+        "Hybrid+CE RAG k=5 (full page)",
+        "Hybrid chunk + bge-base CE k=5"
+      ],
+      "strategies": [
+        "draft",
+        "llm_verifier",
+        "verifier+attach"
+      ],
+      "levels": [
+        "answered",
+        "answerable",
+        "all"
+      ],
+      "primary_set": "E5 RAG k=5 (500-token chunk)",
+      "citation_rate_before": 0.9130434782608695,
+      "citation_rate_after": 1.0,
+      "llm_verifier_citation_rate_answered": 1.0,
+      "citation_answerable_before": 0.4482758620689655,
+      "citation_answerable_after": 0.43103448275862066,
+      "citation_all_before": 0.3918918918918919,
+      "citation_all_after": 0.36486486486486486,
+      "abstain_aware_all_after": 1.0,
+      "answered_share_after": 0.3108108108108108,
+      "accuracy_before": 0.2413793103448276,
+      "accuracy_after": 0.2413793103448276,
+      "accuracy_mcnemar": {
+        "b_improved_only": 0,
+        "c_worse_only": 0,
+        "n_discordant": 0,
+        "exact_p": 1.0
+      },
+      "citation_mcnemar_llm_verifier": {
+        "b_improved_only": 2,
+        "c_worse_only": 0,
+        "n_discordant": 2,
+        "exact_p": 0.5,
+        "n": 23
+      },
+      "citation_mcnemar_verifier_attach": {
+        "b_improved_only": 3,
+        "c_worse_only": 5,
+        "n_discordant": 8,
+        "exact_p": 0.7265625,
+        "n": 74
+      },
+      "target_rate": 0.9,
+      "target_met_answered": true,
+      "target_met_answerable": false,
+      "llm_verifier_alone_target_met": true,
+      "verifier_model": "gemini-2.5-flash",
+      "same_model_family": true,
+      "per_variant": [
+        {
+          "set_name": "E5 RAG k=5 (500-token chunk)",
+          "variant": "E5 RAG k=5 (500-token chunk)",
+          "label": "E5 k=5",
+          "strategy": "draft",
+          "strategy_label": "Bản nháp / Draft",
+          "n": 74,
+          "n_answerable": 58,
+          "answered_share": 0.3108108108108108,
+          "citation_answered": 0.9130434782608695,
+          "citation_answerable": 0.4482758620689655,
+          "citation_all": 0.3918918918918919,
+          "abstain_aware_answered": 0.9130434782608695,
+          "abstain_aware_answerable": 0.9655172413793104,
+          "abstain_aware_all": 0.972972972972973,
+          "valid_citation_answered": 0.4090909090909091,
+          "accuracy_answerable": 0.2413793103448276,
+          "mean_tags": 0.4864864864864865
+        },
+        {
+          "set_name": "E5 RAG k=5 (500-token chunk)",
+          "variant": "E5 RAG k=5 (500-token chunk)",
+          "label": "E5 k=5",
+          "strategy": "llm_verifier",
+          "strategy_label": "LLM hậu kiểm / LLM verifier",
+          "n": 74,
+          "n_answerable": 58,
+          "answered_share": 0.3108108108108108,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.43103448275862066,
+          "citation_all": 0.36486486486486486,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.4090909090909091,
+          "accuracy_answerable": 0.2413793103448276,
+          "mean_tags": 0.3783783783783784
+        },
+        {
+          "set_name": "E5 RAG k=5 (500-token chunk)",
+          "variant": "E5 RAG k=5 (500-token chunk)",
+          "label": "E5 k=5",
+          "strategy": "verifier+attach",
+          "strategy_label": "Hậu kiểm + gắn nhãn từ ngữ cảnh / + evidence attach",
+          "n": 74,
+          "n_answerable": 58,
+          "answered_share": 0.3108108108108108,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.43103448275862066,
+          "citation_all": 0.36486486486486486,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.36363636363636365,
+          "accuracy_answerable": 0.2413793103448276,
+          "mean_tags": 0.4189189189189189
+        },
+        {
+          "set_name": "Hybrid RAG k=5 (full page)",
+          "variant": "Hybrid RAG k=5 (full page)",
+          "label": "Hybrid k=5",
+          "strategy": "draft",
+          "strategy_label": "Bản nháp / Draft",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.075,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.125,
+          "citation_all": 0.125,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 1.0,
+          "accuracy_answerable": 0.075,
+          "mean_tags": 0.125
+        },
+        {
+          "set_name": "Hybrid RAG k=5 (full page)",
+          "variant": "Hybrid RAG k=5 (full page)",
+          "label": "Hybrid k=5",
+          "strategy": "llm_verifier",
+          "strategy_label": "LLM hậu kiểm / LLM verifier",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.075,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.125,
+          "citation_all": 0.125,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 1.0,
+          "accuracy_answerable": 0.075,
+          "mean_tags": 0.125
+        },
+        {
+          "set_name": "Hybrid RAG k=5 (full page)",
+          "variant": "Hybrid RAG k=5 (full page)",
+          "label": "Hybrid k=5",
+          "strategy": "verifier+attach",
+          "strategy_label": "Hậu kiểm + gắn nhãn từ ngữ cảnh / + evidence attach",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.075,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.125,
+          "citation_all": 0.125,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 1.0,
+          "accuracy_answerable": 0.075,
+          "mean_tags": 0.125
+        },
+        {
+          "set_name": "Hybrid+CE RAG k=5 (full page)",
+          "variant": "Hybrid+CE RAG k=5 (full page)",
+          "label": "Hybrid+CE k=5",
+          "strategy": "draft",
+          "strategy_label": "Bản nháp / Draft",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.425,
+          "citation_answered": 0.8823529411764706,
+          "citation_answerable": 0.4,
+          "citation_all": 0.4,
+          "abstain_aware_answered": 0.8823529411764706,
+          "abstain_aware_answerable": 0.95,
+          "abstain_aware_all": 0.95,
+          "valid_citation_answered": 0.29411764705882354,
+          "accuracy_answerable": 0.175,
+          "mean_tags": 0.4
+        },
+        {
+          "set_name": "Hybrid+CE RAG k=5 (full page)",
+          "variant": "Hybrid+CE RAG k=5 (full page)",
+          "label": "Hybrid+CE k=5",
+          "strategy": "llm_verifier",
+          "strategy_label": "LLM hậu kiểm / LLM verifier",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.4,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.45,
+          "citation_all": 0.45,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.3125,
+          "accuracy_answerable": 0.175,
+          "mean_tags": 0.475
+        },
+        {
+          "set_name": "Hybrid+CE RAG k=5 (full page)",
+          "variant": "Hybrid+CE RAG k=5 (full page)",
+          "label": "Hybrid+CE k=5",
+          "strategy": "verifier+attach",
+          "strategy_label": "Hậu kiểm + gắn nhãn từ ngữ cảnh / + evidence attach",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.4,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.45,
+          "citation_all": 0.45,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.3125,
+          "accuracy_answerable": 0.175,
+          "mean_tags": 0.475
+        },
+        {
+          "set_name": "Hybrid chunk + bge-base CE k=5",
+          "variant": "Hybrid chunk + bge-base CE k=5",
+          "label": "Hybrid chunk + bge-base CE k=5",
+          "strategy": "draft",
+          "strategy_label": "Bản nháp / Draft",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.475,
+          "citation_answered": 0.9473684210526315,
+          "citation_answerable": 0.45,
+          "citation_all": 0.45,
+          "abstain_aware_answered": 0.9473684210526315,
+          "abstain_aware_answerable": 0.975,
+          "abstain_aware_all": 0.975,
+          "valid_citation_answered": 0.2631578947368421,
+          "accuracy_answerable": 0.275,
+          "mean_tags": 0.45
+        },
+        {
+          "set_name": "Hybrid chunk + bge-base CE k=5",
+          "variant": "Hybrid chunk + bge-base CE k=5",
+          "label": "Hybrid chunk + bge-base CE k=5",
+          "strategy": "llm_verifier",
+          "strategy_label": "LLM hậu kiểm / LLM verifier",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.4,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.4,
+          "citation_all": 0.4,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.25,
+          "accuracy_answerable": 0.25,
+          "mean_tags": 0.4
+        },
+        {
+          "set_name": "Hybrid chunk + bge-base CE k=5",
+          "variant": "Hybrid chunk + bge-base CE k=5",
+          "label": "Hybrid chunk + bge-base CE k=5",
+          "strategy": "verifier+attach",
+          "strategy_label": "Hậu kiểm + gắn nhãn từ ngữ cảnh / + evidence attach",
+          "n": 40,
+          "n_answerable": 40,
+          "answered_share": 0.4,
+          "citation_answered": 1.0,
+          "citation_answerable": 0.4,
+          "citation_all": 0.4,
+          "abstain_aware_answered": 1.0,
+          "abstain_aware_answerable": 1.0,
+          "abstain_aware_all": 1.0,
+          "valid_citation_answered": 0.25,
+          "accuracy_answerable": 0.25,
+          "mean_tags": 0.425
+        }
+      ],
+      "mock_share": 0.0,
+      "target_met": true
+    },
+    "notes_vi": "Hai bước (LLM hậu kiểm + gắn nhãn từ ngữ cảnh). Trên câu được trả lời: 91.3% → 100.0%; trên 50 câu có đáp án: 43.1%; trên toàn bộ 66 câu: 36.5% (tính cả câu từ chối). Độ chính xác không giảm. Giới hạn: hậu kiểm cùng họ mô hình; GPT-5.5 chấm độc lập ở 8_3h.",
+    "notes_en": "Two steps (LLM verifier + evidence attach). Among answered: 91.3% -> 100.0%; all 50 answerable: 43.1%; all 66 questions: 36.5% (abstentions counted as uncited). Accuracy unchanged. Limitation: same-family self-check; independent GPT-5.5 judging in 8_3h."
+  }
+}

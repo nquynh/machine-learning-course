@@ -1,0 +1,5 @@
+set_name,n,judge_accuracy,deterministic_accuracy,judge_numbers_supported,judge_citation_valid,judge_abstention_appropriate
+E5 RAG k=5 (500-token chunk),74,0.3918918918918919,0.1891891891891892,0.7837837837837838,0.8243243243243243,0.5675675675675675
+Hybrid RAG k=5 (full page),40,0.075,0.075,0.925,0.925,0.575
+Hybrid chunk + bge-base CE k=5,39,0.23076923076923078,0.2564102564102564,0.8717948717948718,0.9230769230769231,0.6153846153846154
+Hybrid+CE RAG k=5 (full page),40,0.175,0.175,0.7,0.7,0.65

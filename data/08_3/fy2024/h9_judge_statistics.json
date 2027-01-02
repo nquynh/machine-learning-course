@@ -1,0 +1,62 @@
+{
+  "judge_model": "gpt-6-luna",
+  "judged_rows": 193,
+  "coverage": 0.9948453608247423,
+  "judge_accuracy": 0.24870466321243523,
+  "deterministic_accuracy": 0.17616580310880828,
+  "accuracy_agreement": 0.9067357512953368,
+  "accuracy_kappa": 0.7234516796688426,
+  "judge_citation_valid": 0.8393782383419689,
+  "deterministic_citation_valid": 0.10362694300518134,
+  "citation_agreement": 0.23316062176165803,
+  "citation_kappa": 0.0028625287998324464,
+  "deterministic_located_citation_valid": 0.7068965517241379,
+  "deterministic_located_n": 58,
+  "located_citation_agreement": 0.5862068965517241,
+  "located_citation_kappa": 0.09492847854356291,
+  "judge_numbers_supported": 0.8134715025906736,
+  "judge_abstention_appropriate": 0.5958549222797928,
+  "per_set": [
+    {
+      "set_name": "E5 RAG k=5 (500-token chunk)",
+      "n": 74,
+      "judge_accuracy": 0.3918918918918919,
+      "deterministic_accuracy": 0.1891891891891892,
+      "judge_numbers_supported": 0.7837837837837838,
+      "judge_citation_valid": 0.8243243243243243,
+      "judge_abstention_appropriate": 0.5675675675675675
+    },
+    {
+      "set_name": "Hybrid RAG k=5 (full page)",
+      "n": 40,
+      "judge_accuracy": 0.075,
+      "deterministic_accuracy": 0.075,
+      "judge_numbers_supported": 0.925,
+      "judge_citation_valid": 0.925,
+      "judge_abstention_appropriate": 0.575
+    },
+    {
+      "set_name": "Hybrid chunk + bge-base CE k=5",
+      "n": 39,
+      "judge_accuracy": 0.23076923076923078,
+      "deterministic_accuracy": 0.2564102564102564,
+      "judge_numbers_supported": 0.8717948717948718,
+      "judge_citation_valid": 0.9230769230769231,
+      "judge_abstention_appropriate": 0.6153846153846154
+    },
+    {
+      "set_name": "Hybrid+CE RAG k=5 (full page)",
+      "n": 40,
+      "judge_accuracy": 0.175,
+      "deterministic_accuracy": 0.175,
+      "judge_numbers_supported": 0.7,
+      "judge_citation_valid": 0.7,
+      "judge_abstention_appropriate": 0.65
+    }
+  ],
+  "tokens": 156818,
+  "usd": 0.0470454,
+  "api_calls": 5,
+  "note_vi": "Giám khảo khác họ mô hình (OpenAI) chỉ đánh giá, không dùng để sửa câu trả lời.",
+  "note_en": "Different-family judge (OpenAI) used only for evaluation, never to edit answers."
+}
